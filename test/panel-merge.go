@@ -66,7 +66,7 @@ func main() {
     result, err := json.MarshalIndent(merged, "", "  ")
     must(err)
     must(os.WriteFile(os.Args[2], result, 0644))
-    fmt.Println("3X-UI v3.11.0 upstream merge and route graph validation passed with both DNS options.")
+    fmt.Println("3X-UI v3.12.0 upstream merge and route graph validation passed with both DNS options.")
 }
 
 

@@ -12,6 +12,8 @@ jobs:
   sync:
     runs-on: windows-latest
     timeout-minutes: 20
+    env:
+      NEXT_RULES_MIHOMO_ONLY: '1'
     permissions:
       contents: write
     steps:
@@ -59,7 +61,7 @@ jobs:
       - name: Verify before committing data
         if: steps.changes.outputs.changed == 'true'
         run: |
-          foreach ($variant in @('1.19.33', '1.19.34', 'flclash')) {
+          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
             node test/regression.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             node test/ip-resolution.cjs $variant
@@ -71,7 +73,7 @@ jobs:
             node test/ip-resolution.cjs $variant --metadb --ipv6
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          foreach ($variant in @('1.19.33', '1.19.34')) {
+          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
             node test/http-update.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -84,3 +86,8 @@ jobs:
           git commit -m 'chore: refresh verified upstream rule data'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git push origin HEAD:main
+      - name: Report failed sync
+        if: failure()
+        run: |
+          '::error::Rule sync failed. The last verified data remains active. Check failed steps before retrying.'
+          '### 同步失败，请检查上游数据及回归测试。' >> $env:GITHUB_STEP_SUMMARY

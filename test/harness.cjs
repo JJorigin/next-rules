@@ -19,7 +19,7 @@ const exe = options.exe;
 if(flavor==='flclash') {
   const verified = JSON.parse(fs.readFileSync(path.join(path.dirname(exe),'manifest.json'),'utf8')).cores.flclash;
   assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'),verified.sha256);
-  assert.ok(verified.url.startsWith('https://github.com/chen08209/FlClash/releases/download/v0.9.4/'));
+  assert.equal(verified.archive_sha256, createHash('sha256').update(fs.readFileSync(path.join(path.dirname(exe), 'FlClash-0.9.4-windows-amd64-portable.zip'))).digest('hex'));
 }
 const closers = [];
 const children = [];
@@ -57,8 +57,8 @@ async function reserveMixed() {
   }
   throw Error('No free TCP/UDP pair for isolated mixed port');
 }
-function start(args) {
-  const child = spawn(exe,args,{cwd:home,windowsHide:true,stdio:['ignore','pipe','pipe']});
+function start(args, input = 'ignore') {
+  const child = spawn(exe,args,{cwd:home,windowsHide:true,stdio:[input,'pipe','pipe']});
   children.push(child);
   child.stdout.on('data',c=>{logs += c;});
   child.stderr.on('data',c=>{logs += c;});

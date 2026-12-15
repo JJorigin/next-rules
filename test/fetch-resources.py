@@ -54,7 +54,7 @@ def download(asset, destination):
 
 
 manifest = {"files": {}, "cores": {}}
-for version in ("1.19.33", "1.19.34"):
+for version in ("1.19.33", "1.19.34", "1.19.35"):
     assets = release("MetaCubeX/mihomo", "v" + version)["assets"]
     asset = next(a for a in assets if a["name"] == "mihomo-windows-amd64-compatible-v" + version + ".zip")
     data, digest = download(asset, DEST / asset["name"])
@@ -67,16 +67,25 @@ for version in ("1.19.33", "1.19.34"):
     (DEST / output).write_bytes(binary)
     manifest["cores"][version] = {"file": output, "sha256": hashlib.sha256(binary).hexdigest(), "archive_sha256": digest, "url": asset["browser_download_url"]}
 
-assets = release("chen08209/FlClash", "v0.9.4")["assets"]
-asset = next(a for a in assets if a["name"] == "FlClash-0.9.4-windows-amd64-portable.zip")
-data, digest = download(asset, DEST / asset["name"])
-with zipfile.ZipFile(io.BytesIO(data)) as archive:
-    members = [n for n in archive.namelist() if n.endswith("/FlClashCore.exe") or n == "FlClashCore.exe"]
-    if len(members) != 1:
-        raise ValueError("Unexpected FlClash archive")
-    binary = archive.read(members[0])
-(DEST / "FlClashCore.exe").write_bytes(binary)
-manifest["cores"]["flclash"] = {"file": "FlClashCore.exe", "sha256": hashlib.sha256(binary).hexdigest(), "archive_sha256": digest, "url": asset["browser_download_url"]}
+if os.environ.get("NEXT_RULES_MIHOMO_ONLY") != "1":
+    for version, key, output in [
+        ("0.9.4", "flclash", "FlClashCore.exe"),
+        ("0.9.6", "concord", "Concord.exe"),
+    ]:
+        assets = release("concord-net/FlClash", "v" + version)["assets"]
+        name = f"FlClash-{version}-windows-amd64-portable.zip"
+        asset = next(a for a in assets if a["name"] == name)
+        data, digest = download(asset, DEST / name)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            members = [n for n in archive.namelist() if n.split("/")[-1] == "FlClashCore.exe"]
+            if len(members) != 1:
+                raise ValueError("Unexpected FlClash archive")
+            binary = archive.read(members[0])
+        (DEST / output).write_bytes(binary)
+        manifest["cores"][key] = {
+            "file": output, "sha256": hashlib.sha256(binary).hexdigest(),
+            "archive_sha256": digest, "url": asset["browser_download_url"]
+        }
 
 # Live official classification data is validated on every run; the manifest records exact inputs.
 data_release = release("MetaCubeX/meta-rules-dat", "latest")

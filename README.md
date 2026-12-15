@@ -1,4 +1,6 @@
-# Next-Rules · 未来分流
+# Next-Rules 2.6 · 未来分流
+
+[![规则同步](https://github.com/JJorigin/next-rules/actions/workflows/sync-rules.yml/badge.svg?branch=main)](https://github.com/JJorigin/next-rules/actions/workflows/sync-rules.yml) [![兼容性验证](https://github.com/JJorigin/next-rules/actions/workflows/verify-v2.yml/badge.svg?branch=main)](https://github.com/JJorigin/next-rules/actions/workflows/verify-v2.yml)
 
 Next-Rules 让常用国内网站直连，并为 AI、YouTube、Telegram 和流媒体等服务分别选择线路。节点由你自己的订阅提供。
 
@@ -45,7 +47,7 @@ Next-Rules 让常用国内网站直连，并为 AI、YouTube、Telegram 和流�
 | 💬 **电报专用** | Telegram 应用、网页版、`t.me` 链接及已收录的 Telegram 地址。 |
 | Ⓜ️ **微软服务** | Outlook、OneDrive、Microsoft 365 和 MSN 的部分服务。已识别的国内微软服务直连，Copilot 走 AI 组。 |
 | 🍎 **苹果服务** | iCloud 等苹果服务。已识别的中国区苹果服务直连，Apple TV+ 走全球流媒体组。 |
-| 💰 **币圈专用** | Binance、OKX、Coinbase 等已收录的加密货币平台。 |
+| 💰 **币圈专用** | Binance、OKX、Bybit、Coinbase、Gate、AiCoin、Solscan、dYdX 等。TradingView 沿用常规分流。 |
 | 🖥️ **软件分流** | Steam、Discord、Epic Games、WhatsApp 中尚未按网站或服务归类的连接。需要客户端能识别应用。 |
 | ♻️ **自动选择** | 按连通性和延迟从订阅中挑选代理节点。 |
 | 🛑 **广告拦截** | 已收录的广告默认拦截。选 `DIRECT` 可放行并直连。 |
@@ -67,12 +69,16 @@ FlClash Windows 若要使用软件分流，请开启客户端的 **查找进程*
 
 DNS 由订阅或客户端设置决定。分流只用连接的域名和已有目标 IP。批量装机前，先在一台设备上确认 DNS 出口，并试用常访问的网站。
 
+### Edge 的 WebRTC 隐私选项
+
+网页通话可能通过直连暴露本地网络出口。需要限制时，可按[微软的策略说明](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/webrtciphandlingurl)将 WebRtcIPHandlingUrl 的网址设为 `*`，处理方式选 `disable_non_proxied_udp`。部分网页通话可能受影响。
+
 ## 更新规则
 
 - **3X-UI 远程下发** 在客户端刷新完整订阅。
 - **Clash Verge Rev 本地脚本** 重新复制最新版脚本，替换后保存。
 - 客户端运行时每 **24 小时** 检查外部规则集。首次使用请先确认规则集已加载。
-- 项目每 **6 小时** 检查本仓库引用的上游名单，校验通过后同步。
+- 项目计划每 **6 小时** 检查上游名单，通过验证后同步。点击页首徽章可查看最近一次同步结果。
 
 [发布版本](https://github.com/JJorigin/next-rules/releases) · [旧版归档](old/)
 

@@ -28,6 +28,10 @@ DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-REGEX", "DOMAIN-KEYWORD", "GE
 NETWORK_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
 SHARED_AI_HOSTS = {
     "api.cloudflare.com",
+    "google.com",
+    "microsoft.com",
+    "amazonaws.com",
+    "googleapis.com",
     "api.statsig.com",
     "auth0.com",
     "aws.dev",
@@ -189,7 +193,7 @@ def is_ai_routing_rule(row: str) -> bool:
     value = value.split(",", 1)[0].lower().rstrip(".")
     if kind in NETWORK_TYPES:
         return (kind, value) in DEDICATED_AI_NETWORKS
-    if kind == "DOMAIN-KEYWORD":
+    if kind in {"DOMAIN-KEYWORD", "GEOSITE"}:
         return False
     if kind in {"DOMAIN", "DOMAIN-SUFFIX"}:
         return value not in SHARED_AI_HOSTS and not DATADOG_BROWSER.search(value) and not any(
@@ -250,7 +254,8 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
             outputs[generated] = render_yaml(domains, item["name"] + " 域名", item["url"])
             cache[key] = {"url": OWN_RAW + snapshot, "legacyUrl": item["url"],
                           "behavior": "classical", "format": format, "payload": rows}
-            cache[key + "-domain"] = {"url": OWN_RAW + generated, "behavior": "classical", "format": "yaml", "payload": domains}
+            if len(domains) != len(rows):
+                cache[key + "-domain"] = {"url": OWN_RAW + generated, "behavior": "classical", "format": "yaml", "payload": domains}
     outputs["v2/data/source-cache.json"] = json_bytes({
         "schema": 2, "upstream_ai": {"url": AI_URL, "payload": ai_rows, "excluded": excluded},
         "counts": counts, "providers": cache,
@@ -297,6 +302,25 @@ def from_checkout() -> tuple[dict[str, bytes], dict[str, dict]]:
     return data, info
 
 
+def validate_update(previous: dict, current: dict) -> None:
+    for key, item in previous.items():
+        if key not in current:
+            # A pure domain source can replace its previously split domain view.
+            base = current.get(key.removesuffix("-domain"))
+            if key.startswith("media-") and key.endswith("-domain") and base and all(
+                row.split(",", 1)[0] in DOMAIN_TYPES for row in base["payload"]
+            ):
+                continue
+            raise ValueError("Missing provider: " + key)
+        old = len(item["payload"])
+        new = len(current[key]["payload"])
+        if new < old * 0.7 or new > max(old * 2, old + 10):
+            raise ValueError("Unusual rule count change needs review: " + key)
+    for key in ("ai-domain", "ai-voice", "crypto"):
+        if not current.get(key, {}).get("payload"):
+            raise ValueError("Empty required provider: " + key)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
@@ -307,9 +331,10 @@ def main() -> None:
     if args.fetch and previous_cache.exists():
         previous = json.loads(previous_cache.read_text(encoding="utf-8"))["providers"]
         current = json.loads(outputs["v2/data/source-cache.json"])["providers"]
-        for key, item in previous.items():
-            if key in current and len(current[key]["payload"]) < len(item["payload"]) * 0.7:
-                raise ValueError("Large rule deletion needs manual review: " + key)
+        validate_update(previous, current)
+        for host in ("openai.com", "chatgpt.com", "claude.ai", "grokusercontent.com", "spacexsi.com"):
+            if "DOMAIN-SUFFIX," + host not in current["ai-domain"]["payload"]:
+                raise ValueError("Required AI suffix missing: " + host)
     changed = []
     for name, contents in outputs.items():
         file = ROOT / name

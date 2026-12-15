@@ -1,4 +1,4 @@
-# Next-Rules 2.5 · 3X-UI 远程路由
+# Next-Rules 2.6 · 3X-UI 远程路由
 # 在面板中启用路由并填写此文件地址，客户端使用面板生成的完整订阅。
 # DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
@@ -51,14 +51,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-channel4.yaml"
-  next-rules-v2-media-channel4-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/channel4-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-channel4-domain.yaml"
   next-rules-v2-media-itv:
     type: "http"
     behavior: "classical"
@@ -67,14 +59,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-itv.yaml"
-  next-rules-v2-media-itv-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/itv-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-itv-domain.yaml"
   next-rules-v2-media-fubo:
     type: "http"
     behavior: "classical"
@@ -83,14 +67,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-fubo.yaml"
-  next-rules-v2-media-fubo-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/fubo-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-fubo-domain.yaml"
   next-rules-v2-media-crunchyroll:
     type: "http"
     behavior: "classical"
@@ -99,14 +75,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-crunchyroll.text"
-  next-rules-v2-media-crunchyroll-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/crunchyroll-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-crunchyroll-domain.yaml"
   next-rules-v2-media-linetv:
     type: "http"
     behavior: "classical"
@@ -131,14 +99,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-friday.yaml"
-  next-rules-v2-media-friday-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/friday-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-friday-domain.yaml"
   next-rules-v2-media-hulujp:
     type: "http"
     behavior: "classical"
@@ -147,14 +107,6 @@ rule-providers:
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
     path: "./providers/verified/next-rules-v2-media-hulujp.yaml"
-  next-rules-v2-media-hulujp-domain:
-    type: "http"
-    behavior: "classical"
-    format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/hulujp-domains.yaml"
-    interval: 86400
-    proxy: "🚀 默认代理 [自选]"
-    path: "./providers/next-rules-v2-media-hulujp-domain.yaml"
   next-rules-v2-software:
     type: "inline"
     behavior: "classical"
@@ -282,6 +234,10 @@ rules:
   - "GEOSITE,category-ads-all,🛑 广告拦截 [系统]"
   - "RULE-SET,next-rules-v2-ai-domain,🤖 AI服务 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-domain,no-resolve)),REJECT"
+  - "DOMAIN-SUFFIX,grokusercontent.com,🤖 AI服务 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,grokusercontent.com)),REJECT"
+  - "DOMAIN-SUFFIX,spacexsi.com,🤖 AI服务 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,spacexsi.com)),REJECT"
   - "GEOSITE,openai,🤖 AI服务 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,openai)),REJECT"
   - "GEOSITE,anthropic,🤖 AI服务 [自选]"
@@ -309,13 +265,22 @@ rules:
   - "GEOSITE,apple-cn,DIRECT"
   - "GEOSITE,microsoft@cn,DIRECT"
   - "GEOSITE,steam@cn,DIRECT"
+  - "DOMAIN-SUFFIX,aicoinstorge.com,💰 币圈专用 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,aicoinstorge.com)),REJECT"
   - "GEOSITE,CN,DIRECT"
+  - "DOMAIN-SUFFIX,ku6.com,DIRECT"
   - "RULE-SET,next-rules-v2-ai-regex,🤖 AI服务 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-regex,no-resolve)),REJECT"
   - "GEOSITE,youtube,📺 YouTube [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,youtube)),REJECT"
   - "GEOSITE,google,🔍 谷歌服务 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,google)),REJECT"
+  - "DOMAIN-SUFFIX,solscan.io,💰 币圈专用 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,solscan.io)),REJECT"
+  - "DOMAIN-SUFFIX,dydx.trade,💰 币圈专用 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,dydx.trade)),REJECT"
+  - "DOMAIN-SUFFIX,aicoin.com,💰 币圈专用 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,aicoin.com)),REJECT"
   - "RULE-SET,next-rules-v2-crypto,💰 币圈专用 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-crypto,no-resolve)),REJECT"
   - "GEOSITE,category-cryptocurrency,💰 币圈专用 [自选]"
@@ -340,8 +305,8 @@ rules:
   - "AND,((NETWORK,UDP),(GEOSITE,kkbox)),REJECT"
   - "AND,((RULE-SET,next-rules-v2-media-linetv-domain,no-resolve),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net)))),🌏 亚太流媒体 [自选]"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-linetv-domain,no-resolve),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net)))),REJECT"
-  - "AND,((RULE-SET,next-rules-v2-media-friday-domain,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),🌏 亚太流媒体 [自选]"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-friday-domain,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),REJECT"
+  - "AND,((RULE-SET,next-rules-v2-media-friday,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),🌏 亚太流媒体 [自选]"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-friday,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),REJECT"
   - "GEOSITE,abema,🌏 亚太流媒体 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,abema)),REJECT"
   - "GEOSITE,tver,🌏 亚太流媒体 [自选]"
@@ -352,8 +317,8 @@ rules:
   - "AND,((NETWORK,UDP),(GEOSITE,nhk)),REJECT"
   - "GEOSITE,radiko,🌏 亚太流媒体 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,radiko)),REJECT"
-  - "RULE-SET,next-rules-v2-media-hulujp-domain,🌏 亚太流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-hulujp-domain,no-resolve)),REJECT"
+  - "RULE-SET,next-rules-v2-media-hulujp,🌏 亚太流媒体 [自选],no-resolve"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-hulujp,no-resolve)),REJECT"
   - "GEOSITE,hotstar,🌏 亚太流媒体 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,hotstar)),REJECT"
   - "GEOSITE,netflix,🎬 全球流媒体 [自选]"
@@ -408,14 +373,14 @@ rules:
   - "AND,((NETWORK,UDP),(GEOSITE,soundcloud)),REJECT"
   - "GEOSITE,tidal,🎬 全球流媒体 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,tidal)),REJECT"
-  - "RULE-SET,next-rules-v2-media-channel4-domain,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-channel4-domain,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-itv-domain,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-itv-domain,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-fubo-domain,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-fubo-domain,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-crunchyroll-domain,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-crunchyroll-domain,no-resolve)),REJECT"
+  - "RULE-SET,next-rules-v2-media-channel4,🎬 全球流媒体 [自选],no-resolve"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-channel4,no-resolve)),REJECT"
+  - "RULE-SET,next-rules-v2-media-itv,🎬 全球流媒体 [自选],no-resolve"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-itv,no-resolve)),REJECT"
+  - "RULE-SET,next-rules-v2-media-fubo,🎬 全球流媒体 [自选],no-resolve"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-fubo,no-resolve)),REJECT"
+  - "RULE-SET,next-rules-v2-media-crunchyroll,🎬 全球流媒体 [自选],no-resolve"
+  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-crunchyroll,no-resolve)),REJECT"
   - "GEOSITE,apple,🍎 苹果服务 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,apple)),REJECT"
   - "GEOSITE,telegram,💬 电报专用 [自选]"
@@ -441,18 +406,6 @@ rules:
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-context,no-resolve)),REJECT"
   - "AND,((RULE-SET,next-rules-v2-media-linetv,no-resolve),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net)))),🌏 亚太流媒体 [自选]"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-linetv,no-resolve),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net)))),REJECT"
-  - "AND,((RULE-SET,next-rules-v2-media-friday,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),🌏 亚太流媒体 [自选]"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-friday,no-resolve),(NOT,((DOMAIN-SUFFIX,fetnet.net)))),REJECT"
-  - "RULE-SET,next-rules-v2-media-hulujp,🌏 亚太流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-hulujp,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-channel4,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-channel4,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-itv,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-itv,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-fubo,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-fubo,no-resolve)),REJECT"
-  - "RULE-SET,next-rules-v2-media-crunchyroll,🎬 全球流媒体 [自选],no-resolve"
-  - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-media-crunchyroll,no-resolve)),REJECT"
   - "RULE-SET,next-rules-v2-software,🖥️ 软件分流 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-software,no-resolve)),REJECT"
   - "NETWORK,UDP,🚀 默认代理 [自选]"

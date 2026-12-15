@@ -40,7 +40,7 @@ jobs:
         run: python test/fetch-resources.py
       - name: Test real Windows cores
         run: |
-          foreach ($variant in @('1.19.33', '1.19.34', 'flclash')) {
+          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35', 'flclash')) {
             node test/regression.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             node test/ip-resolution.cjs $variant
@@ -52,7 +52,9 @@ jobs:
             node test/ip-resolution.cjs $variant --metadb --ipv6
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          foreach ($variant in @('1.19.33', '1.19.34')) {
+          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
             node test/http-update.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+      - name: Check FlClash Concord desktop routing
+        run: node test/concord.cjs

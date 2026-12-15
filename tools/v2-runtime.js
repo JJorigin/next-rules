@@ -1,4 +1,4 @@
-// Next-Rules 2.5 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 2.6 · Clash Verge Rev 订阅扩展脚本
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
 const POLICY = /* GENERATED POLICY */ null;

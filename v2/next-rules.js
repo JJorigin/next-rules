@@ -1,8 +1,8 @@
-// Next-Rules 2.5 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 2.6 · Clash Verge Rev 订阅扩展脚本
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
 const POLICY = {
-  "version": "2.5",
+  "version": "2.6",
   "group": {
     "auto": "♻️ 自动选择 [系统]",
     "default": "🚀 默认代理 [自选]",
@@ -71,14 +71,6 @@ const POLICY = {
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/All4/All4.yaml"
     },
-    "next-rules-v2-media-channel4-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/channel4-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
-    },
     "next-rules-v2-media-itv": {
       "type": "http",
       "behavior": "classical",
@@ -87,14 +79,6 @@ const POLICY = {
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ITV/ITV.yaml"
-    },
-    "next-rules-v2-media-itv-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/itv-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
     },
     "next-rules-v2-media-fubo": {
       "type": "http",
@@ -105,14 +89,6 @@ const POLICY = {
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FuboTV/FuboTV.yaml"
     },
-    "next-rules-v2-media-fubo-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/fubo-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
-    },
     "next-rules-v2-media-crunchyroll": {
       "type": "http",
       "behavior": "classical",
@@ -121,14 +97,6 @@ const POLICY = {
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list"
-    },
-    "next-rules-v2-media-crunchyroll-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/crunchyroll-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
     },
     "next-rules-v2-media-linetv": {
       "type": "http",
@@ -156,14 +124,6 @@ const POLICY = {
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/friDay/friDay.yaml"
     },
-    "next-rules-v2-media-friday-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/friday-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
-    },
     "next-rules-v2-media-hulujp": {
       "type": "http",
       "behavior": "classical",
@@ -172,14 +132,6 @@ const POLICY = {
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
       "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluJP/HuluJP.yaml"
-    },
-    "next-rules-v2-media-hulujp-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/hulujp-domains.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
     },
     "next-rules-v2-software": {
       "type": "inline",
@@ -216,6 +168,16 @@ const POLICY = {
     ],
     [
       "RULE-SET,next-rules-v2-ai-domain,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,grokusercontent.com",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,spacexsi.com",
       "🤖 AI服务 [自选]",
       true
     ],
@@ -292,7 +254,16 @@ const POLICY = {
       "DIRECT"
     ],
     [
+      "DOMAIN-SUFFIX,aicoinstorge.com",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
       "GEOSITE,CN",
+      "DIRECT"
+    ],
+    [
+      "DOMAIN-SUFFIX,ku6.com",
       "DIRECT"
     ],
     [
@@ -308,6 +279,21 @@ const POLICY = {
     [
       "GEOSITE,google",
       "🔍 谷歌服务 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,solscan.io",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,dydx.trade",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,aicoin.com",
+      "💰 币圈专用 [自选]",
       true
     ],
     [
@@ -376,7 +362,7 @@ const POLICY = {
     ],
     [
       [
-        "RULE-SET,next-rules-v2-media-friday-domain,no-resolve",
+        "RULE-SET,next-rules-v2-media-friday,no-resolve",
         "NOT,((DOMAIN-SUFFIX,fetnet.net))"
       ],
       "🌏 亚太流媒体 [自选]",
@@ -408,7 +394,7 @@ const POLICY = {
       true
     ],
     [
-      "RULE-SET,next-rules-v2-media-hulujp-domain,no-resolve",
+      "RULE-SET,next-rules-v2-media-hulujp,no-resolve",
       "🌏 亚太流媒体 [自选]",
       true
     ],
@@ -548,22 +534,22 @@ const POLICY = {
       true
     ],
     [
-      "RULE-SET,next-rules-v2-media-channel4-domain,no-resolve",
+      "RULE-SET,next-rules-v2-media-channel4,no-resolve",
       "🎬 全球流媒体 [自选]",
       true
     ],
     [
-      "RULE-SET,next-rules-v2-media-itv-domain,no-resolve",
+      "RULE-SET,next-rules-v2-media-itv,no-resolve",
       "🎬 全球流媒体 [自选]",
       true
     ],
     [
-      "RULE-SET,next-rules-v2-media-fubo-domain,no-resolve",
+      "RULE-SET,next-rules-v2-media-fubo,no-resolve",
       "🎬 全球流媒体 [自选]",
       true
     ],
     [
-      "RULE-SET,next-rules-v2-media-crunchyroll-domain,no-resolve",
+      "RULE-SET,next-rules-v2-media-crunchyroll,no-resolve",
       "🎬 全球流媒体 [自选]",
       true
     ],
@@ -640,39 +626,6 @@ const POLICY = {
         "NOT,((DOMAIN-SUFFIX,line-scdn.net))"
       ],
       "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      [
-        "RULE-SET,next-rules-v2-media-friday,no-resolve",
-        "NOT,((DOMAIN-SUFFIX,fetnet.net))"
-      ],
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-hulujp,no-resolve",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-channel4,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-itv,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-fubo,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-crunchyroll,no-resolve",
-      "🎬 全球流媒体 [自选]",
       true
     ],
     [

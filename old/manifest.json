@@ -188,6 +188,27 @@
       "commit": "c60ced602df9e5dc89f6f40fa690793c74cb6a36",
       "source": "README.md",
       "sha256": "0f15ce5ad1c5b0033811710bb225645fd4e0c6e8d494bc41cb6fd050de49541a"
+    },
+    {
+      "path": "old/2.5/next-rules.yaml",
+      "tag": "v2.5",
+      "commit": "ba19474bd5bd4f6833e624175934211d4f756bbf",
+      "source": "v2/next-rules.yaml",
+      "sha256": "b70778647a660e86092f1f19c42ac5d8956d82fb1d933c9d160a7ed1f8b3d785"
+    },
+    {
+      "path": "old/2.5/next-rules.js",
+      "tag": "v2.5",
+      "commit": "ba19474bd5bd4f6833e624175934211d4f756bbf",
+      "source": "v2/next-rules.js",
+      "sha256": "2eeacc162b57f432a457c1f55ea7c768958b3f0ea86558bff5543f3c5b5f388b"
+    },
+    {
+      "path": "old/2.5/ORIGINAL_README.md",
+      "tag": "v2.5",
+      "commit": "ba19474bd5bd4f6833e624175934211d4f756bbf",
+      "source": "README.md",
+      "sha256": "ace6c6654c0dd802ececd7779fd47b717d1e2cd5ca92d848e15140591684ab45"
     }
   ]
 }

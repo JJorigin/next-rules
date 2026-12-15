@@ -125,7 +125,7 @@ for (const [section, owner] of [["global", group.media], ["apac", group.mediaAsi
 }
 const disneyIndex = rules.indexOf("GEOSITE,disney," + group.media);
 assert.ok(rules.indexOf("GEOSITE,hotstar," + group.mediaAsia) < disneyIndex);
-const huluJpIndex = rules.indexOf("RULE-SET,next-rules-v2-media-hulujp-domain," + group.mediaAsia + ",no-resolve");
+const huluJpIndex = rules.indexOf("RULE-SET,next-rules-v2-media-hulujp," + group.mediaAsia + ",no-resolve");
 assert.ok(huluJpIndex >= 0 && huluJpIndex < disneyIndex);
 for (const condition of ["GEOSITE,youtube", "GEOSITE,google", "GEOSITE,apple-tvplus", "GEOSITE,hbo", "GEOSITE,viu"]) {
   const index = rules.findIndex((row) => row.startsWith(condition + ","));

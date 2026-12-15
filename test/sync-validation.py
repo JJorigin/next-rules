@@ -31,6 +31,15 @@ class SourceValidation(unittest.TestCase):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 sync.parse_rows(data, "yaml", sync.AI_TYPES)
 
+    def test_sync_rejects_missing_or_abnormal_sources(self):
+        previous = {key: {"payload": ["test"] * 20} for key in ("ai-domain", "ai-voice", "crypto", "media-test")}
+        sync.validate_update(previous, previous)
+        for count in (0, 13, 41):
+            with self.assertRaises(ValueError):
+                sync.validate_update(previous, {**previous, "media-test": {"payload": ["test"] * count}})
+        with self.assertRaises(ValueError):
+            sync.validate_update(previous, {key: value for key, value in previous.items() if key != "media-test"})
+
     def test_bad_address_is_rejected(self):
         with self.assertRaises(ValueError):
             sync.parse_rows(b"IP-CIDR,not-an-address/32", "text", sync.NETWORK_TYPES)
@@ -76,6 +85,7 @@ class SourceValidation(unittest.TestCase):
 
     def test_shared_domains_and_networks_stay_out_of_ai_routes(self):
         for row in [
+            "GEOSITE,cn", "DOMAIN-SUFFIX,google.com", "DOMAIN-SUFFIX,amazonaws.com",
             "DOMAIN,assets.msn.com", "DOMAIN-SUFFIX,msn.com",
             "DOMAIN,storage.googleapis.com", "DOMAIN,challenges.cloudflare.com",
             "DOMAIN,logs.datadoghq.com", "DOMAIN-KEYWORD,openai", "IP-ASN,14061,no-resolve",

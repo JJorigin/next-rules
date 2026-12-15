@@ -1,0 +1,28 @@
+name: Publish verified release
+on:
+  push:
+    tags: ['v2.6']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check tested commit and publish matching assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha=$(git rev-parse HEAD)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$sha"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify-v2.yml/runs?head_sha=$sha&status=success" --jq '.workflow_runs[].head_sha' | grep -Fx "$sha"
+          python3 tools/package-release.py
+          cd .cache/release
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
+            --title 'Next-Rules 2.6' --notes-file ../../tools/release-2.6.md \
+            Next-Rules-2.6.zip next-rules-2.6.yaml next-rules-2.6.js SHA256SUMS.txt

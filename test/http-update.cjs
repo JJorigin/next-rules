@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const resources = path.join(root, '.cache/resources');
 const manifest = require(path.join(resources, 'manifest.json'));
 const variant = process.argv[2] || '1.19.34';
-assert.ok(['1.19.33', '1.19.34'].includes(variant));
+assert.ok(['1.19.33', '1.19.34', '1.19.35'].includes(variant));
 const exe = path.join(resources, manifest.cores[variant].file);
 assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'), manifest.cores[variant].sha256);
 const home = fs.mkdtempSync(path.join(root, '.cache/http-' + variant + '-'));

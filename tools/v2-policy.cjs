@@ -42,7 +42,10 @@ providers[prefix + "telegram-ip"] = http({
 const use = (id) => "RULE-SET," + prefix + id + ",no-resolve";
 function mediaRoutes(items, target, full = false) {
   return items.flatMap((item) => {
-    const condition = item.geosite ? "GEOSITE," + item.geosite : use("media-" + item.id + (full ? "" : "-domain"));
+    const id = "media-" + item.id;
+    const split = providers[prefix + id + "-domain"];
+    if (full && !split) return [];
+    const condition = item.geosite ? "GEOSITE," + item.geosite : use(!full && split ? id + "-domain" : id);
     const conditions = [condition, ...(item.excludeSuffixes || []).map((domain) => "NOT,((DOMAIN-SUFFIX," + domain + "))")];
     return [[conditions.length === 1 ? condition : conditions, target, true]];
   });
@@ -55,6 +58,8 @@ const routes = [
   ["GEOSITE,category-ads-all", group.ads],
   // AI 专用域名从上游同步，共用基础设施沿用常规规则。
   [use("ai-domain"), group.ai, true],
+  // 首次下载前仍需固定出口的专用资源。
+  ...["grokusercontent.com", "spacexsi.com"].map(host => ["DOMAIN-SUFFIX," + host, group.ai, true]),
   // 常用海外 AI 品牌由服务分类库补充识别，不展开为域名清单。
   ...aiCategories
     .map(category => ["GEOSITE," + category, group.ai, true]),
@@ -62,10 +67,13 @@ const routes = [
   ["GEOSITE,apple-cn", "DIRECT"],
   ["GEOSITE,microsoft@cn", "DIRECT"],
   ["GEOSITE,steam@cn", "DIRECT"],
+  ["DOMAIN-SUFFIX,aicoinstorge.com", group.crypto, true],
   ["GEOSITE,CN", "DIRECT"],
+  ["DOMAIN-SUFFIX,ku6.com", "DIRECT"],
   ...(providers[prefix + "ai-regex"] ? [[use("ai-regex"), group.ai, true]] : []),
   ["GEOSITE,youtube", group.youtube, true],
   ["GEOSITE,google", group.google, true],
+  ...["solscan.io", "dydx.trade", "aicoin.com"].map(host => ["DOMAIN-SUFFIX," + host, group.crypto, true]),
   [use("crypto"), group.crypto, true],
   ["GEOSITE,category-cryptocurrency", group.crypto, true],
   // 专用地区服务先于总分类；Apple TV+ 先于通用苹果服务。
@@ -95,4 +103,4 @@ const routes = [
   ["MATCH", group.default]
 ];
 
-module.exports = { version: "2.5", group, providers, routes };
+module.exports = { version: "2.6", group, providers, routes };

@@ -219,6 +219,11 @@ async function run() {
     await selectAll();
     check(await controller.get(group.youtube), group.google, 'YouTube follows Google by default');
     const tests = {...require('./media-cases.cjs'),
+      'grokusercontent.com': 'ai', 'spacexsi.com': 'ai', 'www.ku6.com': 'direct',
+      'aicoinstorge.com': 'crypto', 'www.aicoin.com': 'crypto', 'solscan.io': 'crypto',
+      'dydx.trade': 'crypto', 'www.tradingview.com': 'default', 'www.tiktok.com': 'default',
+      'www.deepseek.com': 'direct', 'www.doubao.com': 'direct', 'www.kimi.com': 'direct',
+      'www.trae.cn': 'direct', 'www.trae.ai': 'ai',
       'api.openai.com': 'ai', 'api.anthropic.com': 'ai', 'storage.googleapis.com': 'google',
       'www.msn.cn': 'direct', 'api.msn.com': 'microsoft', 'assets.msn.com': 'microsoft',
       'img-s-msn-com.akamaized.net': 'microsoft', 'challenges.cloudflare.com': 'default',
@@ -306,6 +311,9 @@ async function run() {
     check(await requestAt(tcpInlets.cn, 'domestic-probe.audit.iana.org'), 'direct', source + ': known domestic IP after failed downloads');
     check(await requestThrough(mixedPort, 'domestic-probe.audit.iana.org'), 'default', source + ': domain-only fallback after failed downloads');
     check(await requestAt(tcpInlets.telegram, ips.foreign), 'telegram', source + ': cold start Telegram GeoIP backup');
+    for (const target of ['grokusercontent.com','spacexsi.com']) {
+      check(await requestThrough(mixedPort,target),'ai',source + ': AI resources without downloads');
+    }
     const degraded = {};
     for (const target of ['chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'api.binance.com', 'www.linetv.tw']) degraded[target] = await requestThrough(mixedPort, target);
     check(degraded['chatgpt.com'], 'ai', source + ': native ChatGPT fallback after failed downloads');
