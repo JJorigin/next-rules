@@ -208,6 +208,7 @@
       "DOMAIN-SUFFIX,antigravity-unleash.goog",
       "DOMAIN-SUFFIX,flow.google",
       "DOMAIN-SUFFIX,flow.google.com",
+      "DOMAIN-SUFFIX,g.ai",
       "DOMAIN-SUFFIX,geller-pa.googleapis.com",
       "DOMAIN-SUFFIX,gemini.gstatic.com",
       "DOMAIN-SUFFIX,gemma.ai",
@@ -408,8 +409,8 @@
     ]
   },
   "counts": {
-    "ai_total": 362,
-    "ai_exact": 294,
+    "ai_total": 363,
+    "ai_exact": 295,
     "ai_regex": 1,
     "ai_deferred": 29,
     "ai_excluded": 38,
@@ -614,6 +615,7 @@
         "DOMAIN-SUFFIX,antigravity-unleash.goog",
         "DOMAIN-SUFFIX,flow.google",
         "DOMAIN-SUFFIX,flow.google.com",
+        "DOMAIN-SUFFIX,g.ai",
         "DOMAIN-SUFFIX,geller-pa.googleapis.com",
         "DOMAIN-SUFFIX,gemini.gstatic.com",
         "DOMAIN-SUFFIX,gemma.ai",
