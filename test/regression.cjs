@@ -204,7 +204,11 @@ async function run() {
   async function loadedFileRules(skip = []) {
     for (let attempt = 0; attempt < 100; attempt++) {
       const loaded = await ruleStates();
-      if (Object.entries(sourceCache.providers).filter(([id, item]) => item.payload.length && !skip.includes(id)).every(([id]) => loaded['next-rules-v2-' + id]?.ruleCount > 0)) return loaded;
+      // An HTTP fallback can be non-empty before the file has finished loading.
+      const ready = Object.entries(sourceCache.providers).every(([id, item]) =>
+        !item.payload.length || skip.includes(id) ||
+        loaded['next-rules-v2-' + id]?.ruleCount === item.payload.length);
+      if (ready && loaded['next-rules-v2-telegram-ip']?.ruleCount > 0) return loaded;
       await wait(50);
     }
     throw Error('file rule providers did not finish loading');

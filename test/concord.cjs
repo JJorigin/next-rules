@@ -167,7 +167,11 @@ async function run() {
   }
   for (let attempt = 0; attempt < 50; attempt++) {
     const loaded = (await call('provider.list')).providers;
-    if (loaded.length && (cold || loaded.every(p=>p.count > 0))) break;
+    const sizes = new Map(loaded.map(p=>[p.name,p.count]));
+    if (loaded.length && Object.entries(providers).every(([id,entry])=>{
+      const key = 'next-rules-v2-'+id;
+      return sizes.get(key) === (cold ? (config['rule-providers'][key].payload?.length || 0) : entry.payload.length);
+    })) break;
     await h.wait(100);
   }
   const counts = new Map((await call('provider.list')).providers.map(p=>[p.name,p.count]));
