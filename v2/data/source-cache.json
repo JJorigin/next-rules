@@ -304,6 +304,7 @@
       "DOMAIN-SUFFIX,oaistatsig.com",
       "DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net",
       "DOMAIN-SUFFIX,openai.org",
+      "DOMAIN-SUFFIX,openaifoundation.org",
       "DOMAIN-SUFFIX,openaimerge.com",
       "DOMAIN-SUFFIX,searchgpt.com",
       "DOMAIN-SUFFIX,turn.livekit.cloud",
@@ -409,8 +410,8 @@
     ]
   },
   "counts": {
-    "ai_total": 363,
-    "ai_exact": 295,
+    "ai_total": 364,
+    "ai_exact": 296,
     "ai_regex": 1,
     "ai_deferred": 29,
     "ai_excluded": 38,
@@ -697,6 +698,7 @@
         "DOMAIN-SUFFIX,oaistatsig.com",
         "DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net",
         "DOMAIN-SUFFIX,openai.org",
+        "DOMAIN-SUFFIX,openaifoundation.org",
         "DOMAIN-SUFFIX,openaimerge.com",
         "DOMAIN-SUFFIX,searchgpt.com",
         "DOMAIN-SUFFIX,turn.livekit.cloud",
