@@ -45,10 +45,10 @@
   },
   "counts": {
     "ai_total": 364,
-    "ai_exact": 296,
+    "ai_exact": 284,
     "ai_regex": 1,
     "ai_deferred": 29,
-    "ai_excluded": 38,
+    "ai_excluded": 50,
     "voice_official": 859
   }
 }

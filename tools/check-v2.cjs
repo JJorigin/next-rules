@@ -40,6 +40,7 @@ for (const key of Object.keys(base)) assert.deepEqual(local[key], base[key], key
 assert.ok(!Object.hasOwn(normalize(ctx.main({})), "dns"), "the local script leaves absent DNS absent");
 
 for (const config of [remote, local]) {
+  const guard = config === remote ? ["REJECT"] : [];
   const map = groups(config);
   for (const [key, name] of Object.entries(group)) {
     const entry = map[name];
@@ -49,10 +50,10 @@ for (const config of [remote, local]) {
       assert.ok(!entry.proxies?.includes("DIRECT"), name);
       assert.ok(entry["exclude-type"].split("|").includes("Direct"), name);
     } else if (key === "youtube") {
-      assert.deepEqual(entry.proxies.slice(0, 3), [group.google, group.auto, "DIRECT"], name);
+      assert.deepEqual(entry.proxies.slice(0, 3 + guard.length), [group.google, group.auto, ...guard, "DIRECT"], name);
       assert.equal(entry["default-selected"], group.google, name);
     } else {
-      assert.deepEqual(entry.proxies.slice(0, 2), [group.auto, "DIRECT"], name);
+      assert.deepEqual(entry.proxies.slice(0, 2 + guard.length), [group.auto, ...guard, "DIRECT"], name);
       assert.equal(entry["default-selected"], group.auto, name);
     }
   }
@@ -115,7 +116,8 @@ for (const [section, owner] of [["global", group.media], ["apac", group.mediaAsi
       const provider = remote["rule-providers"]["next-rules-v2-media-" + item.id];
       assert.equal(provider.type, "http", item.name);
       const extension = item.format === "text" ? "txt" : "yaml";
-      assert.equal(provider.url, "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/" + item.id + "." + extension, item.name);
+      const file = item.id === "crunchyroll" ? "crunchyroll-domains.yaml" : "upstream/" + item.id + "." + extension;
+      assert.equal(provider.url, "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/" + file, item.name);
       assert.equal(provider.interval, 86400, item.name);
       assert.ok(rules.some((rule) =>
         rule.includes("RULE-SET,next-rules-v2-media-" + item.id) &&
@@ -191,7 +193,8 @@ for (const row of ["DOMAIN,assets.msn.com", "DOMAIN,api.msn.com", "DOMAIN,api.cl
   assert.ok(excluded.has(row) || !ai.includes(row), "shared service is excluded from dedicated AI routes: " + row);
 }
 assert.ok(!remote["rule-providers"]["next-rules-v2-ai"], "the independently updated complete provider is retired");
-assert.ok(rules.indexOf("GEOSITE,category-ai-!cn," + group.ai) > domesticIp);
+const aiService = rules.findIndex(row => row.startsWith("AND,((GEOSITE,category-ai-!cn),(NOT,") && row.endsWith("," + group.ai));
+assert.ok(direct < aiService && aiService < domesticIp);
 for(const tag of ['openai','anthropic','google-gemini','cursor','github-copilot','perplexity','poe','windsurf','elevenlabs']){
   assert.ok(rules.indexOf('GEOSITE,'+tag+','+group.ai) > domainIndex && rules.indexOf('GEOSITE,'+tag+','+group.ai) < direct);
 }
@@ -213,7 +216,12 @@ for (const [name, provider] of Object.entries(remote["rule-providers"])) {
   if (provider.type !== "http") continue;
   assert.equal(provider.proxy, group.default, name + " download uses the explicit proxy");
   assert.equal(provider.interval, 86400);
-  assert.ok(!Object.hasOwn(provider, "payload"), name + " must not embed domain or IP snapshots");
+  if (provider.payload) {
+    const isAI = name.endsWith("-ai-domain") || name.endsWith("-ai-regex");
+    assert.ok(provider.payload.length > 0 && provider.payload.length <= (isAI ? 160 : 16));
+    const upstream = sourceCache.providers[name.slice("next-rules-v2-".length)].payload;
+    assert.ok(provider.payload.every(row => /^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-REGEX),/.test(row) && upstream.includes(row)));
+  }
   assert.ok(!Object.hasOwn(provider, "legacyUrl"), name + " must not expose internal metadata to Mihomo");
 }
 for (const condition of [voiceRule, "RULE-SET,next-rules-v2-telegram-ip," + group.telegram + ",no-resolve", "GEOIP,netflix," + group.media + ",no-resolve"]) {
@@ -243,19 +251,33 @@ assert.deepEqual(normalize(ctx.main(normalize(staleWithDns))), staleWithDns);
 
 const aiDomainName = "next-rules-v2-ai-domain";
 const aiDomain = remote["rule-providers"][aiDomainName];
-assert.ok(aiDomain.url.endsWith("?v=2.5"));
-assert.equal(aiDomain.path, "./providers/ai-v2.5/" + aiDomainName + ".yaml");
+assert.ok(aiDomain.url.endsWith("?v=2.7"));
+assert.equal(aiDomain.path, "./providers/ai-v2.7/" + aiDomainName + ".yaml");
+const v26 = normalize(local);
+const previous26 = v26["rule-providers"][aiDomainName];
+previous26.url = previous26.url.replace("?v=2.7", "?v=2.5");
+previous26.path = "./providers/ai-v2.5/" + aiDomainName + ".yaml";
+delete previous26.payload;
+assert.deepEqual(normalize(ctx.main(v26)),local,"migrate 2.6 provider and cold cache");
+const from26Text = normalize(local);
+const oldText = "next-rules-v2-media-crunchyroll";
+Object.assign(from26Text["rule-providers"][oldText], {
+  format:"text", path:"./providers/verified/" + oldText + ".text",
+  url:"https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt"
+});
+delete from26Text["rule-providers"][oldText].payload;
+assert.deepEqual(normalize(ctx.main(from26Text)), local);
 const previousAiDomain = {
   ...aiDomain,
-  url: aiDomain.url.replace("?v=2.5", "?v=2.4"),
+  url: aiDomain.url.replace("?v=2.7", "?v=2.4"),
   path: "./providers/ai/" + aiDomainName + ".yaml"
 };
 const from24 = {...normalize(local), "rule-providers": {...normalize(local["rule-providers"]), [aiDomainName]: previousAiDomain}};
-assert.deepEqual(normalize(ctx.main(normalize(from24))), local, "a 2.4 cache cannot be reused as the active 2.5 AI source");
+assert.deepEqual(normalize(ctx.main(normalize(from24))), local, "a 2.4 cache cannot be reused as the active 2.7 AI source");
 const from24WithDns = normalize(ctx.main({...normalize(from24), dns: previousDns}));
 assert.deepEqual(from24WithDns.dns, previousDns);
 assert.deepEqual(from24WithDns["rule-providers"][aiDomainName], previousAiDomain);
-assert.equal(from24WithDns["rule-providers"][aiDomainName + "-2"].path, "./providers/ai-v2.5/" + aiDomainName + "-2.yaml");
+assert.equal(from24WithDns["rule-providers"][aiDomainName + "-2"].path, "./providers/ai-v2.7/" + aiDomainName + "-2.yaml");
 assert.ok(from24WithDns.rules.includes("RULE-SET," + aiDomainName + "-2," + group.ai + ",no-resolve"));
 assert.deepEqual(normalize(ctx.main(normalize(from24WithDns))), from24WithDns);
 const downloadConflict = normalize(ctx.main({

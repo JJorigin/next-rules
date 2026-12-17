@@ -55,6 +55,8 @@ jobs:
         run: |
           python test/check-panel-source.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python test/build-mmwx.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           go build -o .cache/panel-merge.exe ./test/panel-merge.go
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python test/fetch-resources.py
@@ -73,6 +75,8 @@ jobs:
             node test/ip-resolution.cjs $variant --metadb --ipv6
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+          node test/regression.cjs 1.19.35 --mmwx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
             node test/http-update.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

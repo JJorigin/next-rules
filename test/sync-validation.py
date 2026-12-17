@@ -81,10 +81,19 @@ class SourceValidation(unittest.TestCase):
                 provider = providers[key]
                 self.assertTrue(provider["url"].startswith(sync.OWN_RAW + "rules/"))
                 self.assertEqual(provider["legacyUrl"], metadata[key]["url"])
-                self.assertEqual(generated[provider["url"].removeprefix(sync.OWN_RAW)], raw[key])
+                served = generated[provider["url"].removeprefix(sync.OWN_RAW)]
+                if key == "media-crunchyroll":
+                    self.assertEqual(provider["format"], "yaml")
+                    self.assertEqual(sync.parse_rows(served, "yaml", sync.DOMAIN_TYPES), provider["payload"])
+                    self.assertEqual(generated["rules/media/upstream/crunchyroll.txt"], raw[key])
+                else:
+                    self.assertEqual(served, raw[key])
 
     def test_shared_domains_and_networks_stay_out_of_ai_routes(self):
         for row in [
+            "DOMAIN-SUFFIX,algolia.net", "DOMAIN,clientstream.launchdarkly.com",
+            "DOMAIN,cdn.growthbook.io", "DOMAIN,cdn.usefathom.com", "DOMAIN,location.microsoft.com",
+            "DOMAIN,ocsp.identrust.com", "DOMAIN,api.segment.io", "DOMAIN,starling.zijieapi.com",
             "GEOSITE,cn", "DOMAIN-SUFFIX,google.com", "DOMAIN-SUFFIX,amazonaws.com",
             "DOMAIN,assets.msn.com", "DOMAIN-SUFFIX,msn.com",
             "DOMAIN,storage.googleapis.com", "DOMAIN,challenges.cloudflare.com",

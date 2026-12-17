@@ -33,11 +33,20 @@ jobs:
         run: |
           python test/check-panel-source.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python test/build-mmwx.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           go build -o .cache/panel-merge.exe ./test/panel-merge.go
       - name: Fetch verified official test resources
         env:
           NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
         run: python test/fetch-resources.py
+      - name: Record tested inputs
+        run: |
+          '### Tested input digests' >> $env:GITHUB_STEP_SUMMARY
+          '~~~json' >> $env:GITHUB_STEP_SUMMARY
+          Get-Content -Raw .cache/resources/manifest.json >> $env:GITHUB_STEP_SUMMARY
+          Get-Content -Raw rules/sources.json >> $env:GITHUB_STEP_SUMMARY
+          '~~~' >> $env:GITHUB_STEP_SUMMARY
       - name: Test real Windows cores
         run: |
           foreach ($variant in @('1.19.33', '1.19.34', '1.19.35', 'flclash')) {
@@ -52,9 +61,15 @@ jobs:
             node test/ip-resolution.cjs $variant --metadb --ipv6
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+          node test/regression.cjs 1.19.35 --mmwx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
             node test/http-update.cjs $variant
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
       - name: Check FlClash Concord desktop routing
-        run: node test/concord.cjs
+        run: |
+          foreach ($mode in @('panel','mmwx','empty','cold')) {
+            node test/concord.cjs $mode
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

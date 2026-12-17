@@ -10,6 +10,7 @@ const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const resources = path.join(root, '.cache/resources');
 const manifest = require(path.join(resources, 'manifest.json'));
+const testV3 = process.argv.includes('--mmwx');
 const variant = process.argv[2] || '1.19.34';
 const binary = manifest.cores[variant];
 assert.ok(binary, 'unknown core variant');
@@ -96,7 +97,7 @@ async function run() {
   nodes.push({...nodes[0], name:'官方 HK 01'});
   const mixedPort = await harness.reserveMixed();
   const dnsPort = await localDNS();
-  const health = http.createServer((_req, res) => {res.writeHead(204);res.end();});
+  const health = http.createServer((_req, res) => {res.writeHead(_req.url === '/unavailable' ? 503 : 204);res.end();});
   const healthPort = await bind(health, 'listen');
   closers.push(() => close(health));
   const tcpInlets = {}, udpInlets = {}, tunnels = [];
@@ -124,6 +125,8 @@ async function run() {
     tunnels.push({network: ['tcp'], address: host + ':' + port, target: address(value, 80)});
   }
   const udpTargets = {
+    'stun.chat.bilibili.com': ['default', 3478], 'stun.voip.blackberry.com': ['default', 3478],
+    'stun.l.google.com': ['google', 19302],
     'www.youtube.com': ['youtube', 443], 'probe.googlevideo.com': ['youtube', 443],
     'tv.apple.com': ['media', 443], 'www.max.com': ['media', 443], 'www.hulu.jp': ['apac', 443],
     'chatgpt.com': ['ai', 443], 'audit-default.iana.org': ['default', 443],
@@ -158,10 +161,18 @@ async function run() {
         'override-destination': false, sniff: {HTTP: {ports: [80], 'override-destination': false}}}
     };
     const config = source === 'js' ? normalize(ctx.main(normalize(runtime))) : {...normalize(panel), ...runtime};
+    if (source === 'mmwx') {
+      const input = empty ? (empty === 'metadata' ? nodes.filter(n=>n.name==='剩余流量：0') : [])
+        : [...nodes,{...nodes[0],name:'traffic: 12'}];
+      const rendered = require('./mmwx.cjs')(input);
+      Object.assign(config, rendered, {proxies: rendered.proxies || []});
+      if (empty) delete config['mixed-port'];
+    }
     check(config.dns, runtime.dns, source + ': original DNS is used by the core');
     if (source === 'panel') config['proxy-groups'].find(g => g.name === 'PROXY').proxies = [...runtime.proxies.map(p => p.name), 'DIRECT'];
     if (!empty) config.rules = config.rules.map(rule => rule.replace(/,DIRECT(?=,|$)/g, ',' + nodeName('direct')));
-    config['proxy-groups'].find(g => g.name === group.auto).url = 'http://' + host + ':' + healthPort;
+    const auto = config['proxy-groups'].find(g => g.name === group.auto);
+    if (auto) auto.url = 'http://' + host + ':' + healthPort;
     for (const [name, provider] of Object.entries(config['rule-providers'])) {
       if (provider.type !== 'http') continue;
       provider.type = 'file';
@@ -198,7 +209,7 @@ async function run() {
     }
     throw Error('file rule providers did not finish loading');
   }
-  for (const source of ['panel', 'js']) {
+  for (const source of (testV3 ? ['mmwx'] : ['panel', 'js'])) {
     await controller.setup(profile(source));
     const loaded = await loadedFileRules();
     for (const [id, entry] of Object.entries(sourceCache.providers)) {
@@ -251,6 +262,12 @@ async function run() {
     ]) {
       check(await requestThrough(mixedPort, target), expected, source + ': independent ' + target);
     }
+    for (const host of ['context7.com','deepwiki.com','arena.ai','openrouter.ai','grok.com','api.x.ai','www.trae.ai']) {
+      check(await requestAt(tcpInlets.cn,host),'ai',source + ': AI before domestic IP ' + host);
+    }
+    for (const host of ['envato.com','themeforest.net','liveperson.net','abc-dsn.algolia.net','clientstream.launchdarkly.com','location.microsoft.com','cdn.growthbook.io','ocsp.identrust.com','cdn.usefathom.com']) {
+      check((await requestThrough(mixedPort,host)) === 'ai',false,source + ': shared ' + host);
+    }
     const known = {};
     for (const [target, expected] of [['www.youtube.com', 'youtube'], ['accounts.google.com', 'google'], ['chatgpt.com', 'ai'], ['tv.apple.com', 'media'], ['www.max.com', 'media'], ['www.viu.com', 'apac'], ['www.baidu.com', 'direct'], ['audit-unknown.iana.org', null]]) {
       for (const key of ['cn', 'foreign', 'cn6', 'foreign6']) {
@@ -276,11 +293,20 @@ async function run() {
     check(await datagram('voice-other-port'), ['default'], source + ': an unrelated UDP port does not use the voice route');
     for (const name of [group.ai, group.google, group.youtube, group.media, group.mediaAsia, group.telegram, group.default]) await controller.select(name, 'TCP-only');
     for (const target of Object.keys(udpTargets)) check(await datagram(target), [], source + ': unsupported UDP must reject ' + target);
-    await controller.setup(profile(source, true));
-    const empty = await controller.all();
-    check(empty[group.auto].all, ['REJECT'], source + ': empty auto');
-    check(empty[group.auto].now, 'REJECT', source + ': empty auto exit');
-    check(empty[group.default].all, [group.auto], source + ': empty default');
+    for (const mode of testV3 ? [true,'metadata'] : [true]) {
+      await controller.setup(profile(source, mode));
+      const empty = await controller.all();
+      if (testV3) {
+        for (const [key,name] of Object.entries(group)) {
+          if (key === 'auto' || key === 'ads') continue;
+          check(empty[name].now, key === 'youtube' ? group.google : 'REJECT', 'V3 empty ' + key);
+        }
+      } else {
+        check(empty[group.auto].all, ['REJECT'], source + ': empty auto');
+        check(empty[group.auto].now, 'REJECT', source + ': empty auto exit');
+        check(empty[group.default].all, [group.auto], source + ': empty default');
+      }
+    }
     // Native domain classification keeps recognized AI on its scene when the precise view is unavailable.
     const partial = profile(source);
     const missingView = partial['rule-providers']['next-rules-v2-ai-domain'];
@@ -288,12 +314,12 @@ async function run() {
     missingView.proxy = group.default;missingView.path = path.join(home, 'partial-' + source + '-ai-domain.yaml');
     await controller.setup(partial);
     const partialState = await loadedFileRules(['ai-domain']);
-    check(partialState['next-rules-v2-ai-domain'].ruleCount, 0, source + ': precise AI view is missing');
+    check(partialState['next-rules-v2-ai-domain'].ruleCount, missingView.payload.length, source + ': startup AI rules');
     await selectAll();
     for (const target of ['auditcn.chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'www.baidu.com', 'www.deepseek.com', 'www.kimi.com', 'auditcn.kimi.ai', 'auditcn.moonshot.ai']) {
       check(await requestThrough(mixedPort, target), ['www.baidu.com','www.deepseek.com','www.kimi.com','auditcn.kimi.ai','auditcn.moonshot.ai'].includes(target) ? 'direct' : 'ai', source + ': native fallback with missing precise view ' + target);
     }
-    // Pure remote references have no built-in data: record empty providers on a failed cold start.
+    // No valid cache or first download is available.
     const cold = profile(source);
     for (const [name, provider] of Object.entries(cold['rule-providers'])) {
       if (provider.type !== 'file') continue;
@@ -305,7 +331,7 @@ async function run() {
     await selectAll();
     const unavailable = await ruleStates();
     for (const id of Object.keys(sourceCache.providers).filter(id => sourceCache.providers[id].payload.length)) {
-      check(unavailable['next-rules-v2-' + id].ruleCount, 0, source + ': failed first download leaves provider empty ' + id);
+      check(unavailable['next-rules-v2-' + id].ruleCount, cold['rule-providers']['next-rules-v2-' + id].payload?.length || 0, source + ': verified first-download fallback ' + id);
     }
     check(await requestThrough(mixedPort, 'www.baidu.com'), 'direct', source + ': known domestic domain after failed downloads');
     check(await requestAt(tcpInlets.cn, 'domestic-probe.audit.iana.org'), 'direct', source + ': known domestic IP after failed downloads');
@@ -314,14 +340,38 @@ async function run() {
     for (const target of ['grokusercontent.com','spacexsi.com']) {
       check(await requestThrough(mixedPort,target),'ai',source + ': AI resources without downloads');
     }
+    for (const [target,expected] of Object.entries({
+      'www.linetv.tw':'apac','www.channel4.com':'media','www.crunchyroll.com':'media',
+      'grok.com':'ai','www.qoder.com':'ai','api.x.ai':'ai','openrouter.ai':'ai',
+      'www.trae.ai':'ai','trae-api-sg.mchost.guru':'ai','anthropic.com.cn':'ai',
+      'www.kimi.ai':'direct','www.qwen.ai':'direct','www.trae.cn':'direct'
+    })) {
+      check(await requestThrough(mixedPort,target),expected,source + ': cold ' + target);
+      check(await requestAt(tcpInlets.cn,target),expected,source + ': cold CN ' + target);
+    }
+    // A native rule counts only when a real core still chooses AI with no providers.
+    if (variant === '1.19.35' && source === 'panel') {
+      const rows = sourceCache.providers['ai-domain'].payload;
+      const targets = rows.flatMap(row => {
+        const [kind,host] = row.split(',');
+        return kind==='DOMAIN' ? [host] : [host,'nrtest.' + host];
+      });
+      for (let i=0;i<targets.length;i+=4) {
+        await Promise.all(targets.slice(i,i+4).map(async host=>{
+          check(await requestThrough(mixedPort,host),'ai','AI cold domain '+host);
+          check(await requestAt(tcpInlets.cn,host),'ai','AI cold known address '+host);
+        }));
+      }
+    }
     const degraded = {};
     for (const target of ['chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'api.binance.com', 'www.linetv.tw']) degraded[target] = await requestThrough(mixedPort, target);
     check(degraded['chatgpt.com'], 'ai', source + ': native ChatGPT fallback after failed downloads');
     check(degraded['gemini.google.com'], 'ai', source + ': native Gemini fallback after failed downloads');
     check(degraded['copilot.microsoft.com'], 'ai', source + ': native Copilot fallback after failed downloads');
     check(degraded['api.binance.com'], 'crypto', source + ': native crypto fallback after failed downloads');
-    observations.push({source, tcp, known, processResults, failedColdStart: {providersEmpty: Object.keys(sourceCache.providers), classificationReady: false, observedRoutes: degraded}});
+    observations.push({source, tcp, known, processResults, failedColdStart: {providersOffline: Object.keys(sourceCache.providers), classificationReady: false, observedRoutes: degraded}});
   }
+  if (testV3) return controller.version();
   const supplied = profile('js');
   const providerFile = path.join(home, 'node-provider.json');
   fs.writeFileSync(providerFile, JSON.stringify({proxies: supplied.proxies}));
@@ -354,7 +404,7 @@ run().then(value => {version = value;}).catch(error => {
   await harness.cleanup();
   const result = {variant, version, checks, failed: Boolean(process.exitCode), observations,
     scope: 'Loopback rule selection and UDP rejection, actual process names, controlled DNS and known-IP sniffing. No system TUN, public exit, login, playback or comprehensive WebRTC guarantee.'};
-  fs.writeFileSync(path.join(root, '.cache/results-' + variant + '.json'), JSON.stringify(result, null, 2) + '\n');
+  fs.writeFileSync(path.join(root, '.cache/results-' + (testV3 ? 'mmwx-' : '') + variant + '.json'), JSON.stringify(result, null, 2) + '\n');
   fs.writeFileSync(path.join(home, 'core.log'), harness.logs());
   console.log(JSON.stringify({variant, version, checks, failed: result.failed}));
 });

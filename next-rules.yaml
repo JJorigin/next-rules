@@ -1,4 +1,4 @@
-# Next-Rules 2.6 · 3X-UI 远程路由
+# Next-Rules 2.7 · 3X-UI 远程路由
 # 在面板中启用路由并填写此文件地址，客户端使用面板生成的完整订阅。
 # DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
@@ -15,10 +15,110 @@ rule-providers:
     type: "http"
     behavior: "classical"
     format: "yaml"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=2.5"
+    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=2.7"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
-    path: "./providers/ai-v2.5/next-rules-v2-ai-domain.yaml"
+    payload:
+      - "DOMAIN-SUFFIX,firefly.adobe.com"
+      - "DOMAIN-SUFFIX,firefly.adobe.io"
+      - "DOMAIN,aws-language-servers.us-east-1.amazonaws.com"
+      - "DOMAIN,aws-toolkit-language-servers.amazonaws.com"
+      - "DOMAIN,codewhisperer.us-east-1.amazonaws.com"
+      - "DOMAIN,idetoolkits-hostedfiles.amazonaws.com"
+      - "DOMAIN,idetoolkits.amazonwebservices.com"
+      - "DOMAIN,q-developer-integration.us-east-1.api.aws"
+      - "DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com"
+      - "DOMAIN-SUFFIX,q.us-east-1.amazonaws.com"
+      - "DOMAIN-SUFFIX,anthropic.com.cn"
+      - "DOMAIN-SUFFIX,modelcontextprotocol.com"
+      - "DOMAIN-SUFFIX,modelcontextprotocol.io"
+      - "DOMAIN-SUFFIX,modelcontextprotocol.net"
+      - "DOMAIN-SUFFIX,modelcontextprotocol.org"
+      - "DOMAIN,anthropic-com.ghost.io"
+      - "DOMAIN,anthropic.auth0.com"
+      - "DOMAIN,anthropic.com.cdn.cloudflare.net"
+      - "DOMAIN-SUFFIX,interface.feedback"
+      - "DOMAIN-SUFFIX,lcicat.org"
+      - "DOMAIN-SUFFIX,lcicollections.org"
+      - "DOMAIN-SUFFIX,mcpservertest.online"
+      - "DOMAIN-SUFFIX,muthos.com"
+      - "DOMAIN-SUFFIX,sillylittleguy.org"
+      - "DOMAIN-SUFFIX,augmentcode.com"
+      - "DOMAIN-SUFFIX,bfl.ai"
+      - "DOMAIN-SUFFIX,bolt.new"
+      - "DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com"
+      - "DOMAIN-SUFFIX,trae-api-sg.mchost.guru"
+      - "DOMAIN-SUFFIX,tron-sg.bytelemon.com"
+      - "DOMAIN-SUFFIX,character.ai"
+      - "DOMAIN-SUFFIX,civitai.com"
+      - "DOMAIN-SUFFIX,ai.cloudflare.com"
+      - "DOMAIN-SUFFIX,continue.dev"
+      - "DOMAIN,gateway.bingviz.microsoft.net"
+      - "DOMAIN,gateway.bingviz.microsoftapp.net"
+      - "DOMAIN,sydney.bing.com"
+      - "DOMAIN-SUFFIX,api.microsoftapp.net"
+      - "DOMAIN-SUFFIX,client-api.arkoselabs.com"
+      - "DOMAIN-SUFFIX,edgeservices.bing.com"
+      - "DOMAIN-SUFFIX,observeit.net"
+      - "DOMAIN-SUFFIX,deepinfra.com"
+      - "DOMAIN-SUFFIX,descript.com"
+      - "DOMAIN-SUFFIX,eigent.ai"
+      - "DOMAIN-SUFFIX,factory.ai"
+      - "DOMAIN-SUFFIX,fireworks.ai"
+      - "DOMAIN-SUFFIX,gamma.app"
+      - "DOMAIN-SUFFIX,genspark.ai"
+      - "DOMAIN-SUFFIX,ai.google.dev"
+      - "DOMAIN-SUFFIX,grammarly.com"
+      - "DOMAIN-SUFFIX,heygen.com"
+      - "DOMAIN-SUFFIX,ideogram.ai"
+      - "DOMAIN-SUFFIX,inflection.ai"
+      - "DOMAIN-SUFFIX,pi.ai"
+      - "DOMAIN-SUFFIX,kilo.ai"
+      - "DOMAIN-SUFFIX,kilo.codes"
+      - "DOMAIN-SUFFIX,leonardo.ai"
+      - "DOMAIN-SUFFIX,lmarena.ai"
+      - "DOMAIN-SUFFIX,lovable.dev"
+      - "DOMAIN-SUFFIX,lumalabs.ai"
+      - "DOMAIN,ai.developer.meta.com"
+      - "DOMAIN,llama.developer.meta.com"
+      - "DOMAIN-SUFFIX,atmeta.com"
+      - "DOMAIN-SUFFIX,llamameta.net"
+      - "DOMAIN-SUFFIX,novita.ai"
+      - "DOMAIN-SUFFIX,ai.com"
+      - "DOMAIN-SUFFIX,openaiapi-site.azureedge.net"
+      - "DOMAIN-SUFFIX,openaicom.imgix.net"
+      - "DOMAIN,openai-api.arkoselabs.com"
+      - "DOMAIN-SUFFIX,otter.ai"
+      - "DOMAIN-SUFFIX,phind.com"
+      - "DOMAIN-SUFFIX,pika.art"
+      - "DOMAIN-SUFFIX,qoder.com"
+      - "DOMAIN-SUFFIX,recraft.ai"
+      - "DOMAIN-SUFFIX,replicate.com"
+      - "DOMAIN-SUFFIX,replicate.delivery"
+      - "DOMAIN-SUFFIX,repl.co"
+      - "DOMAIN-SUFFIX,repl.it"
+      - "DOMAIN-SUFFIX,replit.app"
+      - "DOMAIN-SUFFIX,replit.com"
+      - "DOMAIN-SUFFIX,replit.dev"
+      - "DOMAIN-SUFFIX,runway.com"
+      - "DOMAIN-SUFFIX,runwayml.com"
+      - "DOMAIN-SUFFIX,ampcode.com"
+      - "DOMAIN-SUFFIX,ampworkers.com"
+      - "DOMAIN-SUFFIX,cody.dev"
+      - "DOMAIN-SUFFIX,sourcegraph.com"
+      - "DOMAIN-SUFFIX,stability.ai"
+      - "DOMAIN-SUFFIX,suno.ai"
+      - "DOMAIN-SUFFIX,suno.com"
+      - "DOMAIN-SUFFIX,synthesia.io"
+      - "DOMAIN-SUFFIX,tabnine.com"
+      - "DOMAIN-SUFFIX,together.ai"
+      - "DOMAIN-SUFFIX,together.xyz"
+      - "DOMAIN-SUFFIX,udio.com"
+      - "DOMAIN-SUFFIX,v0.app"
+      - "DOMAIN-SUFFIX,v0.dev"
+      - "DOMAIN-SUFFIX,you.com"
+      - "DOMAIN-SUFFIX,zed.dev"
+    path: "./providers/ai-v2.7/next-rules-v2-ai-domain.yaml"
   next-rules-v2-ai-regex:
     type: "http"
     behavior: "classical"
@@ -26,6 +126,8 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-regex.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
     path: "./providers/next-rules-v2-ai-regex.yaml"
   next-rules-v2-ai-voice:
     type: "http"
@@ -50,6 +152,9 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/channel4.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,channel4.com"
+      - "DOMAIN-SUFFIX,c4assets.com"
     path: "./providers/verified/next-rules-v2-media-channel4.yaml"
   next-rules-v2-media-itv:
     type: "http"
@@ -58,6 +163,9 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/itv.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,itv.com"
+      - "DOMAIN-SUFFIX,itvstatic.com"
     path: "./providers/verified/next-rules-v2-media-itv.yaml"
   next-rules-v2-media-fubo:
     type: "http"
@@ -66,15 +174,22 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/fubo.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,fubo.tv"
+      - "DOMAIN-SUFFIX,fubotv.com"
     path: "./providers/verified/next-rules-v2-media-fubo.yaml"
   next-rules-v2-media-crunchyroll:
     type: "http"
     behavior: "classical"
-    format: "text"
-    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt"
+    format: "yaml"
+    url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/crunchyroll-domains.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
-    path: "./providers/verified/next-rules-v2-media-crunchyroll.text"
+    payload:
+      - "DOMAIN-SUFFIX,crunchyroll.com"
+      - "DOMAIN-SUFFIX,crunchyrollcdn.com"
+      - "DOMAIN-SUFFIX,crunchyrollsvc.com"
+    path: "./providers/verified/next-rules-v2-media-crunchyroll.yaml"
   next-rules-v2-media-linetv:
     type: "http"
     behavior: "classical"
@@ -90,6 +205,9 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/linetv-domains.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,linetv.tw"
+      - "DOMAIN-SUFFIX,chocotv.com.tw"
     path: "./providers/next-rules-v2-media-linetv-domain.yaml"
   next-rules-v2-media-friday:
     type: "http"
@@ -98,6 +216,8 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/friday.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,friday.tw"
     path: "./providers/verified/next-rules-v2-media-friday.yaml"
   next-rules-v2-media-hulujp:
     type: "http"
@@ -106,6 +226,9 @@ rule-providers:
     url: "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/hulujp.yaml"
     interval: 86400
     proxy: "🚀 默认代理 [自选]"
+    payload:
+      - "DOMAIN-SUFFIX,hulu.jp"
+      - "DOMAIN-SUFFIX,happyon.jp"
     path: "./providers/verified/next-rules-v2-media-hulujp.yaml"
   next-rules-v2-software:
     type: "inline"
@@ -130,94 +253,94 @@ proxy-groups:
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Direct|Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT"]
   - name: "🤖 AI服务 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "🔍 谷歌服务 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "📺 YouTube [自选]"
     type: "select"
     default-selected: "🔍 谷歌服务 [自选]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["🔍 谷歌服务 [自选]","♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["🔍 谷歌服务 [自选]","♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "🎬 全球流媒体 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "🌏 亚太流媒体 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "💬 电报专用 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "Ⓜ️ 微软服务 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "🍎 苹果服务 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "💰 币圈专用 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "🖥️ 软件分流 [自选]"
     type: "select"
     default-selected: "♻️ 自动选择 [系统]"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Pass|Compatible|Dns|Reject|RejectDrop"
-    proxies: ["♻️ 自动选择 [系统]","DIRECT"]
+    proxies: ["♻️ 自动选择 [系统]","REJECT","DIRECT"]
   - name: "♻️ 自动选择 [系统]"
     type: "url-test"
     empty-fallback: "REJECT"
-    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])"
+    exclude-filter: "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])"
     include-all: true
     exclude-type: "Direct|Pass|Compatible|Dns|Reject|RejectDrop"
     url: "https://cp.cloudflare.com/generate_204"
@@ -229,8 +352,10 @@ proxy-groups:
     proxies: ["REJECT","DIRECT"]
 
 rules:
-  - "GEOSITE,private,DIRECT"
   - "GEOIP,private,DIRECT,no-resolve"
+  - "AND,((NETWORK,UDP),(GEOSITE,CN),(OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.)))),🚀 默认代理 [自选]"
+  - "AND,((NETWORK,UDP),(GEOSITE,CN),(OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.)))),REJECT"
+  - "GEOSITE,private,DIRECT"
   - "GEOSITE,category-ads-all,🛑 广告拦截 [系统]"
   - "RULE-SET,next-rules-v2-ai-domain,🤖 AI服务 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-domain,no-resolve)),REJECT"
@@ -281,6 +406,8 @@ rules:
   - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,dydx.trade)),REJECT"
   - "DOMAIN-SUFFIX,aicoin.com,💰 币圈专用 [自选]"
   - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,aicoin.com)),REJECT"
+  - "DOMAIN-SUFFIX,bitmart.com,💰 币圈专用 [自选]"
+  - "AND,((NETWORK,UDP),(DOMAIN-SUFFIX,bitmart.com)),REJECT"
   - "RULE-SET,next-rules-v2-crypto,💰 币圈专用 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-crypto,no-resolve)),REJECT"
   - "GEOSITE,category-cryptocurrency,💰 币圈专用 [自选]"
@@ -389,6 +516,8 @@ rules:
   - "AND,((NETWORK,UDP),(GEOSITE,category-ai-!cn),(GEOSITE,microsoft)),REJECT"
   - "GEOSITE,microsoft,Ⓜ️ 微软服务 [自选]"
   - "AND,((NETWORK,UDP),(GEOSITE,microsoft)),REJECT"
+  - "AND,((GEOSITE,category-ai-!cn),(NOT,((GEOSITE,envato))),(NOT,((GEOSITE,liveperson)))),🤖 AI服务 [自选]"
+  - "AND,((NETWORK,UDP),(GEOSITE,category-ai-!cn),(NOT,((GEOSITE,envato))),(NOT,((GEOSITE,liveperson)))),REJECT"
   - "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,next-rules-v2-ai-voice,no-resolve)),🤖 AI服务 [自选]"
   - "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,next-rules-v2-ai-voice,no-resolve)),REJECT"
   - "RULE-SET,next-rules-v2-telegram-ip,💬 电报专用 [自选],no-resolve"
@@ -400,8 +529,6 @@ rules:
   - "GEOIP,google,🔍 谷歌服务 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(GEOIP,google,no-resolve)),REJECT"
   - "GEOIP,CN,DIRECT,no-resolve"
-  - "GEOSITE,category-ai-!cn,🤖 AI服务 [自选]"
-  - "AND,((NETWORK,UDP),(GEOSITE,category-ai-!cn)),REJECT"
   - "RULE-SET,next-rules-v2-ai-context,🤖 AI服务 [自选],no-resolve"
   - "AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-context,no-resolve)),REJECT"
   - "AND,((RULE-SET,next-rules-v2-media-linetv,no-resolve),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net)))),🌏 亚太流媒体 [自选]"

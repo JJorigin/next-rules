@@ -27,6 +27,14 @@ OWN_RAW = "https://raw.githubusercontent.com/JJorigin/next-rules/main/"
 DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-REGEX", "DOMAIN-KEYWORD", "GEOSITE"}
 NETWORK_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
 SHARED_AI_HOSTS = {
+    "location.microsoft.com",
+    "cdn.growthbook.io",
+    "cdn.usefathom.com",
+    "abtestvm-sg.bytedance.com",
+    "starling.zijieapi.com",
+    "sf16-short-sg.bytedapm.com",
+    "bing-shopping.microsoft-falcon.io",
+    "developer.meta.com",
     "api.cloudflare.com",
     "google.com",
     "microsoft.com",
@@ -56,7 +64,7 @@ SHARED_AI_HOSTS = {
     "storage.googleapis.com",
     "stripe.com",
 }
-SHARED_AI_SUFFIXES = ("msn.com", "msn.cn", "cloudflareinsights.com", "datadoghq.com", "datadoghq.eu", "sentry.io")
+SHARED_AI_SUFFIXES = ("algolia.net", "launchdarkly.com", "identrust.com", "segment.io", "msn.com", "msn.cn", "cloudflareinsights.com", "datadoghq.com", "datadoghq.eu", "sentry.io")
 # Datadog also serves browser telemetry from separate region-specific domains.
 DATADOG_BROWSER = re.compile(r"(?:^|\.)browser-intake(?:-[a-z0-9]+)?-datadoghq\.(?:com|eu)$")
 # Retain the Anthropic and OpenAI allocations carried by the upstream list.
@@ -229,7 +237,7 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
         # URL and local path migrations keep old AI views out of the current cache.
         "ai-context": {"url": ai_context_url + "?v=2.4", "legacyUrl": ai_context_url,
                        "behavior": "classical", "format": "yaml", "payload": deferred},
-        "ai-domain": {"url": ai_domain_url + "?v=2.5", "legacyUrl": ai_domain_url,
+        "ai-domain": {"url": ai_domain_url + "?v=2.7", "legacyUrl": ai_domain_url,
                       "behavior": "classical", "format": "yaml", "payload": exact},
         "ai-regex": {"url": OWN_RAW + "rules/ai/domains-regex.yaml", "behavior": "classical", "format": "yaml", "payload": regex},
         "ai-voice": {"url": OWN_RAW + "rules/ai/voice-ip.yaml", "behavior": "ipcidr", "format": "yaml", "payload": voice},
@@ -254,6 +262,12 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
             outputs[generated] = render_yaml(domains, item["name"] + " 域名", item["url"])
             cache[key] = {"url": OWN_RAW + snapshot, "legacyUrl": item["url"],
                           "behavior": "classical", "format": format, "payload": rows}
+            # Concord 0.9.6 counts cold text seeds but does not route them.
+            # Use the normalized domain-only YAML while retaining the original source.
+            if key == "media-crunchyroll":
+                if len(domains) != len(rows):
+                    raise ValueError("Review Crunchyroll before adding network rules")
+                cache[key].update(url=OWN_RAW + generated, format="yaml")
             if len(domains) != len(rows):
                 cache[key + "-domain"] = {"url": OWN_RAW + generated, "behavior": "classical", "format": "yaml", "payload": domains}
     outputs["v2/data/source-cache.json"] = json_bytes({

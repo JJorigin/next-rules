@@ -1,7 +1,7 @@
 name: Publish verified release
 on:
   push:
-    tags: ['v2.6']
+    tags: ['v2.7']
 permissions:
   contents: write
   actions: read
@@ -24,5 +24,5 @@ jobs:
           cd .cache/release
           sha256sum -c SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
-            --title 'Next-Rules 2.6' --notes-file ../../tools/release-2.6.md \
-            Next-Rules-2.6.zip next-rules-2.6.yaml next-rules-2.6.js SHA256SUMS.txt
+            --title 'Next-Rules 2.7' --notes-file ../../tools/release-2.7.md \
+            Next-Rules-2.7.zip next-rules-2.7.yaml next-rules-2.7.js SHA256SUMS.txt

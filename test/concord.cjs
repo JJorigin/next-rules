@@ -78,7 +78,16 @@ async function run() {
   await call('core.init',{home});
   const groups = require('../tools/v2-policy.cjs').group;
   const providers = require('../v2/data/source-cache.json').providers;
-  const config = require('../.cache/fragment.json');
+  const mode = process.argv[2] || 'panel';
+  const empty = mode === 'empty';
+  const cold = mode === 'cold';
+  const config = JSON.parse(fs.readFileSync(path.resolve('.cache/fragment.json')));
+  if (mode === 'panel') {
+    const merged = path.join(home,'panel.json');
+    require('node:child_process').execFileSync(path.resolve('.cache/panel-merge.exe'), [path.resolve('.cache/fragment.json'),merged]);
+    const panel = JSON.parse(fs.readFileSync(merged));
+    for (const key of ['rules','rule-providers','proxy-groups']) config[key] = panel[key];
+  }
   for (const name of ['geosite.dat','Country.mmdb','ASN.mmdb','geoip.metadb']) {
     fs.copyFileSync(path.join(resources,name),path.join(home,name));
   }
@@ -88,8 +97,21 @@ async function run() {
     const endpoint = await h.fakeOutbound(label);
     config.proxies.push({type:'socks5',name:'Mock '+label,server:h.host,port:endpoint.port,udp:true});
   }
+  if (mode === 'panel') {
+    config['proxy-groups'].find(g=>g.name==='PROXY').proxies = [...config.proxies.map(n=>n.name),'DIRECT'];
+  } else {
+    const meta = {...config.proxies[0],name:'剩余流量：0'};
+    const result = require('./mmwx.cjs')(empty ? [meta] : [...config.proxies,meta]);
+    Object.assign(config,result,{proxies:result.proxies || []});
+  }
   for (const [name,item] of Object.entries(config['rule-providers'])) {
     if (item.type !== 'http') continue;
+    if (cold) {
+      item.url = 'http://' + h.host + ':1/' + name;
+      item.path = path.join(home, name + '.' + item.format);
+      delete item.proxy;
+      continue;
+    }
     const file = path.join(home,name+'.'+item.format);
     if (item.format === 'mrs') fs.copyFileSync(path.join(resources,'telegram.mrs'),file);
     else {
@@ -101,8 +123,8 @@ async function run() {
   }
   const port = await h.reserveMixed();
   const health = 'http://'+h.host+':1/';
-  config['proxy-groups'].find(g=>g.type==='url-test').url = health;
-  config.rules = config.rules.map(rule=>rule.replace(/,DIRECT(?=,|$)/g,',Mock direct'));
+  if (!empty) config['proxy-groups'].find(g=>g.type==='url-test').url = health;
+  if (!empty) config.rules = config.rules.map(rule=>rule.replace(/,DIRECT(?=,|$)/g,',Mock direct'));
   const dnsPort = await h.reserve(h.udpServer,'bind');
   const upstream = h.udpServer();
   const upstreamPort = await h.bind(upstream,'bind');
@@ -114,25 +136,49 @@ async function run() {
     'fake-ip-range':'198.18.0.1/16', nameserver:[h.host+':'+upstreamPort],
     'default-nameserver':[h.host+':'+upstreamPort]
   };
-  Object.assign(config,{'mixed-port':port,mode:'rule',tun:{enable:false},dns,'allow-lan':false});
+  const overlay = {'mixed-port':port,mode:'rule',tun:{enable:false},dns,'allow-lan':false};
   const file = path.join(home,'profile.yaml');
-  fs.writeFileSync(file,JSON.stringify({proxies:config.proxies}));
-  const result = await call('config.apply',{profile:{path:file},overlay:config,selection:{},options:{testUrl:health,skipCertVerify:false}});
-  assert.deepEqual(result.warnings ?? [], []);
+  fs.writeFileSync(file,JSON.stringify(config));
+  const inspection = await call('profile.inspect',{profile:{path:file}});
+  // FlClash takes the provider definitions from profile.inspect and
+  // confines their paths before passing them back to config.apply.
+  assert.deepEqual(Object.keys(inspection.config['rule-providers']).sort(),Object.keys(config['rule-providers']).sort());
+  overlay['rule-providers'] = inspection.config?.['rule-providers'];
+  const result = await call('config.apply',{profile:{path:file},overlay,selection:{},options:{testUrl:health,skipCertVerify:false}});
+  for (const w of result.warnings ?? []) {
+    // Concord uses the Telegram MRS path/URL directly instead of Mihomo's optional bundle.
+    assert.ok(cold && w.level === 'info' && w.code === 'not_applied' &&
+      w.path === 'rule-providers.next-rules-v2-telegram-ip.path-in-bundle', JSON.stringify(w));
+  }
   await call('engine.start');
+  if (empty) {
+    const state = await call('proxy.groups');
+    const entries = Object.fromEntries(state.groups.map(g=>[g.name,g]));
+    for (const [key,name] of Object.entries(groups)) {
+      if (key==='ads'||key==='auto') continue;
+      assert.equal(entries[name].now,key==='youtube'?groups.google:'REJECT',key);
+    }
+    await call('engine.stop');
+    console.log('Concord V3 empty selection passed');
+    return;
+  }
   for (const label of labels.filter(label=>label!=='direct')) {
     await call('proxy.select',{group:groups[label],proxy:'Mock '+label});
   }
   for (let attempt = 0; attempt < 50; attempt++) {
     const loaded = (await call('provider.list')).providers;
-    if (loaded.length && loaded.every(p=>p.count > 0)) break;
+    if (loaded.length && (cold || loaded.every(p=>p.count > 0))) break;
     await h.wait(100);
   }
   const counts = new Map((await call('provider.list')).providers.map(p=>[p.name,p.count]));
   for (const [id,entry] of Object.entries(providers)) {
-    assert.equal(counts.get('next-rules-v2-'+id),entry.payload.length,id);
+    const key = 'next-rules-v2-'+id;
+    assert.equal(counts.get(key),cold ? (config['rule-providers'][key].payload?.length || 0) : entry.payload.length,id);
   }
-  const cases = {'www.baidu.com':'direct','chatgpt.com':'ai','www.youtube.com':'youtube',
+  const cases = {'www.itv.com':'media','www.channel4.com':'media','www.hulu.jp':'mediaAsia',
+    'www.fubo.tv':'media','video.friday.tw':'mediaAsia','firefly.adobe.com':'ai','www.linetv.tw':'mediaAsia','www.crunchyroll.com':'media',
+    'www.qoder.com':'ai','api.x.ai':'ai','www.bitmart.com':'crypto','context7.com':'ai','openrouter.ai':'ai','location.microsoft.com':'microsoft',
+    'abc-dsn.algolia.net':'default','www.kimi.ai':'direct','www.trae.cn':'direct','www.baidu.com':'direct','chatgpt.com':'ai','www.youtube.com':'youtube',
     'accounts.google.com':'google','api.binance.com':'crypto','aicoinstorge.com':'crypto','www.ku6.com':'direct','grokusercontent.com':'ai','www.netflix.com':'media',
     'www.viu.com':'mediaAsia','telegram.org':'telegram','www.tiktok.com':'default'};
   for (const [target,wanted] of Object.entries(cases)) {

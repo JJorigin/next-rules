@@ -1,4 +1,4 @@
-// Next-Rules 2.6 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 2.7 · Clash Verge Rev 订阅扩展脚本
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
 const POLICY = /* GENERATED POLICY */ null;
@@ -10,7 +10,7 @@ const asRecord = (value) => value && typeof value === "object" && !Array.isArray
 const BLOCKED_TYPES = "Pass|Compatible|Dns|Reject|RejectDrop";
 const BLOCKED_NODE_TYPES = new Set(BLOCKED_TYPES.toLowerCase().split("|"));
 
-const METADATA_FILTER = "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])";
+const METADATA_FILTER = "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])";
 const METADATA_RE = new RegExp(METADATA_FILTER.replace(/^\(\?i\)/, ""), "i");
 
 const LEGACY_GROUPS = new Set([
@@ -153,13 +153,21 @@ function isRetiredProvider(name, definition) {
     "next-rules-v2-ai-ip": { format: "text", url: "https://ruleset.skk.moe/Clash/ip/ai.txt" }
   }[base];
   if (!previous || !definition || definition.type !== "http" || definition.behavior !== "classical" ||
-      definition.format !== previous.format || definition.interval !== 86400 ||
+      definition.interval !== 86400 ||
       ownedGroupBase(definition.proxy) !== POLICY.group.default ||
       !Object.keys(definition).every(key => ["type", "behavior", "format", "interval", "url", "path", "proxy", "payload"].includes(key))) {
     return false;
   }
+  if (base === "next-rules-v2-media-crunchyroll" && definition.format === "text") {
+    return (definition.path === "./providers/verified/" + name + ".text" &&
+      definition.url === "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt") ||
+      (definition.path === "./providers/" + name + ".text" && definition.url === previous.url);
+  }
+  if (definition.format !== previous.format) return false;
   const filename = name + "." + previous.format;
   if (definition.url === previous.url && definition.path === "./providers/" + filename) return true;
+  if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.5" &&
+      definition.path === "./providers/ai-v2.5/" + filename) return true;
   return base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.4" &&
     definition.path === "./providers/ai/" + filename;
 }
@@ -228,7 +236,7 @@ function providerDefinition(name, definition, groupNames = new Map()) {
     // 启动时内核优先读缓存。清单收紧后使用新路径，避免沿用旧条目。
     const {legacyUrl, ...provider} = definition;
     const base = providerBase(name);
-    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v2.5/"
+    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v2.7/"
       : base === AI_CONTEXT_PROVIDER ? "./providers/ai/"
       : legacyUrl ? "./providers/verified/" : "./providers/";
     return { ...provider, proxy: groupNames.get(provider.proxy) || provider.proxy, path: directory + name + "." + provider.format };
@@ -255,7 +263,10 @@ function buildGroups(groupNames, inlineNodes, providerNames = []) {
       "empty-fallback": "REJECT",
       ...source,
       "exclude-type": manualDirect ? BLOCKED_TYPES : "Direct|" + BLOCKED_TYPES,
-      proxies: unique([preferred, auto, ...(manualDirect ? ["DIRECT"] : []), ...(inlineNodes || [])])
+      // V3 removes empty auto groups and adds DIRECT to empty selectors.
+      // Keep a built-in refusal before any manual direct option. Mihomo's
+      // exclude-type hides it on panels that expand include-all themselves.
+      proxies: unique([preferred, auto, ...(inlineNodes === undefined ? ["REJECT"] : []), ...(manualDirect ? ["DIRECT"] : []), ...(inlineNodes || [])])
     };
   }
 

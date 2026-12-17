@@ -1,8 +1,8 @@
-// Next-Rules 2.6 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 2.7 · Clash Verge Rev 订阅扩展脚本
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 
 const POLICY = {
-  "version": "2.6",
+  "version": "2.7",
   "group": {
     "auto": "♻️ 自动选择 [系统]",
     "default": "🚀 默认代理 [自选]",
@@ -32,10 +32,111 @@ const POLICY = {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=2.5",
+      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=2.7",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,firefly.adobe.com",
+        "DOMAIN-SUFFIX,firefly.adobe.io",
+        "DOMAIN,aws-language-servers.us-east-1.amazonaws.com",
+        "DOMAIN,aws-toolkit-language-servers.amazonaws.com",
+        "DOMAIN,codewhisperer.us-east-1.amazonaws.com",
+        "DOMAIN,idetoolkits-hostedfiles.amazonaws.com",
+        "DOMAIN,idetoolkits.amazonwebservices.com",
+        "DOMAIN,q-developer-integration.us-east-1.api.aws",
+        "DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com",
+        "DOMAIN-SUFFIX,q.us-east-1.amazonaws.com",
+        "DOMAIN-SUFFIX,anthropic.com.cn",
+        "DOMAIN-SUFFIX,modelcontextprotocol.com",
+        "DOMAIN-SUFFIX,modelcontextprotocol.io",
+        "DOMAIN-SUFFIX,modelcontextprotocol.net",
+        "DOMAIN-SUFFIX,modelcontextprotocol.org",
+        "DOMAIN,anthropic-com.ghost.io",
+        "DOMAIN,anthropic.auth0.com",
+        "DOMAIN,anthropic.com.cdn.cloudflare.net",
+        "DOMAIN-SUFFIX,interface.feedback",
+        "DOMAIN-SUFFIX,lcicat.org",
+        "DOMAIN-SUFFIX,lcicollections.org",
+        "DOMAIN-SUFFIX,mcpservertest.online",
+        "DOMAIN-SUFFIX,muthos.com",
+        "DOMAIN-SUFFIX,sillylittleguy.org",
+        "DOMAIN-SUFFIX,augmentcode.com",
+        "DOMAIN-SUFFIX,bfl.ai",
+        "DOMAIN-SUFFIX,bolt.new",
+        "DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com",
+        "DOMAIN-SUFFIX,trae-api-sg.mchost.guru",
+        "DOMAIN-SUFFIX,tron-sg.bytelemon.com",
+        "DOMAIN-SUFFIX,character.ai",
+        "DOMAIN-SUFFIX,civitai.com",
+        "DOMAIN-SUFFIX,ai.cloudflare.com",
+        "DOMAIN-SUFFIX,continue.dev",
+        "DOMAIN,gateway.bingviz.microsoft.net",
+        "DOMAIN,gateway.bingviz.microsoftapp.net",
+        "DOMAIN,sydney.bing.com",
+        "DOMAIN-SUFFIX,api.microsoftapp.net",
+        "DOMAIN-SUFFIX,client-api.arkoselabs.com",
+        "DOMAIN-SUFFIX,edgeservices.bing.com",
+        "DOMAIN-SUFFIX,observeit.net",
+        "DOMAIN-SUFFIX,deepinfra.com",
+        "DOMAIN-SUFFIX,descript.com",
+        "DOMAIN-SUFFIX,eigent.ai",
+        "DOMAIN-SUFFIX,factory.ai",
+        "DOMAIN-SUFFIX,fireworks.ai",
+        "DOMAIN-SUFFIX,gamma.app",
+        "DOMAIN-SUFFIX,genspark.ai",
+        "DOMAIN-SUFFIX,ai.google.dev",
+        "DOMAIN-SUFFIX,grammarly.com",
+        "DOMAIN-SUFFIX,heygen.com",
+        "DOMAIN-SUFFIX,ideogram.ai",
+        "DOMAIN-SUFFIX,inflection.ai",
+        "DOMAIN-SUFFIX,pi.ai",
+        "DOMAIN-SUFFIX,kilo.ai",
+        "DOMAIN-SUFFIX,kilo.codes",
+        "DOMAIN-SUFFIX,leonardo.ai",
+        "DOMAIN-SUFFIX,lmarena.ai",
+        "DOMAIN-SUFFIX,lovable.dev",
+        "DOMAIN-SUFFIX,lumalabs.ai",
+        "DOMAIN,ai.developer.meta.com",
+        "DOMAIN,llama.developer.meta.com",
+        "DOMAIN-SUFFIX,atmeta.com",
+        "DOMAIN-SUFFIX,llamameta.net",
+        "DOMAIN-SUFFIX,novita.ai",
+        "DOMAIN-SUFFIX,ai.com",
+        "DOMAIN-SUFFIX,openaiapi-site.azureedge.net",
+        "DOMAIN-SUFFIX,openaicom.imgix.net",
+        "DOMAIN,openai-api.arkoselabs.com",
+        "DOMAIN-SUFFIX,otter.ai",
+        "DOMAIN-SUFFIX,phind.com",
+        "DOMAIN-SUFFIX,pika.art",
+        "DOMAIN-SUFFIX,qoder.com",
+        "DOMAIN-SUFFIX,recraft.ai",
+        "DOMAIN-SUFFIX,replicate.com",
+        "DOMAIN-SUFFIX,replicate.delivery",
+        "DOMAIN-SUFFIX,repl.co",
+        "DOMAIN-SUFFIX,repl.it",
+        "DOMAIN-SUFFIX,replit.app",
+        "DOMAIN-SUFFIX,replit.com",
+        "DOMAIN-SUFFIX,replit.dev",
+        "DOMAIN-SUFFIX,runway.com",
+        "DOMAIN-SUFFIX,runwayml.com",
+        "DOMAIN-SUFFIX,ampcode.com",
+        "DOMAIN-SUFFIX,ampworkers.com",
+        "DOMAIN-SUFFIX,cody.dev",
+        "DOMAIN-SUFFIX,sourcegraph.com",
+        "DOMAIN-SUFFIX,stability.ai",
+        "DOMAIN-SUFFIX,suno.ai",
+        "DOMAIN-SUFFIX,suno.com",
+        "DOMAIN-SUFFIX,synthesia.io",
+        "DOMAIN-SUFFIX,tabnine.com",
+        "DOMAIN-SUFFIX,together.ai",
+        "DOMAIN-SUFFIX,together.xyz",
+        "DOMAIN-SUFFIX,udio.com",
+        "DOMAIN-SUFFIX,v0.app",
+        "DOMAIN-SUFFIX,v0.dev",
+        "DOMAIN-SUFFIX,you.com",
+        "DOMAIN-SUFFIX,zed.dev"
+      ]
     },
     "next-rules-v2-ai-regex": {
       "type": "http",
@@ -43,7 +144,10 @@ const POLICY = {
       "format": "yaml",
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-regex.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
+      "proxy": "🚀 默认代理 [自选]",
+      "payload": [
+        "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
+      ]
     },
     "next-rules-v2-ai-voice": {
       "type": "http",
@@ -69,7 +173,11 @@ const POLICY = {
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/channel4.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/All4/All4.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/All4/All4.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,channel4.com",
+        "DOMAIN-SUFFIX,c4assets.com"
+      ]
     },
     "next-rules-v2-media-itv": {
       "type": "http",
@@ -78,7 +186,11 @@ const POLICY = {
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/itv.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ITV/ITV.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ITV/ITV.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,itv.com",
+        "DOMAIN-SUFFIX,itvstatic.com"
+      ]
     },
     "next-rules-v2-media-fubo": {
       "type": "http",
@@ -87,16 +199,25 @@ const POLICY = {
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/fubo.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FuboTV/FuboTV.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FuboTV/FuboTV.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,fubo.tv",
+        "DOMAIN-SUFFIX,fubotv.com"
+      ]
     },
     "next-rules-v2-media-crunchyroll": {
       "type": "http",
       "behavior": "classical",
-      "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt",
+      "format": "yaml",
+      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/crunchyroll-domains.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list"
+      "legacyUrl": "https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list",
+      "payload": [
+        "DOMAIN-SUFFIX,crunchyroll.com",
+        "DOMAIN-SUFFIX,crunchyrollcdn.com",
+        "DOMAIN-SUFFIX,crunchyrollsvc.com"
+      ]
     },
     "next-rules-v2-media-linetv": {
       "type": "http",
@@ -113,7 +234,11 @@ const POLICY = {
       "format": "yaml",
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/linetv-domains.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]"
+      "proxy": "🚀 默认代理 [自选]",
+      "payload": [
+        "DOMAIN-SUFFIX,linetv.tw",
+        "DOMAIN-SUFFIX,chocotv.com.tw"
+      ]
     },
     "next-rules-v2-media-friday": {
       "type": "http",
@@ -122,7 +247,10 @@ const POLICY = {
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/friday.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/friDay/friDay.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/friDay/friDay.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,friday.tw"
+      ]
     },
     "next-rules-v2-media-hulujp": {
       "type": "http",
@@ -131,7 +259,11 @@ const POLICY = {
       "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/hulujp.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluJP/HuluJP.yaml"
+      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluJP/HuluJP.yaml",
+      "payload": [
+        "DOMAIN-SUFFIX,hulu.jp",
+        "DOMAIN-SUFFIX,happyon.jp"
+      ]
     },
     "next-rules-v2-software": {
       "type": "inline",
@@ -155,11 +287,20 @@ const POLICY = {
   },
   "routes": [
     [
-      "GEOSITE,private",
+      "GEOIP,private,no-resolve",
       "DIRECT"
     ],
     [
-      "GEOIP,private,no-resolve",
+      [
+        "NETWORK,UDP",
+        "GEOSITE,CN",
+        "OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.))"
+      ],
+      "🚀 默认代理 [自选]",
+      true
+    ],
+    [
+      "GEOSITE,private",
       "DIRECT"
     ],
     [
@@ -293,6 +434,11 @@ const POLICY = {
     ],
     [
       "DOMAIN-SUFFIX,aicoin.com",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "DOMAIN-SUFFIX,bitmart.com",
       "💰 币圈专用 [自选]",
       true
     ],
@@ -578,6 +724,15 @@ const POLICY = {
     ],
     [
       [
+        "GEOSITE,category-ai-!cn",
+        "NOT,((GEOSITE,envato))",
+        "NOT,((GEOSITE,liveperson))"
+      ],
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      [
         "NETWORK,UDP",
         "DST-PORT,3478",
         "RULE-SET,next-rules-v2-ai-voice,no-resolve"
@@ -608,11 +763,6 @@ const POLICY = {
     [
       "GEOIP,CN,no-resolve",
       "DIRECT"
-    ],
-    [
-      "GEOSITE,category-ai-!cn",
-      "🤖 AI服务 [自选]",
-      true
     ],
     [
       "RULE-SET,next-rules-v2-ai-context,no-resolve",
@@ -655,7 +805,7 @@ const asRecord = (value) => value && typeof value === "object" && !Array.isArray
 const BLOCKED_TYPES = "Pass|Compatible|Dns|Reject|RejectDrop";
 const BLOCKED_NODE_TYPES = new Set(BLOCKED_TYPES.toLowerCase().split("|"));
 
-const METADATA_FILTER = "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9\\u3400-\\u9FFF]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?=$|[\\s:：=|｜0-9-])";
+const METADATA_FILTER = "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])";
 const METADATA_RE = new RegExp(METADATA_FILTER.replace(/^\(\?i\)/, ""), "i");
 
 const LEGACY_GROUPS = new Set([
@@ -798,13 +948,21 @@ function isRetiredProvider(name, definition) {
     "next-rules-v2-ai-ip": { format: "text", url: "https://ruleset.skk.moe/Clash/ip/ai.txt" }
   }[base];
   if (!previous || !definition || definition.type !== "http" || definition.behavior !== "classical" ||
-      definition.format !== previous.format || definition.interval !== 86400 ||
+      definition.interval !== 86400 ||
       ownedGroupBase(definition.proxy) !== POLICY.group.default ||
       !Object.keys(definition).every(key => ["type", "behavior", "format", "interval", "url", "path", "proxy", "payload"].includes(key))) {
     return false;
   }
+  if (base === "next-rules-v2-media-crunchyroll" && definition.format === "text") {
+    return (definition.path === "./providers/verified/" + name + ".text" &&
+      definition.url === "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt") ||
+      (definition.path === "./providers/" + name + ".text" && definition.url === previous.url);
+  }
+  if (definition.format !== previous.format) return false;
   const filename = name + "." + previous.format;
   if (definition.url === previous.url && definition.path === "./providers/" + filename) return true;
+  if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.5" &&
+      definition.path === "./providers/ai-v2.5/" + filename) return true;
   return base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.4" &&
     definition.path === "./providers/ai/" + filename;
 }
@@ -873,7 +1031,7 @@ function providerDefinition(name, definition, groupNames = new Map()) {
     // 启动时内核优先读缓存。清单收紧后使用新路径，避免沿用旧条目。
     const {legacyUrl, ...provider} = definition;
     const base = providerBase(name);
-    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v2.5/"
+    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v2.7/"
       : base === AI_CONTEXT_PROVIDER ? "./providers/ai/"
       : legacyUrl ? "./providers/verified/" : "./providers/";
     return { ...provider, proxy: groupNames.get(provider.proxy) || provider.proxy, path: directory + name + "." + provider.format };
@@ -900,7 +1058,10 @@ function buildGroups(groupNames, inlineNodes, providerNames = []) {
       "empty-fallback": "REJECT",
       ...source,
       "exclude-type": manualDirect ? BLOCKED_TYPES : "Direct|" + BLOCKED_TYPES,
-      proxies: unique([preferred, auto, ...(manualDirect ? ["DIRECT"] : []), ...(inlineNodes || [])])
+      // V3 removes empty auto groups and adds DIRECT to empty selectors.
+      // Keep a built-in refusal before any manual direct option. Mihomo's
+      // exclude-type hides it on panels that expand include-all themselves.
+      proxies: unique([preferred, auto, ...(inlineNodes === undefined ? ["REJECT"] : []), ...(manualDirect ? ["DIRECT"] : []), ...(inlineNodes || [])])
     };
   }
 
