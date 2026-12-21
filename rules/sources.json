@@ -3,8 +3,8 @@
   "sources": {
     "ai": {
       "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml",
-      "sha256": "1311481eec08a96ddca1ff983d31e48b3169e9558619e6d7e30a5505b3c66075",
-      "commit": "e56c13dfe86f9d60b563a97a4e04d4d4d083ffaf"
+      "sha256": "16f0d3940ac40de0de77a7c2d7247054744e84888415e800f111f7d229e80026",
+      "commit": "e12a2ae4a314e21098dc8080a9cbb37ae4da3a88"
     },
     "voice": {
       "url": "https://openai.com/chatgpt-voice.json",
@@ -44,11 +44,11 @@
     }
   },
   "counts": {
-    "ai_total": 381,
-    "ai_exact": 315,
+    "ai_total": 409,
+    "ai_exact": 336,
     "ai_regex": 1,
     "ai_deferred": 29,
-    "ai_excluded": 36,
+    "ai_excluded": 43,
     "voice_official": 859
   }
 }
