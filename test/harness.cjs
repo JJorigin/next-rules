@@ -91,16 +91,17 @@ async function vergeController() {
             if (cfg['mixed-port']) {
               const testURL = cfg['proxy-groups']?.map(group => group.url).find(url => typeof url === 'string' && url.startsWith('http://127.0.0.1:'));
               if (!testURL) throw Error('Missing loopback readiness destination');
-              const readinessTarget = new URL(testURL);
-              // Listeners open during OnInnerLoading. A CONNECT handshake also verifies OnRunning.
+              // A proxy can acknowledge CONNECT during startup without forwarding the request.
+              // Wait for a complete response on the local health path, never retry the route under test.
               const ready = await new Promise(resolve => {
-                const probe = http.request({hostname: host, port: cfg['mixed-port'], method: 'CONNECT',
-                  path: host + ':' + readinessTarget.port, agent: false, timeout: 500});
-                probe.once('connect', (response, socket) => {socket.destroy();resolve(response.statusCode === 200);});
-                probe.once('response', response => {response.resume();resolve(false);});
+                const probe = http.get({hostname:host, port:cfg['mixed-port'], path:testURL,
+                  headers:{Host:new URL(testURL).host,Connection:'close'},agent:false,timeout:1200}, response=>{
+                  response.once('error',()=>resolve(false));
+                  response.once('end',()=>resolve(response.complete && [200,204].includes(response.statusCode)));
+                  response.resume();
+                });
                 probe.once('error', () => resolve(false));
                 probe.once('timeout', () => {probe.destroy();resolve(false);});
-                probe.end();
               });
               if (!ready) {await wait(80);continue;}
             }
@@ -285,6 +286,13 @@ function requestThrough(port, target, executable) {
 return {host, home, closers, children, bind, reserve, reserveMixed, start, stop, wait, udpServer, close,
   udpDestination, sendDatagram, fakeOutbound, requestThrough, vergeController, flController,
   logs: () => logs,
-  async cleanup() { for (const child of children) await stop(child); for (const closer of closers.reverse()) await closer(); }
+  async cleanup() { for (const child of children) await stop(child); for (const closer of closers.reverse()) await closer();
+    if (path.basename(path.dirname(home)) === '.cache') {
+      for (const file of ['geoip.dat','geosite.dat','ASN.mmdb','Country.mmdb','geoip.metadb']) {
+        const copy = path.join(home,file);
+        if (fs.existsSync(copy)) fs.unlinkSync(copy);
+      }
+    }
+  }
 };
 };

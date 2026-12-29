@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "rules/sources.json": "c8b03cb1663c8dbe50990e32133ddcfa47292d44de21cb4a7a283d0bb13292a2",
+    "rules/meta/manifest.json": "8b8259c363da5d6aa7a91d02231ce69bc06dedb477dbad57e5828ea6fc5a60c7",
+    "next-rules.yaml": "d06130db271bdaacbae8d71bcbc66b62f695b5d290992e5956a9bb4067c7dcb2",
+    "next-rules.js": "178ad598c522cbbb9607750624a40c5a00abbd55b8ef0dec3bba79292ad8283c"
+  },
+  "schema": 1,
+  "checked_at": "2026-12-29T14:06:10+00:00"
+}

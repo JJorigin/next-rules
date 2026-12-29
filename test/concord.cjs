@@ -1,11 +1,12 @@
-// Exercise the public FlClash 0.9.6 desktop protocol with an ephemeral local session.
+// Exercise the public FlClash 0.9.6 and 0.9.7 desktop protocol with an ephemeral local session.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
 const {randomBytes, createHmac, createHash, timingSafeEqual} = require('node:crypto');
 const resources = path.resolve('.cache/resources');
-const binary = require(path.join(resources, 'manifest.json')).cores.concord;
+const latest = !process.argv.includes('--legacy');
+const binary = require(path.join(resources, 'manifest.json')).cores[latest ? 'concord97' : 'concord'];
 const exe = path.join(resources, binary.file);
 assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'), binary.sha256);
 const home = fs.mkdtempSync(path.resolve('.cache/concord-'));
@@ -74,10 +75,10 @@ async function run() {
   } finally {
     clearTimeout(timeout);
   }
-  await call('core.hello',{protocol:{min:1,max:1},client:{name:'flclash',version:'0.9.6'}});
+  await call('core.hello',{protocol:{min:1,max:1},client:{name:'flclash',version:latest ? '0.9.7':'0.9.6'}});
   await call('core.init',{home});
   const groups = require('../tools/v2-policy.cjs').group;
-  const providers = require('../v2/data/source-cache.json').providers;
+  const providers = require('../tools/provider-data.cjs').providers;
   const mode = process.argv[2] || 'panel';
   const empty = mode === 'empty';
   const cold = mode === 'cold';
@@ -143,13 +144,17 @@ async function run() {
   // FlClash takes the provider definitions from profile.inspect and
   // confines their paths before passing them back to config.apply.
   assert.deepEqual(Object.keys(inspection.config['rule-providers']).sort(),Object.keys(config['rule-providers']).sort());
-  overlay['rule-providers'] = inspection.config?.['rule-providers'];
-  const result = await call('config.apply',{profile:{path:file},overlay,selection:{},options:{testUrl:health,skipCertVerify:false}});
-  for (const w of result.warnings ?? []) {
-    // Concord uses the Telegram MRS path/URL directly instead of Mihomo's optional bundle.
-    assert.ok(cold && w.level === 'info' && w.code === 'not_applied' &&
-      w.path === 'rule-providers.next-rules-v2-telegram-ip.path-in-bundle', JSON.stringify(w));
+  let result;
+  if (latest) {
+    const compose={source:{path:file,inbounds:false,system:false},patch:Object.entries(overlay).map(([key,value])=>({op:'replace',path:'/'+key,value}))};
+    const host={externalController:'',secret:'',externalControllerCors:{allowOrigins:[],allowPrivateNetwork:false},hostCredential:''};
+    result=await call('config.apply',{source:{compose:{compose,selection:{},options:{testUrl:health,skipCertVerify:false,delayTestTimeout:0,mitmCapture:false},host,tailscaleInbound:{tcp:[],udp:[]}}}});
+    if (result.compose?.rejected) throw Error('compose rejected '+JSON.stringify(result.compose).slice(0,280));
+  } else {
+    overlay['rule-providers'] = inspection.config['rule-providers'];
+    result = await call('config.apply',{profile:{path:file},overlay,selection:{},options:{testUrl:health,skipCertVerify:false}});
   }
+  assert.deepEqual(result.warnings ?? [], []);
   await call('engine.start');
   if (empty) {
     const state = await call('proxy.groups');
@@ -165,29 +170,45 @@ async function run() {
   for (const label of labels.filter(label=>label!=='direct')) {
     await call('proxy.select',{group:groups[label],proxy:'Mock '+label});
   }
+  // Concord 0.9.7 counts the empty domain trie root as 1. Probe real positive and negative
+  // routes below as well as checking the provider counts.
+  function expectedSize(key,entry) {
+    if (!cold) return entry.payload.length;
+    const provider=config['rule-providers'][key];
+    return provider.payload?.length || (latest && entry.behavior==='domain' ? 1 : 0);
+  }
   for (let attempt = 0; attempt < 50; attempt++) {
     const loaded = (await call('provider.list')).providers;
     const sizes = new Map(loaded.map(p=>[p.name,p.count]));
     if (loaded.length && Object.entries(providers).every(([id,entry])=>{
       const key = 'next-rules-v2-'+id;
-      return sizes.get(key) === (cold ? (config['rule-providers'][key].payload?.length || 0) : entry.payload.length);
+      return sizes.get(key) === (expectedSize(key,entry));
     })) break;
     await h.wait(100);
   }
   const counts = new Map((await call('provider.list')).providers.map(p=>[p.name,p.count]));
   for (const [id,entry] of Object.entries(providers)) {
     const key = 'next-rules-v2-'+id;
-    assert.equal(counts.get(key),cold ? (config['rule-providers'][key].payload?.length || 0) : entry.payload.length,id);
+    assert.equal(counts.get(key),expectedSize(key,entry),id);
   }
   const cases = {'www.itv.com':'media','www.channel4.com':'media','www.hulu.jp':'mediaAsia',
     'www.fubo.tv':'media','video.friday.tw':'mediaAsia','firefly.adobe.com':'ai','www.linetv.tw':'mediaAsia','www.crunchyroll.com':'media',
     'www.qoder.com':'ai','api.x.ai':'ai','www.bitmart.com':'crypto','context7.com':'ai','openrouter.ai':'ai','location.microsoft.com':'microsoft',
     'abc-dsn.algolia.net':'default','www.kimi.ai':'direct','www.trae.cn':'direct','www.baidu.com':'direct','chatgpt.com':'ai','www.youtube.com':'youtube',
     'accounts.google.com':'google','api.binance.com':'crypto','aicoinstorge.com':'crypto','www.ku6.com':'direct','grokusercontent.com':'ai','www.netflix.com':'media',
-    'www.viu.com':'mediaAsia','telegram.org':'telegram','www.tiktok.com':'default'};
+    'lovart.ai':'ai','js.stripe.com':'default','lh3.googleusercontent.com':'google','www.viu.com':'mediaAsia','telegram.org':'telegram','www.tiktok.com':'default'};
+  cases['test-unclassified.example.org']='default';
+  if (!cold) Object.assign(cases, {'discord.com':'software','www.epicgames.com':'software'});
   for (const [target,wanted] of Object.entries(cases)) {
     assert.equal(await h.requestThrough(port,target),wanted,target);
   }
+  let udpBound=false;
+  for(let n=0;n<12;n++) {
+    const seen=require('node:child_process').execFileSync('netstat.exe',['-ano','-p','udp'],{encoding:'utf8',windowsHide:true}).split(/\r?\n/).some(x=>x.trim().endsWith(' '+child.pid)&&x.includes(':'+dnsPort+' '));
+    if(seen){udpBound=true;break;}
+    await h.wait(150);
+  }
+  assert(udpBound,'isolated DNS not bound');
   const fakeAnswer = require('./fake-answer.cjs');
   for (const [name,expected] of [['nr-unlisted-probe.example.org','default'],['www.baidu.com','direct'],['api.openai.com','ai']]) {
     const address = await fakeAnswer(h,dnsPort,name);

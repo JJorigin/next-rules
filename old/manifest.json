@@ -209,6 +209,48 @@
       "commit": "ba19474bd5bd4f6833e624175934211d4f756bbf",
       "source": "README.md",
       "sha256": "ace6c6654c0dd802ececd7779fd47b717d1e2cd5ca92d848e15140591684ab45"
+    },
+    {
+      "path": "old/2.6/next-rules.yaml",
+      "tag": "v2.6",
+      "commit": "f369e97a133b0b5a7ae5640831b75599bed046fd",
+      "source": "v2/next-rules.yaml",
+      "sha256": "29d4a7119c6c951e516954e0836ba420e19cdcaf35e6cb7991091b40d0e15131"
+    },
+    {
+      "path": "old/2.6/next-rules.js",
+      "tag": "v2.6",
+      "commit": "f369e97a133b0b5a7ae5640831b75599bed046fd",
+      "source": "v2/next-rules.js",
+      "sha256": "8c7ca87d353c58fde7208116b756610d37432181025f592b699489b4c3de6ab0"
+    },
+    {
+      "path": "old/2.6/ORIGINAL_README.md",
+      "tag": "v2.6",
+      "commit": "f369e97a133b0b5a7ae5640831b75599bed046fd",
+      "source": "README.md",
+      "sha256": "3f508e44fed5aeea8b7dcdc1aae06aa85b8d592ee5bf1562698ec543bd9f24c9"
+    },
+    {
+      "path": "old/2.7/next-rules.yaml",
+      "tag": "v2.7",
+      "commit": "f9ead4d673954a6e3fa20ab9942781ed8edff343",
+      "source": "v2/next-rules.yaml",
+      "sha256": "2e1b96d77e2ca56af01f91e994928f534e557e01de49ef7ef52e70c6b1f88cb0"
+    },
+    {
+      "path": "old/2.7/next-rules.js",
+      "tag": "v2.7",
+      "commit": "f9ead4d673954a6e3fa20ab9942781ed8edff343",
+      "source": "v2/next-rules.js",
+      "sha256": "b34af8a07656ea8b1a87418a1aa6ca2b8004584c3856ed48c647654b422eb2a8"
+    },
+    {
+      "path": "old/2.7/ORIGINAL_README.md",
+      "tag": "v2.7",
+      "commit": "f9ead4d673954a6e3fa20ab9942781ed8edff343",
+      "source": "README.md",
+      "sha256": "109c0120599568564d17c35df433dd0d38b1fffde8dd328361ede93e4562aeab"
     }
   ]
 }

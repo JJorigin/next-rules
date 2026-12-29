@@ -1,15 +1,17 @@
 name: Publish verified release
 on:
   push:
-    tags: ['v2.7']
+    tags: ['v3.0']
 permissions:
   contents: write
   actions: read
 jobs:
   publish:
+    if: github.repository == 'JJorigin/next-rules'
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Check tested commit and publish matching assets
@@ -19,10 +21,11 @@ jobs:
           set -euo pipefail
           sha=$(git rev-parse HEAD)
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$sha"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify-v2.yml/runs?head_sha=$sha&status=success" --jq '.workflow_runs[].head_sha' | grep -Fx "$sha"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify-v2.yml/runs?head_sha=$sha&branch=main&event=push&status=success" --jq '.workflow_runs[].head_sha' | grep -Fx "$sha"
           python3 tools/package-release.py
+          test -f .cache/release/Next-Rules-3.0.zip
           cd .cache/release
           sha256sum -c SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
-            --title 'Next-Rules 2.7' --notes-file ../../tools/release-2.7.md \
-            Next-Rules-2.7.zip next-rules-2.7.yaml next-rules-2.7.js SHA256SUMS.txt
+            --title 'Next-Rules 3.0' --notes-file ../../tools/release-3.0.md \
+            Next-Rules-3.0.zip next-rules-3.0.yaml next-rules-3.0.js SHA256SUMS.txt

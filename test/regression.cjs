@@ -21,7 +21,7 @@ const harness = require('./harness.cjs')({flavor: variant === 'flclash' ? 'flcla
 const {host, bind, reserve, close, wait, closers, udpServer, sendDatagram, fakeOutbound, requestThrough} = harness;
 const normalize = value => JSON.parse(JSON.stringify(value));
 const group = require('../tools/v2-policy.cjs').group;
-const sourceCache = require('../v2/data/source-cache.json');
+const sourceCache = require('../tools/provider-data.cjs');
 const ctx = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root, 'v2/next-rules.js'), 'utf8'), ctx);
 const panelFile = path.join(home, 'panel.json');
@@ -145,7 +145,11 @@ async function run() {
     const directory = path.join(home, 'process-' + Object.keys(processExecutables).length);
     fs.mkdirSync(directory);
     const file = path.join(directory, name + '.exe');
-    fs.copyFileSync(process.execPath, file);
+    const firstCopy = Object.values(processExecutables)[0];
+    if (firstCopy) {
+      try { fs.linkSync(firstCopy, file); } catch { fs.copyFileSync(firstCopy, file); }
+    } else fs.copyFileSync(process.execPath, file);
+    closers.push(() => fs.unlinkSync(file));
     processExecutables[name] = file;
   }
 
@@ -236,13 +240,16 @@ async function run() {
     const tests = {...require('./media-cases.cjs'),
       'grokusercontent.com': 'ai', 'spacexsi.com': 'ai', 'www.ku6.com': 'direct',
       'aicoinstorge.com': 'crypto', 'www.aicoin.com': 'crypto', 'solscan.io': 'crypto',
-      'dydx.trade': 'crypto', 'www.tradingview.com': 'default', 'www.tiktok.com': 'default',
+      'dydx.trade': 'crypto', 'www.tradingview.com': 'default', 'api.gateio.ws': 'crypto',
+      'lh3.googleusercontent.com': 'google', 'js.stripe.com': 'default', 'lovart.ai': 'ai',
+      'store.steampowered.com': 'software','discord.com':'software', 'cdn.discordapp.com':'software','www.epicgames.com':'software','wa.me':'software','www.artstation.com':'default',
+      'www.whatsapp.com':'software','www.epicgames.com':'software', 'www.tiktok.com': 'default',
       'www.deepseek.com': 'direct', 'www.doubao.com': 'direct', 'www.kimi.com': 'direct',
       'www.trae.cn': 'direct', 'www.trae.ai': 'ai',
       'api.openai.com': 'ai', 'api.anthropic.com': 'ai', 'storage.googleapis.com': 'google',
       'www.msn.cn': 'direct', 'api.msn.com': 'microsoft', 'assets.msn.com': 'microsoft',
       'img-s-msn-com.akamaized.net': 'microsoft', 'challenges.cloudflare.com': 'default',
-      'in.appcenter.ms': 'direct', 'lf3-static.bytednsdoc.com': 'direct',
+      'in.appcenter.ms': 'microsoft', 'www.microsoft.com.cn': 'direct', 'lf3-static.bytednsdoc.com': 'direct',
       'odc.officeapps.live.com': 'microsoft', 'login.microsoftonline.com': 'microsoft',
       'audit.awsapps.com': 'default', 'codewhisperer.us-east-1.amazonaws.com': 'ai',
       'browser-intake-us5-datadoghq.com': 'default', 'audit.byteoversea.com': 'default',
@@ -256,7 +263,10 @@ async function run() {
     const tcp = {};
     for (const [target, expected] of Object.entries(tests)) {
       tcp[target] = await requestThrough(mixedPort, target);
-      check(tcp[target], expected, source + ': ' + target);
+      if (target === 'in.appcenter.ms') {
+        // MetaCubeX has moved this Microsoft endpoint between its CN and Microsoft lists.
+        check(['direct','microsoft'].includes(tcp[target]), true, source + ': Microsoft telemetry boundary');
+      } else check(tcp[target], expected, source + ': ' + target);
     }
     await controller.select(group.youtube, nodeName('youtube'));
     for (const [target, expected] of [
@@ -337,6 +347,10 @@ async function run() {
     for (const id of Object.keys(sourceCache.providers).filter(id => sourceCache.providers[id].payload.length)) {
       check(unavailable['next-rules-v2-' + id].ruleCount, cold['rule-providers']['next-rules-v2-' + id].payload?.length || 0, source + ': verified first-download fallback ' + id);
     }
+    for (const prefix of require('../v2/data/cn-conflicts.json')) {
+      const addr = prefix.split('/')[0];
+      check(await requestThrough(mixedPort,addr.includes(':')?'['+addr+']':addr),'direct',source + ': cold CN address overlap');
+    }
     check(await requestThrough(mixedPort, 'www.baidu.com'), 'direct', source + ': known domestic domain after failed downloads');
     check(await requestAt(tcpInlets.cn, 'domestic-probe.audit.iana.org'), 'direct', source + ': known domestic IP after failed downloads');
     check(await requestThrough(mixedPort, 'domestic-probe.audit.iana.org'), 'default', source + ': domain-only fallback after failed downloads');
@@ -346,6 +360,7 @@ async function run() {
     }
     for (const [target,expected] of Object.entries({
       'www.linetv.tw':'apac','www.channel4.com':'media','www.crunchyroll.com':'media',
+      'lovart.ai':'ai','nrtest.lovart.ai':'ai',
       'grok.com':'ai','www.qoder.com':'ai','api.x.ai':'ai','openrouter.ai':'ai',
       'www.trae.ai':'ai','trae-api-sg.mchost.guru':'ai','anthropic.com.cn':'ai',
       'www.kimi.ai':'direct','www.qwen.ai':'direct','www.trae.cn':'direct'
@@ -354,7 +369,7 @@ async function run() {
       check(await requestAt(tcpInlets.cn,target),expected,source + ': cold CN ' + target);
     }
     // A native rule counts only when a real core still chooses AI with no providers.
-    if (variant === '1.19.35' && source === 'panel') {
+    if (['1.19.35','1.19.36','verge260'].includes(variant) && source === 'panel') {
       const rows = sourceCache.providers['ai-domain'].payload;
       const targets = rows.flatMap(row => {
         const [kind,host] = row.split(',');
@@ -396,6 +411,15 @@ async function run() {
   check(providerState[group.auto].all.includes('Manual direct alias'), false, 'provider direct alias excluded from auto');
   check(providerState[group.ai].all.includes('DIRECT'), true, 'provider scene retains manual DIRECT');
   await controller.select(group.ai, nodeName('ai'));
+  await controller.select(group.default, nodeName('default'));
+  // An HTTP CONNECT acknowledgement alone can precede a usable proxy provider.
+  // Require a complete request to a different mock destination before measuring AI.
+  let ready = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (await requestThrough(mixedPort, 'readiness.audit.iana.org') === 'default') { ready = true; break; }
+    await wait(100);
+  }
+  check(ready, true, 'provider handles full HTTP response');
   check(await requestThrough(mixedPort, 'chatgpt.com'), 'ai', 'file node provider usable');
   return controller.version();
 }

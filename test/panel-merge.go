@@ -42,8 +42,8 @@ func main() {
             "proxy-groups":[]any{map[string]any{"name":"PROXY","type":"select","proxies":[]any{"audit-node","DIRECT"}}},
             "rules":[]any{"MATCH,PROXY"},
         }
-        beforeDNS := base["dns"]
-        beforeTun := base["tun"]
+        beforeDNS := map[string]any{"enable":false}
+        beforeTun := map[string]any{"enable":false,"strict-route":true}
         beforeProxies := base["proxies"]
         must(mergeRemoteClashRules(base, fragment, allowClientDNS))
         require(reflect.DeepEqual(base["rules"], fragment["rules"]), "remote MATCH supersedes the panel fallback")
@@ -51,7 +51,7 @@ func main() {
         require(len(rules)==len(fragment["rules"].([]any)) && strings.HasPrefix(rules[len(rules)-1].(string),"MATCH,🚀"), "final fallback and all guards")
         providers := base["rule-providers"].(map[string]any)
         telegram := providers["next-rules-v2-telegram-ip"].(map[string]any)
-        require(telegram["type"]=="http" && telegram["format"]=="mrs" && telegram["path-in-bundle"]=="geo/geoip/telegram.mrs", "Telegram MRS provider")
+        require(telegram["type"]=="http" && telegram["format"]=="text" && telegram["behavior"]=="ipcidr" && telegram["url"]=="https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/telegram-ip.txt", "verified Telegram provider")
         groups := base["proxy-groups"].([]any)
         require(clashProxyGroupName(groups[0])=="🚀 默认代理 [自选]" && clashProxyGroupName(groups[len(groups)-1])=="PROXY", "panel group ordering")
         require(groups[0].(map[string]any)["empty-fallback"]=="REJECT", "empty fallback field is carried")
@@ -66,7 +66,7 @@ func main() {
     result, err := json.MarshalIndent(merged, "", "  ")
     must(err)
     must(os.WriteFile(os.Args[2], result, 0644))
-    fmt.Println("3X-UI v3.12.0 upstream merge and route graph validation passed with both DNS options.")
+    fmt.Println("3X-UI v3.13.0 upstream merge and route graph validation passed with both DNS options.")
 }
 
 

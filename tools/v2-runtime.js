@@ -1,5 +1,9 @@
-// Next-Rules 2.7 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 3.0 · Clash Verge Rev 订阅扩展脚本
+// 右键节点订阅，打开「扩展脚本」，粘贴完整脚本并保存。刷新订阅后使用「规则」模式。
+// 3X-UI 和妙妙屋 X 共用 next-rules.yaml。若主控已下发 Next-Rules，请跳过本地脚本。
+// 脚本会替换原订阅的分流规则。远程名单可自动更新，升级脚本需重新粘贴。
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
+// 由 JJorigin 维护 · https://github.com/JJorigin/next-rules
 
 const POLICY = /* GENERATED POLICY */ null;
 const OWNED_GROUPS = new Set(Object.values(POLICY.group));
@@ -7,12 +11,15 @@ const AI_DOMAIN_PROVIDER = "next-rules-v2-ai-domain";
 const AI_CONTEXT_PROVIDER = "next-rules-v2-ai-context";
 const unique = (items) => [...new Set(items.filter(Boolean))];
 const asRecord = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
+// 排除拒绝连接等特殊选项，避免把它们当作代理节点。
 const BLOCKED_TYPES = "Pass|Compatible|Dns|Reject|RejectDrop";
 const BLOCKED_NODE_TYPES = new Set(BLOCKED_TYPES.toLowerCase().split("|"));
 
+// 有些订阅把剩余流量、到期日期等提示放在节点列表里。选线路时跳过这些提示。
 const METADATA_FILTER = "(?i)(?:^|[|｜]|\\[海外\\])[^A-Za-z0-9㐀-鿿]*(?:官网(?:地址|网址)?|官方(?:网站|网址|频道|群组|交流群)|流量(?:剩余|已用|总量|重置)?|剩余(?:流量)?|可用流量|已用流量|总流量|到期(?:时间|日期)?|过期(?:时间|日期)?|有效期|套餐(?:信息|名称|到期)?|订阅(?:信息|地址|链接|更新)?|(?:下次)?重置(?:时间|日期)?|traffic|remaining(?:[ _-]+traffic)?|expire[sd]?|expiry|quota|bandwidth|subscription|reset|official[ _-]+(?:website|site|channel)|website)(?:$|[\\s:：=|｜0-9-])";
 const METADATA_RE = new RegExp(METADATA_FILTER.replace(/^\(\?i\)/, ""), "i");
 
+// 这些是旧版组名。升级时只保留其他配置仍在使用的旧组。
 const LEGACY_GROUPS = new Set([
   "🔍 谷歌服务(含油管) [自选]",
   "🎬 流媒体 [自选]",
@@ -52,14 +59,14 @@ function retainSubscriptionGroups(config, providers) {
   const required = new Set();
   const visited = new WeakSet();
 
-  // 原订阅的链式节点、DNS 出口或其他策略组依赖的已有组保持原样。
+  // 检查原订阅的链式代理、DNS 和其他策略组还用到了哪些组。
   const inspect = (value) => {
     if (typeof value === "string") {
       let decoded = value;
       try { decoded = decodeURIComponent(value); } catch (_) { /* 非 URL 编码字符串按原文检查。 */ }
       for (const text of [value, decoded]) {
         let remaining = text;
-        // 优先识别完整长名称，避免把带后缀的组误认为另一个同名前缀组。
+        // 先找长名称，避免同名组的编号被忽略。
         for (const name of managedNames) {
           if (remaining.includes(name)) {
             required.add(name);
@@ -78,7 +85,7 @@ function retainSubscriptionGroups(config, providers) {
     if (!["proxy-groups", "rules", "rule-providers"].includes(key)) inspect(value);
   }
   inspect(Object.fromEntries(Object.entries(providers).filter(([name, definition]) => !isOwnedProvider(name, definition))));
-  // 多级依赖一并保留，避免更新后出现找不到策略组或链式连接循环的错误。
+  // 如果保留的组还引用了其他组，也要把它们一起保留下来。
   for (const name of required) inspect(managed.get(name));
 
   return existing.filter((group) => (
@@ -94,7 +101,7 @@ function allocateGroupNames(config, retainedGroups) {
     ...retainedGroups.map((group) => group.name)
   ]);
   const names = new Map();
-  // 原节点和提供者不改名；仅在重名时为新策略组添加项目后缀。
+  // 遇到重名，只给新增的策略组加上 Next-Rules 后缀。
   for (const base of OWNED_GROUPS) {
     let name = base;
     let suffix = 1;
@@ -108,6 +115,7 @@ function allocateGroupNames(config, retainedGroups) {
   return names;
 }
 
+// 统一路径写法，避免两个规则集误用同一个缓存文件。
 function cachePathKey(path) {
   if (typeof path !== "string") return "";
   const parts = [];
@@ -121,7 +129,7 @@ function cachePathKey(path) {
 
 function sameProvider(existing, expected) {
   if (!existing) return false;
-  // 相同来源复用缓存，更新脚本时一并去除旧版本的内置副本。
+  // 比较远程规则集时忽略内置备用名单，这份名单会随脚本升级而变化。
   const keys = (item) => Object.keys(item).filter((key) => !(item.type === "http" && key === "payload"));
   return keys(existing).length === keys(expected).length &&
     keys(expected).every((key) => {
@@ -145,9 +153,15 @@ function isOwnedProvider(name, definition) {
 
 const providerBase = (name) => name.replace(/-(?:[2-9]|[1-9][0-9]+)$/, "");
 
+// 下列旧网址只用来识别旧版规则集。
 function isRetiredProvider(name, definition) {
   const base = providerBase(name);
   const current = POLICY.providers[base];
+  if (base === "next-rules-v2-telegram-ip" && definition?.type === "http" && definition.format === "mrs") {
+    return sameProvider(definition, {type:"http",behavior:"ipcidr",format:"mrs",interval:86400,
+      proxy: POLICY.group.default, url:"https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
+      "path-in-bundle":"geo/geoip/telegram.mrs",path:"./providers/"+name+".mrs"});
+  }
   const previous = current?.legacyUrl ? {format: current.format, url: current.legacyUrl} : {
     "next-rules-v2-ai": { format: "yaml", url: "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml" },
     "next-rules-v2-ai-ip": { format: "text", url: "https://ruleset.skk.moe/Clash/ip/ai.txt" }
@@ -166,6 +180,12 @@ function isRetiredProvider(name, definition) {
   if (definition.format !== previous.format) return false;
   const filename = name + "." + previous.format;
   if (definition.url === previous.url && definition.path === "./providers/" + filename) return true;
+  if (base === AI_CONTEXT_PROVIDER && definition.url === previous.url + "?v=2.4" &&
+      definition.path === "./providers/ai/" + filename) return true;
+  if (base === "next-rules-v2-crypto" && definition.url === current.url.split("?")[0] &&
+      definition.path === "./providers/verified/" + filename) return true;
+  if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.7" &&
+      definition.path === "./providers/ai-v2.7/" + filename) return true;
   if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.5" &&
       definition.path === "./providers/ai-v2.5/" + filename) return true;
   return base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.4" &&
@@ -194,7 +214,7 @@ function dropUnusedRetiredProviders(config) {
     if (!["rules", "proxy-groups", "rule-providers"].includes(key)) inspect(value);
   }
   for (const [name, definition] of Object.entries(providers)) if (!names.includes(name)) inspect(definition);
-  // 原订阅仍有引用时保留；移除没有外部依赖的旧下载项。
+  // 只移除原订阅已不再使用的旧规则集。
   config["rule-providers"] = Object.fromEntries(Object.entries(providers).filter(([name]) => !names.includes(name) || used.has(name)));
 }
 
@@ -207,7 +227,7 @@ function ruleProviderRegistry(config, groupNames) {
   ];
   const names = new Map();
 
-  // 原订阅可在 DNS、子规则等位置引用这些规则集。发生冲突时只更改新规则集的名称和缓存路径。
+  // 若原订阅已占用名称或缓存路径，给新规则集另取名称，避免影响原有 DNS 和子规则。
   const add = (base, definition) => {
     for (let suffix = 1; ; suffix += 1) {
       const name = suffix === 1 ? base : base + "-" + suffix;
@@ -215,7 +235,7 @@ function ruleProviderRegistry(config, groupNames) {
       const occupied = occupiedNames.get(name);
       if (occupied && (occupied !== name || !sameProvider(providers[occupied], desired))) continue;
       const cachePath = cachePathKey(desired.path);
-      // 本地脚本无法得知内核工作目录，绝对路径使用相同后缀时也保留原缓存。
+      // 无法确定工作目录时，完整路径和相对路径结尾相同也视为冲突。
       if (cachePath && paths.some(([owner, used]) =>
         owner !== name && (used === cachePath || used.endsWith("/" + cachePath))
       )) continue;
@@ -233,11 +253,11 @@ function ruleProviderRegistry(config, groupNames) {
 
 function providerDefinition(name, definition, groupNames = new Map()) {
   if (definition.type === "http") {
-    // 启动时内核优先读缓存。清单收紧后使用新路径，避免沿用旧条目。
+    // 部分规则集已更换来源或缩小范围。分开存放缓存，避免启动时读回旧名单。
     const {legacyUrl, ...provider} = definition;
     const base = providerBase(name);
-    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v2.7/"
-      : base === AI_CONTEXT_PROVIDER ? "./providers/ai/"
+    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v3.0/"
+      : base === AI_CONTEXT_PROVIDER || base === "next-rules-v2-crypto" ? "./providers/verified-v3.0/"
       : legacyUrl ? "./providers/verified/" : "./providers/";
     return { ...provider, proxy: groupNames.get(provider.proxy) || provider.proxy, path: directory + name + "." + provider.format };
   }
@@ -251,7 +271,7 @@ function buildGroups(groupNames, inlineNodes, providerNames = []) {
   const source = {
     "exclude-filter": METADATA_FILTER
   };
-  // 远程入口从面板订阅读取节点。本地入口筛选内嵌节点，并沿用原来的节点提供者。
+  // 远程模板使用主控下发的节点。本地脚本读取订阅内的节点和外部节点列表。
   if (inlineNodes === undefined) source["include-all"] = true;
   if (providerNames.length) source.use = providerNames;
 
@@ -263,9 +283,8 @@ function buildGroups(groupNames, inlineNodes, providerNames = []) {
       "empty-fallback": "REJECT",
       ...source,
       "exclude-type": manualDirect ? BLOCKED_TYPES : "Direct|" + BLOCKED_TYPES,
-      // V3 removes empty auto groups and adds DIRECT to empty selectors.
-      // Keep a built-in refusal before any manual direct option. Mihomo's
-      // exclude-type hides it on panels that expand include-all themselves.
+      // 妙妙屋 X 可能移除没有节点的自动选择组。把 REJECT 排在 DIRECT 前，
+      // 避免空组默认直连。手动选择的 DIRECT 仍可使用。
       proxies: unique([preferred, auto, ...(inlineNodes === undefined ? ["REJECT"] : []), ...(manualDirect ? ["DIRECT"] : []), ...(inlineNodes || [])])
     };
   }
@@ -315,12 +334,14 @@ function renderRules(providerNames, groupNames) {
       fields.splice(Math.min(fields.length, 2), 0, target);
       result.push(fields.join(","));
     }
-    // 节点不支持 UDP 时内核会继续匹配，因此在同一条件下拒绝该请求。
+    // 规则末尾的 true 表示要补一条 UDP 拒绝规则。
+    // 如果节点不支持 UDP，就拒绝这类请求，避免它改走后面的线路。
     if (guard) result.push(matcher(unique(["NETWORK,UDP", ...[].concat(condition)]), providerNames) + ",REJECT");
   }
   return result;
 }
 
+// 生成主控使用的 YAML 时，只输出规则集、策略组和分流规则。
 function remoteFragment() {
   const groupNames = new Map();
   const registry = ruleProviderRegistry({}, groupNames);
@@ -332,6 +353,7 @@ function remoteFragment() {
   };
 }
 
+// Clash Verge Rev 从这里应用本地脚本，保留节点和网络设置，替换分流规则。
 function main(config) {
   if (!config || typeof config !== "object" || Array.isArray(config)) return config;
   dropUnusedRetiredProviders(config);

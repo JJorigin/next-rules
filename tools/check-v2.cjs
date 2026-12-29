@@ -64,8 +64,8 @@ assert.deepEqual(groups(normalize(ctx.main({})))[group.auto].proxies, ["REJECT"]
 assert.deepEqual(normalize(ctx.main(normalize(local))), local, "script idempotence");
 
 const retained = {
-  type: "file", behavior: "ipcidr", format: "mrs",
-  path: "C:/mock/providers/NEXT-RULES-V2-TELEGRAM-IP.MRS"
+  type: "file", behavior: "ipcidr", format: "text",
+  path: "C:/mock/providers/NEXT-RULES-V2-TELEGRAM-IP.TEXT"
 };
 const conflict = normalize(ctx.main({
   proxies: [...proxies, { ...proxies[0], name: group.ai }],
@@ -73,7 +73,7 @@ const conflict = normalize(ctx.main({
   "sub-rules": { legacy: ["RULE-SET,legacy,DIRECT"] }
 }));
 assert.deepEqual(conflict["rule-providers"].legacy, retained);
-assert.equal(conflict["rule-providers"]["next-rules-v2-telegram-ip-2"].path, "./providers/next-rules-v2-telegram-ip-2.mrs");
+assert.equal(conflict["rule-providers"]["next-rules-v2-telegram-ip-2"].path, "./providers/next-rules-v2-telegram-ip-2.text");
 assert.ok(conflict.rules.includes("RULE-SET,next-rules-v2-ai-context-2," + group.ai + " · Next-Rules,no-resolve"));
 assert.ok(conflict.rules.includes("AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-ai-context-2,no-resolve)),REJECT"));
 assert.ok(conflict.rules.includes("AND,((NETWORK,UDP),(RULE-SET,next-rules-v2-telegram-ip-2,no-resolve)),REJECT"));
@@ -174,11 +174,11 @@ assert.ok(supplementaryConflict.rules.includes(
 ), "nested media rules retain the renamed provider and shared-CDN exclusions");
 assert.deepEqual(rules.slice(-3), ["NETWORK,UDP," + group.default, "NETWORK,UDP,REJECT", "MATCH," + group.default]);
 
-const sourceCache = require("../v2/data/source-cache.json");
+const sourceCache = require("./provider-data.cjs");
 const aiProvider = remote["rule-providers"]["next-rules-v2-ai-context"];
 const ai = sourceCache.upstream_ai.payload;
 assert.equal(aiProvider.type, "http");
-assert.equal(aiProvider.url, "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/context.yaml?v=2.4");
+assert.equal(aiProvider.url, "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/context.yaml?v=3.0");
 assert.equal(sourceCache.upstream_ai.url, "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml");
 assert.ok(!Object.hasOwn(aiProvider, "payload"), "the AI list is fetched remotely instead of embedded in the template");
 for (const host of ["openai.com", "chatgpt.com", "claude.ai", "gemini.google.com", "cursor.com", "copilot.microsoft.com"]) {
@@ -203,7 +203,7 @@ const aiMicrosoft = rules.indexOf("AND,((GEOSITE,category-ai-!cn),(GEOSITE,micro
 assert.ok(direct < aiMicrosoft && aiMicrosoft < rules.indexOf("GEOSITE,microsoft," + group.microsoft));
 const voiceMatcher = "AND,((NETWORK,UDP),(DST-PORT,3478),(RULE-SET,next-rules-v2-ai-voice,no-resolve))";
 const voiceRule = voiceMatcher + "," + group.ai;
-assert.ok(googleIpIndex > rules.indexOf(voiceRule) && googleIpIndex < domesticIp);
+assert.ok(googleIpIndex > rules.indexOf(voiceRule) && rules.indexOf(voiceRule) > domesticIp);
 assert.ok(rules.includes("AND,((NETWORK,UDP),(GEOIP,google,no-resolve)),REJECT"));
 assert.ok(!remote["rule-providers"]["next-rules-v2-ai-process"], "process rules come from the complete maintained source");
 const voice = remote["rule-providers"]["next-rules-v2-ai-voice"];
@@ -218,7 +218,8 @@ for (const [name, provider] of Object.entries(remote["rule-providers"])) {
   assert.equal(provider.interval, 86400);
   if (provider.payload) {
     const isAI = name.endsWith("-ai-domain") || name.endsWith("-ai-regex");
-    assert.ok(provider.payload.length > 0 && provider.payload.length <= (isAI ? 160 : 16));
+    assert.ok(provider.payload.length && Buffer.byteLength(JSON.stringify(provider.payload)) <= (isAI ? 65536 : 8192));
+    assert.equal(new Set(provider.payload).size,provider.payload.length);
     const upstream = sourceCache.providers[name.slice("next-rules-v2-".length)].payload;
     assert.ok(provider.payload.every(row => /^(DOMAIN|DOMAIN-SUFFIX|DOMAIN-REGEX),/.test(row) && upstream.includes(row)));
   }
@@ -226,7 +227,7 @@ for (const [name, provider] of Object.entries(remote["rule-providers"])) {
 }
 for (const condition of [voiceRule, "RULE-SET,next-rules-v2-telegram-ip," + group.telegram + ",no-resolve", "GEOIP,netflix," + group.media + ",no-resolve"]) {
   const index = rules.indexOf(condition);
-  assert.ok(privateIp < index && index < domesticIp, "dedicated known IP matching before domestic fallback: " + condition);
+  assert.ok(domesticIp < index && index < aiIndex, "dedicated IP rules follow domestic address protection: " + condition);
 }
 // Updating a profile from the published seeded form must remove its old HTTP payload.
 const outdated = normalize(local);
@@ -251,11 +252,11 @@ assert.deepEqual(normalize(ctx.main(normalize(staleWithDns))), staleWithDns);
 
 const aiDomainName = "next-rules-v2-ai-domain";
 const aiDomain = remote["rule-providers"][aiDomainName];
-assert.ok(aiDomain.url.endsWith("?v=2.7"));
-assert.equal(aiDomain.path, "./providers/ai-v2.7/" + aiDomainName + ".yaml");
+assert.ok(aiDomain.url.endsWith("?v=3.0"));
+assert.equal(aiDomain.path, "./providers/ai-v3.0/" + aiDomainName + ".yaml");
 const v26 = normalize(local);
 const previous26 = v26["rule-providers"][aiDomainName];
-previous26.url = previous26.url.replace("?v=2.7", "?v=2.5");
+previous26.url = previous26.url.replace("?v=3.0", "?v=2.5");
 previous26.path = "./providers/ai-v2.5/" + aiDomainName + ".yaml";
 delete previous26.payload;
 assert.deepEqual(normalize(ctx.main(v26)),local,"migrate 2.6 provider and cold cache");
@@ -269,15 +270,15 @@ delete from26Text["rule-providers"][oldText].payload;
 assert.deepEqual(normalize(ctx.main(from26Text)), local);
 const previousAiDomain = {
   ...aiDomain,
-  url: aiDomain.url.replace("?v=2.7", "?v=2.4"),
+  url: aiDomain.url.replace("?v=3.0", "?v=2.4"),
   path: "./providers/ai/" + aiDomainName + ".yaml"
 };
 const from24 = {...normalize(local), "rule-providers": {...normalize(local["rule-providers"]), [aiDomainName]: previousAiDomain}};
-assert.deepEqual(normalize(ctx.main(normalize(from24))), local, "a 2.4 cache cannot be reused as the active 2.7 AI source");
+assert.deepEqual(normalize(ctx.main(normalize(from24))), local, "a 2.4 cache cannot be reused as the active 3.0 AI source");
 const from24WithDns = normalize(ctx.main({...normalize(from24), dns: previousDns}));
 assert.deepEqual(from24WithDns.dns, previousDns);
 assert.deepEqual(from24WithDns["rule-providers"][aiDomainName], previousAiDomain);
-assert.equal(from24WithDns["rule-providers"][aiDomainName + "-2"].path, "./providers/ai-v2.7/" + aiDomainName + "-2.yaml");
+assert.equal(from24WithDns["rule-providers"][aiDomainName + "-2"].path, "./providers/ai-v3.0/" + aiDomainName + "-2.yaml");
 assert.ok(from24WithDns.rules.includes("RULE-SET," + aiDomainName + "-2," + group.ai + ",no-resolve"));
 assert.deepEqual(normalize(ctx.main(normalize(from24WithDns))), from24WithDns);
 const downloadConflict = normalize(ctx.main({
@@ -343,6 +344,13 @@ for(const dependencies of [
 const customized = normalize(previous);
 customized['rule-providers']['next-rules-v2-ai'].header = {'User-Agent':['custom-client']};
 assert.deepEqual(normalize(ctx.main(customized))['rule-providers']['next-rules-v2-ai'],customized['rule-providers']['next-rules-v2-ai'],'user-customized providers are not retired');
+// Verify an in-place upgrade using the published 2.7 script, including all managed cache paths.
+const old27 = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../old/2.7/next-rules.js'),'utf8'),old27);
+const previous27 = normalize(old27.main(normalize(base)));
+const upgraded27 = normalize(ctx.main(normalize(previous27)));
+assert.deepEqual(Object.keys(upgraded27["rule-providers"]).sort(),Object.keys(local["rule-providers"]).sort(),"unexpected stale provider");
+assert.deepEqual(upgraded27,local,"2.7 upgrades must match a fresh installation");
 const archived=JSON.parse(fs.readFileSync(path.join(__dirname,'../old/manifest.json'),'utf8'));
 for(const entry of archived.files){
   const data=fs.readFileSync(path.join(__dirname,'..',entry.path));

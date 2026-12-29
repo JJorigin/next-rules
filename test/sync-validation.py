@@ -81,7 +81,7 @@ class SourceValidation(unittest.TestCase):
                 provider = providers[key]
                 self.assertTrue(provider["url"].startswith(sync.OWN_RAW + "rules/"))
                 self.assertEqual(provider["legacyUrl"], metadata[key]["url"])
-                served = generated[provider["url"].removeprefix(sync.OWN_RAW)]
+                served = generated[provider["url"].removeprefix(sync.OWN_RAW).split("?",1)[0]]
                 if key == "media-crunchyroll":
                     self.assertEqual(provider["format"], "yaml")
                     self.assertEqual(sync.parse_rows(served, "yaml", sync.DOMAIN_TYPES), provider["payload"])

@@ -9,89 +9,84 @@ concurrency:
   group: source-sync
   cancel-in-progress: false
 jobs:
-  sync:
+  candidate:
+    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main'
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
-      NEXT_RULES_MIHOMO_ONLY: '1'
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      digest: ${{ steps.diff.outputs.digest }}
+      degraded: ${{ steps.diff.outputs.degraded }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/runtime
+      - name: Check upstream revisions independently
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/sync-rules.py --fetch
+      - run: node tools/build-v2.cjs
+      - id: diff
+        run: python tools/update-patch.py prepare
+      - name: Verify the generated candidate
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python test/verify.py
+      - name: Confirm tested files match candidate
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        env:
+          PATCH_DIGEST: ${{ steps.diff.outputs.digest }}
+        run: |
+          set -euo pipefail
+          git diff --binary --full-index --no-color --no-ext-diff --no-renames > .cache/post-test.patch
+          echo "$PATCH_DIGEST  .cache/post-test.patch" | sha256sum -c -
+          echo "$PATCH_DIGEST  .cache/data.patch" | sha256sum -c -
+          cat .cache/validation.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/data.patch
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 2
+  publish:
+    needs: candidate
+    if: needs.candidate.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: main
-      - run: python -m pip install --requirement tools/requirements-sync.txt
-      - name: Fetch, validate and rebuild
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache
+      - name: Apply verified data only
         env:
-          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+          PATCH_DIGEST: ${{ needs.candidate.outputs.digest }}
         run: |
-          python test/sync-validation.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/sync-rules.py --fetch
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node tools/build-v2.cjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node tools/build-v2.cjs --check
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          node tools/check-v2.cjs
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/sync-rules.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python test/check-yaml.py
-      - name: Check for updated data
-        id: changes
-        run: |
-          git diff --quiet
-          if ($LASTEXITCODE -eq 1) {
-            'changed=true' >> $env:GITHUB_OUTPUT
-          } elseif ($LASTEXITCODE -ne 0) {
-            exit $LASTEXITCODE
-          }
-          exit 0
-      - name: Check source and test resources
-        if: steps.changes.outputs.changed == 'true'
-        env:
-          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          python test/check-panel-source.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python test/build-mmwx.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          go build -o .cache/panel-merge.exe ./test/panel-merge.go
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python test/fetch-resources.py
-      - name: Verify before committing data
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
-            node test/regression.cjs $variant
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            node test/ip-resolution.cjs $variant
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            node test/ip-resolution.cjs $variant --metadb
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            node test/ip-resolution.cjs $variant --ipv6
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            node test/ip-resolution.cjs $variant --metadb --ipv6
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-          node test/regression.cjs 1.19.35 --mmwx
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          foreach ($variant in @('1.19.33', '1.19.34', '1.19.35')) {
-            node test/http-update.cjs $variant
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
-      - name: Commit verified public data
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add next-rules.yaml next-rules.js MEDIA.md rules/next-rules.yaml rules/next-rules.js rules/ai rules/media rules/crypto.yaml rules/sources.json v2/data/source-cache.json v2/next-rules.yaml v2/next-rules.js v2/MEDIA.md test/fixtures
-          git commit -m 'chore: refresh verified upstream rule data'
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          git push origin HEAD:main
-      - name: Report failed sync
-        if: failure()
-        run: |
-          '::error::Rule sync failed. The last verified data remains active. Check failed steps before retrying.'
-          '### 同步失败，请检查上游数据及回归测试。' >> $env:GITHUB_STEP_SUMMARY
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 tools/update-patch.py apply
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync verified upstream rules and validation record'
+          git push origin HEAD:refs/heads/main
+  report:
+    needs: [candidate, publish]
+    if: always() && needs.candidate.outputs.degraded == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::One or more sources were held. See the source checks summary."
+          exit 1

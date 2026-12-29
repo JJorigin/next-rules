@@ -16,9 +16,9 @@ const group = {
 
 const prefix = "next-rules-v2-";
 const aiCategories = ["openai", "anthropic", "google-gemini", "cursor", "github-copilot", "perplexity", "poe", "windsurf", "elevenlabs"];
-const cache = require("../v2/data/source-cache.json");
+const cache = require("./provider-data.cjs");
 const media = require("../v2/data/media-platforms.json");
-// 主配置只保留远程引用；清单保存在独立规则文件与测试样本中。
+// 客户端通过默认代理下载远程规则集。interval 使用秒，86400 秒即 24 小时。
 const http = (source) => ({
   type: "http", behavior: source.behavior, format: source.format, url: source.url,
   interval: 86400, proxy: group.default,
@@ -28,41 +28,24 @@ const http = (source) => ({
 const providers = Object.fromEntries(Object.entries(cache.providers)
   .filter(([, item]) => item.payload.length)
   .map(([id, item]) => [prefix + id, http(item)]));
-// Only seed the delta not covered by the native rules in the cold-start test.
-// New AI entries default to protection. Updates replace these HTTP fallbacks.
+// 首次启动可能还没有缓存。把内核分类未覆盖的 AI 域名作为备用名单，
+// 下载成功后由内核使用完整的远程名单。
 const nativeAI = new Set(require("../v2/data/ai-native.json"));
 providers[prefix + "ai-domain"].payload =
   cache.providers["ai-domain"].payload.filter(row => !nativeAI.has(row));
 if (providers[prefix + "ai-regex"]) {
   providers[prefix + "ai-regex"].payload = cache.providers["ai-regex"].payload;
 }
-const startup = {
-  "media-channel4": ["channel4.com", "c4assets.com"],
-  "media-itv": ["itv.com", "itvstatic.com"],
-  "media-fubo": ["fubo.tv", "fubotv.com"],
-  "media-crunchyroll": ["crunchyroll.com", "crunchyrollcdn.com", "crunchyrollsvc.com"],
-  "media-linetv": ["linetv.tw", "chocotv.com.tw"],
-  "media-friday": ["friday.tw"],
-  "media-hulujp": ["hulu.jp", "happyon.jp"]
-};
-for (const [id, hosts] of Object.entries(startup)) {
+// 只有已核准的媒体域名会进入启动名单。进程与网络条件只从远程文件加载。
+for (const item of [...media.global, ...media.apac].filter(item => item.url)) {
+  const id = "media-" + item.id;
   const key = providers[prefix + id + "-domain"] ? id + "-domain" : id;
-  providers[prefix + key].payload = hosts.map(host => {
-    const row = "DOMAIN-SUFFIX," + host;
-    if (!cache.providers[key].payload.includes(row)) throw Error("Review startup rule " + row);
-    return row;
-  });
+  providers[prefix + key].payload = cache.providers[key].payload.filter(row => /^DOMAIN(?:-SUFFIX)?,/.test(row));
 }
 providers[prefix + "software"] = {
   type: "inline", behavior: "classical",
   payload: ["Discord", "Steam", "EpicGames", "WhatsApp"].map((name) => "PROCESS-NAME-WILDCARD,*" + name + "*")
 };
-providers[prefix + "telegram-ip"] = http({
-  behavior: "ipcidr", format: "mrs",
-  url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
-  "path-in-bundle": "geo/geoip/telegram.mrs"
-});
-
 // 即使上游以后增加了 IP 条件，分流也只使用已知的目标地址。
 const use = (id) => "RULE-SET," + prefix + id + ",no-resolve";
 function mediaRoutes(items, target, full = false) {
@@ -76,52 +59,71 @@ function mediaRoutes(items, target, full = false) {
   });
 }
 
-// 域名明确归类后先选对应服务，再判断普通地址，最后处理软件进程兜底。
+// 按顺序匹配域名、已知地址和应用进程。条件末尾的 true 会让生成器补上 UDP 拒绝规则。
 const routes = [
   ["GEOIP,private,no-resolve", "DIRECT"],
-  // Protect known STUN and named STUN hosts that would otherwise hit CN.
-  // Do not block all UDP on the same port or redirect Google STUN.
+  // 只处理国内分类中可识别的 UDP STUN 请求，减少 WebRTC 暴露本地出口的风险。
+  // 同端口的其他应用和 Google STUN 继续按后面的规则分流。
   [["NETWORK,UDP", "GEOSITE,CN", "OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.))"], group.default, true],
+  [["NETWORK,UDP", use("meta-cn"), "OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.))"], group.default, true],
   ["GEOSITE,private", "DIRECT"],
   ["GEOSITE,category-ads-all", group.ads],
-  // AI 专用域名从上游同步，共用基础设施沿用常规规则。
+  [use("meta-ads"), group.ads],
+  // 同步后的 AI 域名名单优先于通用分类。
   [use("ai-domain"), group.ai, true],
-  // 首次下载前仍需固定出口的专用资源。
+  // 这两个域名在远程名单下载前也走 AI 组。
   ...["grokusercontent.com", "spacexsi.com"].map(host => ["DOMAIN-SUFFIX," + host, group.ai, true]),
-  // 常用海外 AI 品牌由服务分类库补充识别，不展开为域名清单。
+  // 用客户端的服务分类补充识别常用海外 AI 应用。
   ...aiCategories
     .map(category => ["GEOSITE," + category, group.ai, true]),
+  [use("meta-ai-native"), group.ai, true],
   ...mediaRoutes(media.apac.filter((item) => item.beforeCN), group.mediaAsia),
   ["GEOSITE,apple-cn", "DIRECT"],
   ["GEOSITE,microsoft@cn", "DIRECT"],
   ["GEOSITE,steam@cn", "DIRECT"],
   ["DOMAIN-SUFFIX,aicoinstorge.com", group.crypto, true],
   ["GEOSITE,CN", "DIRECT"],
+  [use("meta-cn"), "DIRECT"],
   ["DOMAIN-SUFFIX,ku6.com", "DIRECT"],
   ...(providers[prefix + "ai-regex"] ? [[use("ai-regex"), group.ai, true]] : []),
   ["GEOSITE,youtube", group.youtube, true],
+  [use("meta-youtube"), group.youtube, true],
   ["GEOSITE,google", group.google, true],
+  [use("meta-google"), group.google, true],
   ...["solscan.io", "dydx.trade", "aicoin.com", "bitmart.com"].map(host => ["DOMAIN-SUFFIX," + host, group.crypto, true]),
   [use("crypto"), group.crypto, true],
   ["GEOSITE,category-cryptocurrency", group.crypto, true],
-  // 专用地区服务先于总分类；Apple TV+ 先于通用苹果服务。
+  // 先匹配地区版，再匹配全球平台。Apple TV+ 优先于通用苹果服务。
   ...mediaRoutes(media.apac.filter((item) => !item.beforeCN), group.mediaAsia),
+  [use("meta-media-apac"), group.mediaAsia, true],
   ...mediaRoutes(media.global, group.media),
+  [use("meta-media-global"), group.media, true],
   ["GEOSITE,apple", group.apple, true],
+  [use("meta-apple"), group.apple, true],
   ["GEOSITE,telegram", group.telegram, true],
-  // 两类都命中的海外 AI 服务优先于微软通用流量。
+  [use("meta-telegram"), group.telegram, true],
+  // 微软域名同时命中海外 AI 分类时走 AI 组。
   [["GEOSITE,category-ai-!cn", "GEOSITE,microsoft"], group.ai, true],
+  [[use("meta-ai"), "GEOSITE,microsoft"], group.ai, true],
   ["GEOSITE,microsoft", group.microsoft, true],
-  // 国内域名和独立服务已优先处理。已识别的海外 AI 域名优先于地址地域。
+  [use("meta-microsoft"), group.microsoft, true],
+  // 继续识别其他海外 AI 域名，排除素材平台和客服平台。
   [["GEOSITE,category-ai-!cn", "NOT,((GEOSITE,envato))", "NOT,((GEOSITE,liveperson))"], group.ai, true],
-  // 已知的专用服务地址优先于普通国内地址；这里不为分流发起 DNS 查询。
+  [use("meta-ai"), group.ai, true],
+  // 域名未命中时才检查已有地址。首装没有缓存时，用构建时算出的重叠网段保护国内连接。
+  ...require("../v2/data/cn-conflicts.json").map(net => [(net.includes(":") ? "IP-CIDR6," : "IP-CIDR,") + net + ",no-resolve", "DIRECT"]),
+  [use("meta-cn-ip"), "DIRECT"],
+  ["GEOIP,CN,no-resolve", "DIRECT"],
   [["NETWORK,UDP", "DST-PORT,3478", use("ai-voice")], group.ai, true],
   [use("telegram-ip"), group.telegram, true],
   ["GEOIP,telegram,no-resolve", group.telegram, true],
   ...media.global.filter(item => item.geoip).map(item => ["GEOIP," + item.geoip + ",no-resolve", group.media, true]),
+  [use("meta-netflix-ip"), group.media, true],
   ["GEOIP,google,no-resolve", group.google, true],
-  ["GEOIP,CN,no-resolve", "DIRECT"],
-  // 专用地址和进程由自动任务同步，已识别的国内目标已经先行直连。
+  [use("meta-google-ip"), group.google, true],
+  ["DOMAIN,api.gateio.ws", group.crypto, true],
+  [use("meta-software"), group.software, true],
+  // 尚未归类的连接再按 AI、流媒体补充名单和软件进程匹配。
   [use("ai-context"), group.ai, true],
   ...mediaRoutes(media.apac.filter((item) => item.url), group.mediaAsia, true),
   ...mediaRoutes(media.global.filter((item) => item.url), group.media, true),
@@ -131,4 +133,4 @@ const routes = [
   ["MATCH", group.default]
 ];
 
-module.exports = { version: "2.7", group, providers, routes };
+module.exports = { version: "3.0", group, providers, routes };

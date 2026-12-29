@@ -24,7 +24,7 @@ vm.runInContext(code, context);
 const fragment = JSON.parse(JSON.stringify(context.remoteFragment()));
 const cache = released
   ? JSON.parse(execFileSync('git', ['show', 'v2.1:v2/data/source-cache.json'], {cwd: root, encoding: 'utf8'})).providers
-  : require('../v2/data/source-cache.json').providers;
+  : require('../tools/provider-data.cjs').providers;
 const group = require('../tools/v2-policy.cjs').group;
 const results = [];
 const metadb = process.argv.includes('--metadb');
@@ -60,6 +60,11 @@ if (ipv6) {
 const providerDomain = 'provider-ip.audit.iana.org';
 if (!released) {
   targets[providerDomain] = {ip: ipv6 ? '2606:4700:4700::1001' : '1.0.0.1', wanted: 'mediaAsia'};
+}
+if (!released) {
+  for (const [i,prefix] of require('../v2/data/cn-conflicts.json').entries()) {
+    if (prefix.includes(':') === ipv6) targets['cn-overlap-'+i+'.audit.iana.org'] = {ip:prefix.split('/')[0],wanted:'direct'};
+  }
 }
 function ipv6Bytes(address) {
   const halves = address.split('::');

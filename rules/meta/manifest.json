@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "groups": {
+    "cn": {
+      "path": "rules/meta/cn.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 108970,
+      "sha256": "6a5585fcf7d57bfe4168e51bc315100f41fb9d0abd5bb575292c50d2f5c3528f",
+      "inputs": {
+        "geo/geosite/apple-cn.list": "007806f3dae22353ae4c45cf1b5d3291499ad21a520df8157e5226f6e99caa2f",
+        "geo/geosite/cn.list": "66eee01db8fc6e745be0ae2a68baaf0fdea6f6b5163e9d8992aae48be105a7d2",
+        "geo/geosite/microsoft@cn.list": "fca296058b1417a4db7c25684ece5ec6871b452876361f0b47d50771252672b0",
+        "geo/geosite/steam@cn.list": "b3722306896e5b0d22071a65d726577dee91ac37e9c930c43e51eccc688e812f"
+      }
+    },
+    "ads": {
+      "path": "rules/meta/ads.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 917,
+      "sha256": "212ade86f9df144c937e435b7406b0e40e26ffa7db0568822272cf5697dd3c01",
+      "inputs": {
+        "geo/geosite/category-ads-all.list": "ee41fca064ddc06032732b43f009610f7be0ccd870331026061731890c701af6"
+      }
+    },
+    "youtube": {
+      "path": "rules/meta/youtube.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 194,
+      "sha256": "4b0981a3d237918563538434a9f73d978a2dca5c6d72768c92af054ccc3a7ef8",
+      "inputs": {
+        "geo/geosite/youtube.list": "e3769fa6de58b061f60aa28ee3d216ef3d5e4ec8b1e9732338e934bf352cb3ec"
+      }
+    },
+    "google": {
+      "path": "rules/meta/google.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 983,
+      "sha256": "3f3daf4407671c3e9c5e39ec6e921d09a7603a4c38acfcb501e648a1e9987676",
+      "inputs": {
+        "geo/geosite/google.list": "021147bf42111edd2b2b6b8c8b501475dde58de8c419dcf19874176b44ffa6f0"
+      }
+    },
+    "microsoft": {
+      "path": "rules/meta/microsoft.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 713,
+      "sha256": "6c7cad5291e892a21ce9857dc7b9949c4b7089d5251dc096ab74589fccf4ff8b",
+      "inputs": {
+        "geo/geosite/microsoft.list": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f"
+      }
+    },
+    "apple": {
+      "path": "rules/meta/apple.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 1669,
+      "sha256": "4f64d1a496ce45f847f67d824611c5e75fdc8a644d403a54a3e707b2c4bb2e5b",
+      "inputs": {
+        "geo/geosite/apple.list": "286d00f68035354a76da493fd72ab2c4ac7470cb98fc27684657224036306a8a"
+      }
+    },
+    "telegram": {
+      "path": "rules/meta/telegram.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 22,
+      "sha256": "55ea80be8348a049102558c950cb2187962d4a7570c67a226ec6d38a6a801ec3",
+      "inputs": {
+        "geo/geosite/telegram.list": "88a543b8d6a68db65f5afb0f6f792eaf4f8441486c17cdf2ef284f3231d09343"
+      }
+    },
+    "media-global": {
+      "path": "rules/meta/media-global.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 566,
+      "sha256": "e90927199e5ad290680f1ffcf4a01eed5658e233a76d071a325a991ee855c82c",
+      "inputs": {
+        "geo/geosite/amc.list": "c602859e72be7cfe0f7f4a3f14fcabcf1731c4b88dc60a7ebb3651545b9ee890",
+        "geo/geosite/apple-tvplus.list": "1de85cd7fc826f7708a67a1d150aa0aba825fbb5d8ef38532e9d7b9de8a848cf",
+        "geo/geosite/bbc.list": "da89576dc0247f649e47e1e9762921d28aa5495dd3c8f47998121d2ee8638335",
+        "geo/geosite/cbs.list": "1c86a2f129991d178b88387279bf961bd5b79dc2ac206d4874be5ddbbbdd610d",
+        "geo/geosite/dailymotion.list": "6a7891d4be89e7a82fb62a5d91dd630552d918f07ee45485a9e4729b95ec395a",
+        "geo/geosite/dazn.list": "09502d67ac6d95eeda068cf6140595af828a44f30b0da50a7e22df2bc3e84228",
+        "geo/geosite/deezer.list": "dbdcf48df948fc0d6d362caac61c2f17a25f42be2de3e93ff2d420b38df17572",
+        "geo/geosite/discoveryplus.list": "7ad4eac9d40807c11922bc99eb8d96730932fcb513b9490de056e36a4f6543b8",
+        "geo/geosite/disney.list": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
+        "geo/geosite/formula1.list": "65d4c8b49c4cc68224af34c394e7ab9e645ba208ce8139956d9136421e3bcc19",
+        "geo/geosite/hbo.list": "bf90b8f092d14139ea1c30bf3a06118c4bd099e5f15c13e90e3e99ca1830923b",
+        "geo/geosite/mubi.list": "741c060b88f4123e71926312e0102b9a102ac2352fd9651864d9defa1196380e",
+        "geo/geosite/nbcuniversal.list": "d29a1a0df44074a2e029aa3f102fbe268716b05ca0abd9245027f55165062bc9",
+        "geo/geosite/netflix.list": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
+        "geo/geosite/pbs.list": "3e1327da8f954847f3542a9ee442e529fca8d38a6fbc79da632e9d236410d71e",
+        "geo/geosite/plex.list": "597ae44d45e497639e2c81bc8e9b436c89b1e707177942e6edcfb6749844e03e",
+        "geo/geosite/plutotv.list": "6d07fa5f7f3af9c9d9d44ff34b5b25a57624d3b1c03cad4ecdca2563e8d82001",
+        "geo/geosite/primevideo.list": "6558186a26aacb470abbfa1912cc3e5c686edec18de8fadc9758ced4de34da7a",
+        "geo/geosite/roku.list": "d680f5f9d435fc484050e45eeda6dc48530c019ca44eb46a3afdc41df162b15b",
+        "geo/geosite/sling.list": "07f1dda4c26589710b1b67fe5bdac5bd575ec62d01fce46aee233b857f764b8d",
+        "geo/geosite/soundcloud.list": "f32acb9cec724aee50869ba11c0918727ecc8b629eef6f7b581522a2ab3e2d80",
+        "geo/geosite/spotify.list": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
+        "geo/geosite/tidal.list": "882e2a071e58fce471e10cdd844db5bca58274ed5da4aa0e78214dbfa940e6a4",
+        "geo/geosite/tubi.list": "36237e9c8011c4c9bdc92de815629875e3ea98d6ecc9cffd6bac1841fa6e0a5e",
+        "geo/geosite/twitch.list": "e31e7dd259ba1a53d7470b4d6d3d4bcfc4614664b87c0bbed4b3775bec84e0e9",
+        "geo/geosite/vimeo.list": "9e37354aeabef9553dd64e06067aea23e25eb3fad1efab70e1875833136eb961"
+      }
+    },
+    "media-apac": {
+      "path": "rules/meta/media-apac.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 114,
+      "sha256": "04a1c11998137a9971cda482da92ae82698187da8f59df16d55840b80c14ba5b",
+      "inputs": {
+        "geo/geosite/abema.list": "efb3ba6bb3ab72193dade908b4573f5f2e584ccd04da787ff7247bac78618958",
+        "geo/geosite/bahamut.list": "f9a65b2e44f879ae4596b2401606e7688898f631ce7be827b449af1344494b26",
+        "geo/geosite/bilibili@!cn.list": "4dd3337586d84f3abdaa5ec5f1c3b7c8414976f5a71086219f635b1e620446e2",
+        "geo/geosite/catchplay.list": "3c4d6c826bb01dad4e28134803f9a737964cc78418f01dd28a6f3d68940c36d8",
+        "geo/geosite/hamivideo.list": "ba1ff87d882e97198382fa816aff80e867918c040281782aec6905eca6bf5c69",
+        "geo/geosite/hotstar.list": "e82091e42124bad83b90e18195a11e8d67fb210f9d516d28dd0782ec6ce36b0a",
+        "geo/geosite/iqiyi@!cn.list": "08e0161018bc2ccb8c86ab568a0e03e69525bf7dec44894cd09d8a78d356cfa2",
+        "geo/geosite/kkbox.list": "ca5c232b81c1aa6af97e454872ae12881fb89be00fdeddb898fe1766e68d263a",
+        "geo/geosite/litv.list": "80ebda9a5cb6be10014beab5144c4b2834a349666580e91eba0d5af0b0505db1",
+        "geo/geosite/mytvsuper.list": "93dbaf18957e3e5e6907acdff2f9f82bc776fbe1781995d6614f7f65e1b62c5d",
+        "geo/geosite/nhk.list": "37aa2832db4cd4676f515c2d9769f25bb84c9528c035b2b368b0ef20739dc7c5",
+        "geo/geosite/niconico.list": "d8925aa047fee74708c7eca07b77dfbd674adbd4330103341c4aa715b8646312",
+        "geo/geosite/now.list": "f8af72ae195fd47a8d367fa795c3f525320d7f73bcaefe37f45c9d922300be53",
+        "geo/geosite/radiko.list": "9dee4f46017800d3267885f2121afca560423609b0137e83c268afe4d38a9385",
+        "geo/geosite/rthk.list": "e66b21eac89e331fb78e64e177d8b4effb323c048780c1acf6524757dadcda61",
+        "geo/geosite/tver.list": "d33549f14c9e48d70e127afb41a940766a159cf12d769b27d6061a91708e09ae",
+        "geo/geosite/unext.list": "0f1da18e4e8a27b58f7fda1526b6128bc6545a32cf0f943c7f5745a9c72faea1",
+        "geo/geosite/viu.list": "a8a7c9d3ae2617e8b630e29b03b210b1711c9915bba89af8c4adece306a12499"
+      }
+    },
+    "software": {
+      "path": "rules/meta/software.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 23,
+      "sha256": "ecd90df385f3cb74112a4b78aaf38280b0f87a0d4743b5d683b5e3c78fc62add",
+      "inputs": {
+        "geo/geosite/discord.list": "0b5b1d0b236a1c2b6da89a4b8c546b3675acf618e5a83b3c76ea97576f2aeca8",
+        "geo/geosite/epicgames.list": "34101af272349a17c6d221c6fcaf6eb5c5778ed80050404e999b89169215a268",
+        "geo/geosite/steam.list": "86233138d6cc37dc2ec24927ce76d7652b75d6871e7724341335accdf170109d",
+        "geo/geosite/whatsapp.list": "d97d285eca5954927dd0c797b2625662743c212259d7c6384cd3e683b96d77c6"
+      }
+    },
+    "crypto": {
+      "path": "rules/meta/crypto.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 248,
+      "sha256": "61c390d9ac8348cac636b672c243d9084b629b475ec808cdac45d1a55f12614e",
+      "inputs": {
+        "geo/geosite/category-cryptocurrency.list": "ca1f391c7ca8c15306bf73b7d9a44e2696b5e03b5df091d655c6c2eba9f5b347"
+      }
+    },
+    "ai": {
+      "path": "rules/meta/ai.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 249,
+      "sha256": "45e87ffee8944037ee2c8e681a8b4c5fcfdeae7996d2ddd44dda2ab8487f23f1",
+      "inputs": {
+        "geo/geosite/category-ai-!cn.list": "69eca5fac6f8c92fe1e5479b5ca717e4b20862ff7193ec8e2442360473c6ada4",
+        "geo/geosite/envato.list": "2e16f5e9b49bfc1ac0152b2926ae3622ea732fdba4f55a381de87701eb9acf62",
+        "geo/geosite/liveperson.list": "dfd4a76c132e23fed7a8b81d5dc90fc64f4e8b514f5eceaef1e1419172f53576"
+      }
+    },
+    "ai-native": {
+      "path": "rules/meta/ai-native.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 139,
+      "sha256": "e81a6d8ddd452cace1dd473ae1c3b0f173d259696e47f2f223b1baa2cf055672",
+      "inputs": {
+        "geo/geosite/anthropic.list": "30b6815eb5dfd7e6af11933a8612537a110a72cf5e0b281864ef73b88d93ee9d",
+        "geo/geosite/cursor.list": "1fa1a8434c9c232b2790274feb664673744bc58ced2c9d9804e27a729baa2139",
+        "geo/geosite/elevenlabs.list": "081fff2678ff7972b718c89388fcccea49ecc125b6a28247d8c902574602f16d",
+        "geo/geosite/github-copilot.list": "1a3210d5ce218d0a738421339de4442b72d965d7dc610ccf988f14aab72cc673",
+        "geo/geosite/google-gemini.list": "aecfa830cdac7d3f936c1673f87ae8c7facdb18216cebadd3001e427895a0136",
+        "geo/geosite/openai.list": "6b1c73476cb00e9b972818cbb0d435bba623e0743f06066153a1e976d6c1444c",
+        "geo/geosite/perplexity.list": "1392b65a82fc6db30c57c04408b4521dbe12f52fd537869b23e747e78c757972",
+        "geo/geosite/poe.list": "f52d7d2063b7330fb1decb98fd994ef61bbc4d499f51c1c581246140825a8d85",
+        "geo/geosite/windsurf.list": "5eafdd340e81b5a3edd35d1e6793883f64e1320b9ba3800880460e758034e2ce"
+      }
+    },
+    "cn-ip": {
+      "path": "rules/meta/cn-ip.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 5404,
+      "sha256": "94176ac1bee29f219139c7a942d266ce8c79c4c115ba2497e68fff09258cbb3d",
+      "inputs": {
+        "geo/geoip/cn.list": "0030f507355b702d4cde8e8cee42462630957e25a10c30ec6cafff6c76eaf754"
+      }
+    },
+    "google-ip": {
+      "path": "rules/meta/google-ip.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 6698,
+      "sha256": "7ffc08eda69a3dff5f6cc63e57c444552c708c1865ca6a0edb4b208e9013e94f",
+      "inputs": {
+        "geo/geoip/google.list": "997bcd93ac87dc99770063470db265b4315020f72d2cf4993497e656409c4839"
+      }
+    },
+    "netflix-ip": {
+      "path": "rules/meta/netflix-ip.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 122,
+      "sha256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779",
+      "inputs": {
+        "geo/geoip/netflix.list": "21b6ddeeac461f72bd0097e203d82916b38da6b53dce0cc768d7e4386a8baad0"
+      }
+    },
+    "telegram-ip": {
+      "path": "rules/meta/telegram-ip.txt",
+      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
+      "count": 11,
+      "sha256": "57c01478a9012450194b43f4c6687b43e61c49e8fe6864db893f625dc1736b32",
+      "inputs": {
+        "geo/geoip/telegram.list": "b0a0a5a4280f2c713a26bf1763317be5aefeda02e4e78dab7c2efbda02663181"
+      },
+      "official": "https://core.telegram.org/resources/cidr.txt",
+      "official_sha256": "3ecd072cedf72eceee6961b18a51e37f905d5ce4a656a5d24cf5fea63e6ec651"
+    }
+  }
+}

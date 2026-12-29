@@ -9,13 +9,13 @@ const root = path.resolve(__dirname, '..');
 const resources = path.join(root, '.cache/resources');
 const manifest = require(path.join(resources, 'manifest.json'));
 const variant = process.argv[2] || '1.19.34';
-assert.ok(['1.19.33', '1.19.34', '1.19.35'].includes(variant));
+assert.ok(['1.19.33', '1.19.34', '1.19.35','1.19.36','verge260'].includes(variant));
 const exe = path.join(resources, manifest.cores[variant].file);
 assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'), manifest.cores[variant].sha256);
 const home = fs.mkdtempSync(path.join(root, '.cache/http-' + variant + '-'));
 const harness = require('./harness.cjs')({flavor: 'verge', home, exe});
 const {host, closers, bind, reserve, close, fakeOutbound, requestThrough} = harness;
-const cache = require('../v2/data/source-cache.json').providers;
+const cache = require('../tools/provider-data.cjs').providers;
 const group = require('../tools/v2-policy.cjs').group;
 const aiDomain = 'next-rules-v2-ai-domain';
 const aiVoice = 'next-rules-v2-ai-voice';
@@ -33,11 +33,12 @@ function check(actual, expected, description) { assert.deepEqual(actual, expecte
 async function run() {
   for (const file of ['geoip.dat', 'geosite.dat', 'ASN.mmdb', 'Country.mmdb']) fs.copyFileSync(path.join(resources, file), path.join(home, file));
   const fixtures = http.createServer((req, res) => {
+    if (req.url==='/health') {res.writeHead(204);res.end();return;}
     state.hits++;
     const id = req.url.slice(1);
     if (state.mode === 'error') {res.writeHead(503);res.end();return;}
     if (state.mode === 'bad-yaml' && [aiDomain, aiVoice].includes(id)) {res.end('payload: [');return;}
-    if (id === telegram) {res.end(fs.readFileSync(path.join(resources, 'telegram.mrs')));return;}
+    if (id === telegram) {res.end(fs.readFileSync(cache['telegram-ip'].snapshot));return;}
     const source = entries[id];
     if (!source) {res.writeHead(404);res.end();return;}
     const rows = [...source.payload];
@@ -86,7 +87,7 @@ async function run() {
     {name: 'Download relay', type: 'socks5', server: host, port: relayPort},
     {name: 'Test AI', type: 'socks5', server: host, port: ai.port, udp: true},
     {name: 'Test default', type: 'socks5', server: host, port: fallback.port, udp: true}
-  ], mode: 'rule', 'mixed-port': mixedPort, 'log-level': 'error', 'find-process-mode': 'off',
+  ], mode: 'rule', 'mixed-port': mixedPort, 'log-level': 'debug', 'find-process-mode': 'off',
   'geodata-mode': true, 'geo-auto-update': false, tun: {enable: false},
   dns: {enable: true, 'use-hosts': true, 'use-system-hosts': false, nameserver: [host + ':1'], 'default-nameserver': [host + ':1']},
   hosts: {
@@ -132,7 +133,7 @@ async function run() {
   }
   const loaded = await providers();
   for (const [id, count] of Object.entries(expected)) check(loaded[id]?.ruleCount, count, id + ': downloaded data parses every row');
-  check(loaded[telegram]?.ruleCount > 0, true, 'downloaded Telegram MRS parses');
+  check(loaded[telegram]?.ruleCount > 0, true, 'downloaded verified Telegram ranges parse');
   check(state.relays >= downloaded.length, true, 'all HTTP providers download via configured proxy');
   for (const name of downloaded) check(fs.existsSync(config['rule-providers'][name].path), true, 'download is cached');
   async function requestProbe(domain, wanted) {
@@ -170,7 +171,7 @@ async function run() {
 }
 let version;
 run().then(value => {version = value;}).catch(error => {
-  process.exitCode = 1;console.error(error.stack);console.error(harness.logs().split(/\r?\n/).slice(-12).join('\n'));
+  process.exitCode = 1;console.error(error.stack);console.error(harness.logs().split(/\r?\n/).slice(-22).join('\n'));
 }).finally(async () => {
   await harness.cleanup();
   const result = {variant, version, checks, failed: Boolean(process.exitCode), downloads: state.hits, proxyRelays: state.relays};

@@ -17,6 +17,8 @@ payload:
   - "PROCESS-NAME,cursor"
   - "PROCESS-NAME,Antigravity"
   - "PROCESS-NAME,Antigravity.exe"
+  - "PROCESS-NAME,agy"
+  - "PROCESS-NAME,agy.exe"
   - "PROCESS-NAME,antigravity"
   - "PROCESS-NAME,ChatGPT"
   - "PROCESS-NAME,ChatGPT.exe"

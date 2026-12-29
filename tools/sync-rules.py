@@ -16,17 +16,26 @@ from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 import yaml
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import meta_sync as meta
 
 
 ROOT = Path(__file__).resolve().parent.parent
 AI_URL = "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml"
 VOICE_URL = "https://openai.com/chatgpt-voice.json"
-CRYPTO_URL = "https://cdn.jsdelivr.net/gh/n0de-sudo/Perfect-Rules@main/Clash/rules/crypto.yaml"
+CRYPTO_URL = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list"
 CRYPTO_FILE = "rules/crypto.yaml"
 OWN_RAW = "https://raw.githubusercontent.com/JJorigin/next-rules/main/"
 DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-REGEX", "DOMAIN-KEYWORD", "GEOSITE"}
 NETWORK_TYPES = {"IP-CIDR", "IP-CIDR6", "IP-ASN"}
 SHARED_AI_HOSTS = {
+    "lh3.googleusercontent.com", "aigc.s3.amazonaws.com", "dnznrvs05pmza.cloudfront.net",
+    "static-oiioii-sg.hogiai.cn", "img-1336283408.cos.accelerate.myqcloud.com",
+    "commerce-api-sg.capcut.com", "edit-api-sg.capcut.com", "frontier-sg.capcut.com", "v16-cc.capcut.com",
+    "sf16-web-login-neutral.capcutstatic.com", "sf16-web-tos-buz.capcutstatic.com",
+    "p16-seeyou-sg.ibyteimg.com", "p19-dreamina-sign-sg.ibyteimg.com",
+
     "location.microsoft.com",
     "cdn.growthbook.io",
     "cdn.usefathom.com",
@@ -64,7 +73,7 @@ SHARED_AI_HOSTS = {
     "storage.googleapis.com",
     "stripe.com",
 }
-SHARED_AI_SUFFIXES = ("algolia.net", "launchdarkly.com", "identrust.com", "segment.io", "msn.com", "msn.cn", "cloudflareinsights.com", "datadoghq.com", "datadoghq.eu", "sentry.io")
+SHARED_AI_SUFFIXES = ("stripe.com", "myqcloud.com", "volces.com", "cloudflareinsights.com", "algolia.net", "launchdarkly.com", "identrust.com", "segment.io", "msn.com", "msn.cn", "cloudflareinsights.com", "datadoghq.com", "datadoghq.eu", "sentry.io")
 # Datadog also serves browser telemetry from separate region-specific domains.
 DATADOG_BROWSER = re.compile(r"(?:^|\.)browser-intake(?:-[a-z0-9]+)?-datadoghq\.(?:com|eu)$")
 # Retain the Anthropic and OpenAI allocations carried by the upstream list.
@@ -111,7 +120,12 @@ class SafeRedirect(HTTPRedirectHandler):
         return redirected
 
 
-opener = build_opener(SafeRedirect())
+class FixedSource(SafeRedirect):
+    def redirect_request(self, *args, **kwargs):
+        raise ValueError("Unexpected upstream redirect")
+
+
+opener = build_opener(FixedSource())
 
 
 def sha(data: bytes) -> str:
@@ -122,19 +136,34 @@ def json_bytes(value: object) -> bytes:
     return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
-def fetch(url: str) -> bytes:
-    if not url.startswith("https://"):
+def fetch(url: str, limit=MAX_BYTES) -> bytes:
+    from http.client import IncompleteRead
+    from time import sleep
+    from urllib.error import HTTPError
+    for attempt in range(3):
+        try:
+            return fetch_once(url,limit)
+        except (OSError,IncompleteRead) as exc:
+            if attempt == 2 or (isinstance(exc,HTTPError) and exc.code not in (408,429,500,502,503,504)):
+                raise
+            sleep(2**attempt)
+
+
+def fetch_once(url: str, limit=MAX_BYTES) -> bytes:
+    if urlsplit(url).netloc not in {"api.github.com","raw.githubusercontent.com","codeload.github.com","core.telegram.org","openai.com"} or not url.startswith("https://"):
         raise ValueError("Upstream requests must use HTTPS")
     headers = {"User-Agent": "Next-Rules-source-sync"}
     token = os.environ.get("NEXT_RULES_GITHUB_TOKEN")
     if token and urlsplit(url).hostname == "api.github.com":
         headers["Authorization"] = "Bearer " + token
     request = Request(url, headers=headers)
-    with opener.open(request, timeout=25) as response:
+    with opener.open(request, timeout=60 if limit > MAX_BYTES else 25) as response:
         if response.status != 200 or not response.url.startswith("https://"):
             raise ValueError("Invalid upstream response")
-        data = response.read(MAX_BYTES + 1)
-    if not data or len(data) > MAX_BYTES:
+        if response.url != url:
+            raise ValueError("Unexpected source redirect")
+        data = response.read(limit + 1)
+    if not data or len(data) > limit:
         raise ValueError("Empty or oversized upstream file")
     return data
 
@@ -157,6 +186,19 @@ def parse_rows(data: bytes, format: str, allowed: set[str]) -> list[str]:
         kind, separator, value = row.partition(",")
         if not separator or kind not in allowed or not value.strip():
             raise ValueError("Unsupported upstream rule type: " + kind)
+        if any(ord(c) < 32 or ord(c) == 127 for c in row) or len(row)>768:
+            raise ValueError("Invalid rule length or control character")
+        if kind in {"DOMAIN","DOMAIN-SUFFIX"}:
+            if value.startswith("+."):
+                raise ValueError("unexpected suffix notation")
+            meta.domains([value])
+            if "." not in value:
+                raise ValueError("A top level domain is not a service")
+        elif kind in NETWORK_TYPES:
+            if value.partition(",")[2] not in {"", "no-resolve"} or value.endswith(","):
+                raise ValueError("Unsupported address arguments")
+        elif "," in value:
+            raise ValueError("Unexpected upstream parameters")
         if kind in {"IP-CIDR", "IP-CIDR6"}:
             ipaddress.ip_network(value.split(",")[0], strict=False)
         if kind == "IP-ASN" and not value.split(",")[0].isdigit():
@@ -210,11 +252,14 @@ def is_ai_routing_rule(row: str) -> bool:
     return True
 
 
-def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, bytes]:
+def build(raw: dict[str, bytes], source_info: dict[str, dict], views=None) -> dict[str, bytes]:
+    if views is None:
+        views, _ = meta.read_state()
     catalog = json.loads((ROOT / "v2/data/media-platforms.json").read_text(encoding="utf-8"))
     ai_rows = parse_rows(raw["ai"], "yaml", AI_TYPES)
-    active = [row for row in ai_rows if is_ai_routing_rule(row)]
-    excluded = [row for row in ai_rows if not is_ai_routing_rule(row)]
+    approved = set(source_info["ai"]["approved"])
+    active = [row for row in ai_rows if row in approved and is_ai_routing_rule(row)]
+    excluded = [row for row in ai_rows if row not in approved or not is_ai_routing_rule(row)]
     exact = [row for row in active if row.startswith(("DOMAIN,", "DOMAIN-SUFFIX,"))]
     regex = [row for row in active if row.startswith("DOMAIN-REGEX,")]
     deferred = [row for row in active if not row.startswith(("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-REGEX,"))]
@@ -225,6 +270,7 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
     ai_context_url = OWN_RAW + "rules/ai/context.yaml"
     ai_domain_url = OWN_RAW + "rules/ai/domains-exact.yaml"
     outputs = {
+        "v2/data/ai-native.json": json_bytes(meta.seeds(views,exact)),
         "rules/ai/upstream-global.yaml": raw["ai"],
         "rules/ai/domains-exact.yaml": render_yaml(exact, "AI 服务域名", AI_URL),
         "rules/ai/domains-regex.yaml": render_yaml(regex, "AI 服务域名匹配", AI_URL),
@@ -235,13 +281,13 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
     }
     cache = {
         # URL and local path migrations keep old AI views out of the current cache.
-        "ai-context": {"url": ai_context_url + "?v=2.4", "legacyUrl": ai_context_url,
+        "ai-context": {"url": ai_context_url + "?v=3.0", "legacyUrl": ai_context_url,
                        "behavior": "classical", "format": "yaml", "payload": deferred},
-        "ai-domain": {"url": ai_domain_url + "?v=2.7", "legacyUrl": ai_domain_url,
+        "ai-domain": {"url": ai_domain_url + "?v=3.0", "legacyUrl": ai_domain_url,
                       "behavior": "classical", "format": "yaml", "payload": exact},
         "ai-regex": {"url": OWN_RAW + "rules/ai/domains-regex.yaml", "behavior": "classical", "format": "yaml", "payload": regex},
         "ai-voice": {"url": OWN_RAW + "rules/ai/voice-ip.yaml", "behavior": "ipcidr", "format": "yaml", "payload": voice},
-        "crypto": {"url": OWN_RAW + CRYPTO_FILE, "legacyUrl": CRYPTO_URL,
+        "crypto": {"url": OWN_RAW + CRYPTO_FILE + "?v=3.0", "legacyUrl": CRYPTO_URL,
                    "behavior": "classical", "format": "yaml", "payload": crypto},
     }
     counts = {"ai_total": len(ai_rows), "ai_exact": len(exact), "ai_regex": len(regex),
@@ -268,36 +314,31 @@ def build(raw: dict[str, bytes], source_info: dict[str, dict]) -> dict[str, byte
                 if len(domains) != len(rows):
                     raise ValueError("Review Crunchyroll before adding network rules")
                 cache[key].update(url=OWN_RAW + generated, format="yaml")
-            if len(domains) != len(rows):
+            if key == "media-linetv" or len(domains) != len(rows):
                 cache[key + "-domain"] = {"url": OWN_RAW + generated, "behavior": "classical", "format": "yaml", "payload": domains}
+    # Store the long lists only once. The test harness reads these exact public files.
+    for name, rows in views.items():
+        if name == "crypto":
+            continue
+        key = name if name == "telegram-ip" else "meta-" + name
+        cache[key] = {"url": OWN_RAW + "rules/meta/" + name + ".txt",
+                      "behavior": "ipcidr" if name.endswith("-ip") else "domain",
+                      "format": "text", "snapshot": "rules/meta/" + name + ".txt"}
+    cn = meta.networks(views["cn-ip"])
+    overlaps = set()
+    for name in ("google-ip","netflix-ip","telegram-ip"):
+        overlaps.update(meta.overlap(cn,meta.networks(views[name])))
+    if list(meta.overlap(cn,meta.networks(voice))):
+        raise ValueError("Conflicting voice network")
+    if len(overlaps)>64:
+        raise ValueError("Unexpected number of shared networks")
+    outputs["v2/data/cn-conflicts.json"] = json_bytes(sorted(overlaps))
     outputs["v2/data/source-cache.json"] = json_bytes({
         "schema": 2, "upstream_ai": {"url": AI_URL, "payload": ai_rows, "excluded": excluded},
         "counts": counts, "providers": cache,
     })
     outputs["rules/sources.json"] = json_bytes({"schema": 1, "sources": source_info, "counts": counts})
     return outputs
-
-
-def acquire() -> tuple[dict[str, bytes], dict[str, dict]]:
-    previous = json.loads((ROOT / "rules/sources.json").read_text(encoding="utf-8")) if (ROOT / "rules/sources.json").exists() else {"sources": {}}
-    catalog = json.loads((ROOT / "v2/data/media-platforms.json").read_text(encoding="utf-8"))
-    # Pin the AI download to one commit so metadata and source cannot race.
-    head = json.loads(fetch("https://api.github.com/repos/VPSDance/ai-proxy-rules/commits/main"))["sha"]
-    urls = {"ai": AI_URL.replace("/main/", "/" + quote(head, safe="") + "/"), "voice": VOICE_URL, "crypto": CRYPTO_URL}
-    for items in catalog.values():
-        for item in items:
-            if "url" in item:
-                urls["media-" + item["id"]] = item["url"]
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        data = dict(zip(urls, pool.map(fetch, urls.values())))
-    info = {}
-    for key, contents in data.items():
-        record = {"url": AI_URL if key == "ai" else urls[key], "sha256": sha(contents)}
-        old = previous["sources"].get(key)
-        if key == "ai":
-            record["commit"] = old["commit"] if old and old["sha256"] == record["sha256"] else head
-        info[key] = record
-    return data, info
 
 
 def from_checkout() -> tuple[dict[str, bytes], dict[str, dict]]:
@@ -326,6 +367,10 @@ def validate_update(previous: dict, current: dict) -> None:
             ):
                 continue
             raise ValueError("Missing provider: " + key)
+        if "snapshot" in item:
+            if current[key] != item:
+                raise ValueError("Unexpected provider path or type")
+            continue
         old = len(item["payload"])
         new = len(current[key]["payload"])
         if new < old * 0.7 or new > max(old * 2, old + 10):
@@ -335,20 +380,205 @@ def validate_update(previous: dict, current: dict) -> None:
             raise ValueError("Empty required provider: " + key)
 
 
+def revision(repo, branch):
+    sha1 = json.loads(fetch(f"https://api.github.com/repos/{repo}/commits/{branch}"))["sha"]
+    if not re.fullmatch("[a-f0-9]{40}", sha1):
+        raise ValueError("invalid revision")
+    return sha1
+
+
+def crypto_view(views):
+    # Project-specific additions stay narrow. Gate's socket goes AFTER domestic address checks.
+    required = {"+."+name for name in ("aicoin.com","aicoinstorge.com","solscan.io","dydx.trade","bitmart.com")}
+    rows = [("DOMAIN-SUFFIX,"+s[2:] if s.startswith("+.") else "DOMAIN,"+s)
+            for s in sorted(set(views["crypto"]) | required)]
+    return render_yaml(rows, "交易所与行情服务，国内域名优先", CRYPTO_URL)
+
+
+def validate_change(key, old, new):
+    a, b = set(old), set(new)
+    if not b or len(b)!=len(new) or len(b)*10 < len(a)*7:
+        raise ValueError("truncated or duplicate source")
+    if len(a-b)>max(1,len(a)//10) or len(b-a)>max(3,len(a)//4):
+        raise ValueError("unexpected churn")
+    if key == "voice":
+        meta.validate_delta("voice-ip", old, new)
+        if any(n.prefixlen < (20 if n.version == 4 else 32) for n in map(meta.NET, b-a)):
+            raise ValueError("unexpected broad voice network")
+        return
+    if key.startswith("media-"):
+        if {r for r in a if not r.startswith(("DOMAIN,","DOMAIN-SUFFIX,"))} != {
+                r for r in b if not r.startswith(("DOMAIN,","DOMAIN-SUFFIX,"))}:
+            raise ValueError("changed media rule types")
+        # Only grow within a platform's approved zones. Shared CDNs are not platform-owned.
+        zones = [r.split(",")[1] for r in old if r.startswith("DOMAIN-SUFFIX,") and
+                 not any(meta.parent(r.split(",")[1],x) for x in meta.DANGEROUS)]
+        for rule in b-a:
+            if not any(meta.parent(rule.split(",")[1],h) for h in zones):
+                raise ValueError("unconfirmed media scope")
+        if not any(r in b for r in a if r.startswith("DOMAIN-SUFFIX,")):
+            raise ValueError("missing media service")
+
+
+def choose_ai(previous, rows, views):
+    old = set(previous)
+    denied = set(views["cn"]) | set(views["ads"])
+    support = set(views["ai"]) | set(views["ai-native"])
+    other = set().union(*(views[k] for k in ("google","microsoft","apple","media-global","media-apac","crypto","software","telegram","youtube")))
+    allowed = {r.split(",",1)[1] for r in old if r.startswith("DOMAIN-SUFFIX,") and is_ai_routing_rule(r)}
+    approved, pending = [], []
+    for r in rows:
+        if not is_ai_routing_rule(r):
+            continue
+        if r in old:
+            approved.append(r)
+            continue
+        kind, h = r.split(",", 1)
+        # No newly discovered network, regex, process, generic CDN or shared root is authorized by one feed.
+        if kind not in {"DOMAIN","DOMAIN-SUFFIX"} or meta.covered(h, denied) or h in meta.DANGEROUS:
+            pending.append(r)
+            continue
+        inside = any(meta.parent(h,base) for base in allowed)
+        corroborated = meta.covered(h,support,kind=="DOMAIN-SUFFIX")
+        if (inside or (corroborated and not meta.covered(h,other))) and not any(
+                meta.parent(h,zone) and not inside for zone in meta.DANGEROUS):
+            approved.append(r)
+        else:
+            pending.append(r)
+    return approved,pending
+
+
+def check_contract(cache):
+    for key in ("ai-domain","ai-context","ai-regex","ai-voice","crypto","media-linetv-domain"):
+        if not cache.get(key,{}).get("payload"):
+            raise ValueError("missing compatibility view: "+key)
+    for host in ("openai.com","chatgpt.com","claude.ai","grokusercontent.com","spacexsi.com"):
+        if "DOMAIN-SUFFIX,"+host not in cache["ai-domain"]["payload"]:
+            raise ValueError("missing essential AI service")
+    for name, item in cache.items():
+        if item["url"].split("?")[0].startswith(OWN_RAW+"rules/") is False:
+            raise ValueError("unapproved provider origin")
+        if len(json_bytes(item.get("payload",[]))) > 512*1024:
+            raise ValueError("provider budget exceeded")
+
+
+def acquire():
+    data, info = from_checkout()
+    views, state = meta.read_state()
+    status = {}
+    catalog = json.loads((ROOT/"v2/data/media-platforms.json").read_bytes())
+    urls = {"ai":AI_URL,"voice":VOICE_URL, **{"media-"+item["id"]:item["url"]
+            for section in catalog.values() for item in section if "url" in item}}
+    def held(name, exc):
+        status[name] = "held:"+type(exc).__name__
+    heads = {}
+    refs = {(meta.META, "meta")}
+    for url in urls.values():
+        if url.startswith("https://raw.githubusercontent.com/"):
+            owner,repo,branch,_ = urlsplit(url).path[1:].split("/",3)
+            refs.add((owner+"/"+repo,branch))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        jobs = {p:pool.submit(revision,*p) for p in sorted(refs)}
+        for p, job in jobs.items():
+            try:
+                heads[p] = job.result()
+            except Exception as e:
+                held(p[0],e)
+    def snapshot(url):
+        if url == VOICE_URL:
+            return fetch(url),None
+        owner,repo,branch,path = urlsplit(url).path[1:].split("/",3)
+        head = heads[(owner+"/"+repo,branch)]
+        return fetch(f"https://raw.githubusercontent.com/{owner}/{repo}/{head}/{path}"),head
+
+    def meta_source():
+        rev = heads[(meta.META,"meta")]
+        # Even unchanged snapshots are independently revalidated for the official Telegram list.
+        raw = fetch("https://codeload.github.com/"+meta.META+"/tar.gz/"+rev, 96*1024*1024)
+        return rev, meta.extract(raw,meta.source_paths(meta.schema()))
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        jobs = {n:pool.submit(snapshot,u) for n,u in urls.items()}
+        bundle = pool.submit(meta_source)
+        tg = pool.submit(fetch,meta.TELEGRAM)
+        try:
+            official = tg.result()
+        except Exception as e:
+            held("telegram-official",e)
+            official = b""
+        try:
+            rev, lists = bundle.result()
+            protected = [("+." if r.startswith("DOMAIN-SUFFIX,") else "") + r.split(",",1)[1]
+                         for r in info["ai"]["approved"] if r.startswith(("DOMAIN,","DOMAIN-SUFFIX,"))]
+            views,state = meta.candidate(views,state,rev,lists,official,status,protected,voice_prefixes(data["voice"]))
+        except Exception as e:
+            held("meta",e)
+        data["crypto"] = crypto_view(views)
+        info["crypto"] = {"url":CRYPTO_URL,"commit":state["groups"]["crypto"]["commit"],"sha256":sha(data["crypto"])}
+        for key,job in jobs.items():
+            try:
+                fresh, commit = job.result()
+                rec = {"url":urls[key],"sha256":sha(fresh)}
+                if commit:
+                    rec["commit"] = commit
+                if key == "voice":
+                    prefixes = voice_prefixes(fresh)
+                    validate_change(key,voice_prefixes(data[key]),prefixes)
+                    if list(meta.overlap(meta.networks(views["cn-ip"]),meta.networks(prefixes))):
+                        raise ValueError("voice domestic overlap")
+                else:
+                    fmt = "text" if key=="media-crunchyroll" else "yaml"
+                    old = parse_rows(data[key],fmt,AI_TYPES)
+                    new = parse_rows(fresh,fmt,AI_TYPES)
+                    validate_change(key,old,new)
+                    if key=="ai":
+                        approved,pending = choose_ai(info[key]["approved"],new,views)
+                        rec.update(approved=approved,pending=pending)
+                        if pending:
+                            status["ai-review"] = "quarantined:"+str(len(pending))
+                if rec["sha256"]==info[key]["sha256"] and rec.get("approved")==info[key].get("approved"):
+                    status[key] = "checked"
+                    continue
+                trial = build({**data,key:fresh},{**info,key:rec},views)
+                before = json.loads(build(data,info,views)["v2/data/source-cache.json"])["providers"]
+                after = json.loads(trial["v2/data/source-cache.json"])["providers"]
+                validate_update(before,after)
+                check_contract(after)
+                data[key],info[key] = fresh,rec
+                status[key] = "updated"
+            except Exception as e:
+                held(key,e)
+    return data,info,views,state,status
+
+
+def report(status):
+    (ROOT/".cache").mkdir(exist_ok=True)
+    (ROOT/".cache/source-status.json").write_bytes(json_bytes(status))
+    print(json.dumps(status,sort_keys=True))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf8") as stream:
+            stream.write("### Source checks\n\n" + "".join(f"- {k} — {v}\n" for k,v in sorted(status.items())))
+    for name,value in status.items():
+        if value.startswith(("held","quarantined")):
+            print(f"::warning::{name} {value}. Only approved entries can be published.")
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fetch", action="store_true")
     args = parser.parse_args()
-    raw, info = acquire() if args.fetch else from_checkout()
-    outputs = build(raw, info)  # Validate every input before changing any file.
-    previous_cache = ROOT / "v2/data/source-cache.json"
-    if args.fetch and previous_cache.exists():
-        previous = json.loads(previous_cache.read_text(encoding="utf-8"))["providers"]
-        current = json.loads(outputs["v2/data/source-cache.json"])["providers"]
-        validate_update(previous, current)
-        for host in ("openai.com", "chatgpt.com", "claude.ai", "grokusercontent.com", "spacexsi.com"):
-            if "DOMAIN-SUFFIX," + host not in current["ai-domain"]["payload"]:
-                raise ValueError("Required AI suffix missing: " + host)
+    if args.fetch:
+        raw,info,views,state,status = acquire()
+        report(status)
+    else:
+        raw,info = from_checkout()
+        views,state = meta.read_state()
+    if raw["crypto"] != crypto_view(views):
+        raise ValueError("Unverified crypto view")
+    outputs = {**meta.outputs(views,state), **build(raw,info,views)}
+    current = json.loads(outputs["v2/data/source-cache.json"])["providers"]
+    check_contract(current)
+    if args.fetch:
+        validate_update(json.loads((ROOT/"v2/data/source-cache.json").read_bytes())["providers"], current)
     changed = []
     for name, contents in outputs.items():
         file = ROOT / name

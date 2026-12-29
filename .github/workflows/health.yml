@@ -1,0 +1,21 @@
+name: Check published rules
+on:
+  schedule:
+    - cron: '11 10 * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check published files, successful schedules, and client versions
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/health.py
