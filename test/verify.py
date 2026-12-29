@@ -50,7 +50,7 @@ def real(variants):
             run("node","test/ip-resolution.cjs",v,*args)
         if v!="flclash":
             run("node","test/http-update.cjs",v)
-    for mode in ("panel","mmwx","empty","cold"):
+    for mode in ("panel","mmwx","empty","cold","offline","download"):
         run("node","test/concord.cjs",mode)
 
 
@@ -63,7 +63,7 @@ run("go","build","-o",".cache/panel-merge.exe","./test/panel-merge.go")
 run("python","test/fetch-resources.py")
 run("node","test/boa.cjs")
 real(["verge260","1.19.36","1.19.35","1.19.34","1.19.33","flclash"])
-for mode in ("panel","mmwx","empty","cold"):
+for mode in ("panel","mmwx","empty","cold","offline","download"):
     run("node","test/concord.cjs",mode,"--legacy")
 def db():
     return {k:v["sha256"] for k,v in json.loads((cache/"resources/manifest.json").read_bytes())["files"].items()}

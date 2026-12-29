@@ -81,7 +81,24 @@ async function run() {
   const providers = require('../tools/provider-data.cjs').providers;
   const mode = process.argv[2] || 'panel';
   const empty = mode === 'empty';
-  const cold = mode === 'cold';
+  const cold = mode === 'cold' || mode === 'offline';
+  const download=mode==='download';
+  const attempted = new Set(), files = new Map();
+  let unavailable;
+  if (mode === 'cold' || download) {
+    const server = require('node:http').createServer((req,res)=>{
+      const key=req.url.slice(1);
+      attempted.add(key);
+      if (download && files.has(key)) {
+        res.writeHead(200,{Connection:'close'});res.end(files.get(key));return;
+      }
+      res.writeHead(503,{Connection:'close'});res.end();
+    });
+    unavailable = await h.bind(server,'listen');
+    h.closers.push(()=>h.close(server));
+  } else if (mode === 'offline') {
+    unavailable = await h.reserve(()=>net.createServer(),'listen');
+  }
   const config = JSON.parse(fs.readFileSync(path.resolve('.cache/fragment.json')));
   if (mode === 'panel') {
     const merged = path.join(home,'panel.json');
@@ -107,10 +124,15 @@ async function run() {
   }
   for (const [name,item] of Object.entries(config['rule-providers'])) {
     if (item.type !== 'http') continue;
-    if (cold) {
-      item.url = 'http://' + h.host + ':1/' + name;
+    if (cold || download) {
+      const relative = new URL(item.url).pathname.split('/main/')[1];
+      assert.ok(relative.startsWith('rules/') && !relative.includes('..'));
+      files.set(name,fs.readFileSync(path.resolve(relative)));
+      item.url = 'http://' + h.host + ':' + unavailable + '/' + name;
       item.path = path.join(home, name + '.' + item.format);
-      delete item.proxy;
+      // Only the test fixture must bypass the fake DIRECT routing sink. Otherwise
+      // its HTTP 200 body "direct" becomes a valid one-line domain provider.
+      item.proxy = 'DIRECT';
       continue;
     }
     const file = path.join(home,name+'.'+item.format);
@@ -126,10 +148,13 @@ async function run() {
   const health = 'http://'+h.host+':1/';
   if (!empty) config['proxy-groups'].find(g=>g.type==='url-test').url = health;
   if (!empty) config.rules = config.rules.map(rule=>rule.replace(/,DIRECT(?=,|$)/g,',Mock direct'));
-  const dnsPort = await h.reserve(h.udpServer,'bind');
   const upstream = h.udpServer();
   const upstreamPort = await h.bind(upstream,'bind');
   h.closers.push(()=>h.close(upstream));
+  // Reserve both protocols after the upstream socket is bound. Concord can
+  // initialize DNS after its first batch of refused network connections.
+  let dnsPort;
+  do {dnsPort=await h.reserveMixed();} while(dnsPort===port || dnsPort===unavailable);
   let queries = 0;
   upstream.on('message',()=>queries++);
   const dns = {
@@ -170,27 +195,28 @@ async function run() {
   for (const label of labels.filter(label=>label!=='direct')) {
     await call('proxy.select',{group:groups[label],proxy:'Mock '+label});
   }
-  // Concord 0.9.7 counts the empty domain trie root as 1. Probe real positive and negative
-  // routes below as well as checking the provider counts.
-  function expectedSize(key,entry) {
-    if (!cold) return entry.payload.length;
+  // Strict counts for empty, seeded and downloaded lists on both Concord versions.
+  const entries=Object.entries(providers).map(([id,entry])=>{
+    const key='next-rules-v2-'+id;
     const provider=config['rule-providers'][key];
-    return provider.payload?.length || (latest && entry.behavior==='domain' ? 1 : 0);
-  }
-  for (let attempt = 0; attempt < 50; attempt++) {
-    const loaded = (await call('provider.list')).providers;
-    const sizes = new Map(loaded.map(p=>[p.name,p.count]));
-    if (loaded.length && Object.entries(providers).every(([id,entry])=>{
-      const key = 'next-rules-v2-'+id;
-      return sizes.get(key) === (expectedSize(key,entry));
-    })) break;
+    const expected=cold ? (provider.payload?.length ?? 0) : entry.payload.length;
+    return {key,expected,provider};
+  });
+  let counts;
+  for(let attempt=0;attempt<100;attempt++){
+    counts=new Map((await call('provider.list')).providers.map(p=>[p.name,p.count]));
+    if(entries.every(item=>item.expected===counts.get(item.key) &&
+        ((mode!=='cold'&&!download)||attempted.has(item.key)))) break;
     await h.wait(100);
   }
-  const counts = new Map((await call('provider.list')).providers.map(p=>[p.name,p.count]));
-  for (const [id,entry] of Object.entries(providers)) {
-    const key = 'next-rules-v2-'+id;
-    assert.equal(counts.get(key),expectedSize(key,entry),id);
+  for(const item of entries){
+    const count=counts.get(item.key);
+    assert.ok(count===item.expected,item.key+' invalid size '+count+' expected '+item.expected);
+    if(mode==='cold'||download) assert.ok(attempted.has(item.key),'missing HTTP attempt '+item.key);
+    if(cold) assert.ok(!fs.existsSync(item.provider.path),'failed response cached '+item.key);
+    if(download) assert.ok(fs.readFileSync(item.provider.path).equals(files.get(item.key)),'download mismatch '+item.key);
   }
+  if (mode==='cold'||download) console.log('Observed HTTP downloads',mode,attempted.size);
   const cases = {'www.itv.com':'media','www.channel4.com':'media','www.hulu.jp':'mediaAsia',
     'www.fubo.tv':'media','video.friday.tw':'mediaAsia','firefly.adobe.com':'ai','www.linetv.tw':'mediaAsia','www.crunchyroll.com':'media',
     'www.qoder.com':'ai','api.x.ai':'ai','www.bitmart.com':'crypto','context7.com':'ai','openrouter.ai':'ai','location.microsoft.com':'microsoft',
@@ -198,24 +224,29 @@ async function run() {
     'accounts.google.com':'google','api.binance.com':'crypto','aicoinstorge.com':'crypto','www.ku6.com':'direct','grokusercontent.com':'ai','www.netflix.com':'media',
     'lovart.ai':'ai','js.stripe.com':'default','lh3.googleusercontent.com':'google','www.viu.com':'mediaAsia','telegram.org':'telegram','www.tiktok.com':'default'};
   cases['test-unclassified.example.org']='default';
-  if (!cold) Object.assign(cases, {'discord.com':'software','www.epicgames.com':'software'});
+  // These hosts match only the downloaded software list. Test the absence of a
+  // match when offline, and an actual positive match when the list is loaded.
+  Object.assign(cases, {'discord.com':cold?'default':'software','www.epicgames.com':cold?'default':'software'});
   for (const [target,wanted] of Object.entries(cases)) {
     assert.equal(await h.requestThrough(port,target),wanted,target);
   }
   let udpBound=false;
-  for(let n=0;n<12;n++) {
+  const started=Date.now();
+  while(Date.now()-started<20000 && child.exitCode===null) {
     const seen=require('node:child_process').execFileSync('netstat.exe',['-ano','-p','udp'],{encoding:'utf8',windowsHide:true}).split(/\r?\n/).some(x=>x.trim().endsWith(' '+child.pid)&&x.includes(':'+dnsPort+' '));
     if(seen){udpBound=true;break;}
     await h.wait(150);
   }
-  assert(udpBound,'isolated DNS not bound');
+  assert(udpBound,'isolated DNS not bound before deadline');
+  console.log('Isolated DNS wait in ms',Date.now()-started);
   const fakeAnswer = require('./fake-answer.cjs');
   for (const [name,expected] of [['nr-unlisted-probe.example.org','default'],['www.baidu.com','direct'],['api.openai.com','ai']]) {
     const address = await fakeAnswer(h,dnsPort,name);
     assert.equal(await h.requestThrough(port,address),expected,name);
   }
+  if(cold) for(const {key,provider} of entries) assert.ok(!fs.existsSync(provider.path),'invalid data cached '+key);
   assert.equal(queries,0,'extra DNS queries during routing');
   console.log('Concord routing passed');
   await call('engine.stop');
 }
-run().catch(e=>{console.error(e.message,h.logs().slice(-500));process.exitCode=1;}).finally(()=>h.cleanup());
+run().catch(e=>{console.error('Error: Concord '+e.message.split('\n')[0],e.code==='ERR_ASSERTION' && typeof e.actual==='string' && /^[A-Za-z]+$/.test(e.actual) ? e.actual : '');process.exitCode=1;}).finally(()=>h.cleanup());
