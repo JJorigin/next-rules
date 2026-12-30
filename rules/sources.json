@@ -3,8 +3,8 @@
   "sources": {
     "ai": {
       "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml",
-      "sha256": "ad526d59f4c9f247ea4d36bb7dde4b1d7cf29b921f3c66be95fd246be2970eca",
-      "commit": "715fcba4e0434a457a8facef89117856bd6f5658",
+      "sha256": "507c8f8d877865e0a058678b2c53801a0abb54f76823ea9e5ec06927a92ba953",
+      "commit": "df8b646fe5ed139c429ef00231a17294308d75f8",
       "approved": [
         "DOMAIN-SUFFIX,302.ai",
         "DOMAIN-SUFFIX,agentclientprotocol.com",
@@ -231,6 +231,7 @@
         "DOMAIN-SUFFIX,g.ai",
         "DOMAIN-SUFFIX,gemini.gstatic.com",
         "DOMAIN-SUFFIX,gemma.ai",
+        "DOMAIN-SUFFIX,google.ai",
         "DOMAIN-SUFFIX,jules.google",
         "DOMAIN-SUFFIX,jules.google.com",
         "DOMAIN-SUFFIX,labs.google",
@@ -474,7 +475,6 @@
         "DOMAIN-SUFFIX,youmind.site",
         "DOMAIN-SUFFIX,zed.dev",
         "DOMAIN-SUFFIX,dreamgen.com",
-        "DOMAIN-SUFFIX,google.ai",
         "DOMAIN-SUFFIX,mozilla.ai",
         "DOMAIN-SUFFIX,spicywriter.com",
         "DOMAIN-SUFFIX,talkai.info",
@@ -488,8 +488,8 @@
     },
     "crypto": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "sha256": "3b12f59283052154667d046306c891caf69c10def82a4c082a80bff6da4be49d"
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "sha256": "186f0ff8c19f170faff0e060453bf38c67da6052ccceab5d3b76b8c5b3931539"
     },
     "media-channel4": {
       "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/All4/All4.yaml",

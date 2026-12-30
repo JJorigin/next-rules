@@ -50,6 +50,7 @@
 +.gemma.ai
 +.generativeai.google
 +.githubcopilot.com
++.google.ai
 +.host.livekit.cloud
 +.jules.google
 +.jules.google.com

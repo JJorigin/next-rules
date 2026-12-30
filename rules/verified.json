@@ -1,10 +1,10 @@
 {
   "inputs": {
-    "rules/sources.json": "c8b03cb1663c8dbe50990e32133ddcfa47292d44de21cb4a7a283d0bb13292a2",
-    "rules/meta/manifest.json": "8b8259c363da5d6aa7a91d02231ce69bc06dedb477dbad57e5828ea6fc5a60c7",
-    "next-rules.yaml": "d06130db271bdaacbae8d71bcbc66b62f695b5d290992e5956a9bb4067c7dcb2",
-    "next-rules.js": "178ad598c522cbbb9607750624a40c5a00abbd55b8ef0dec3bba79292ad8283c"
+    "rules/sources.json": "20fbfc7ecc105d36b19aa07465ff3c70746cbc70fa95b87c98efcf3562f4b362",
+    "rules/meta/manifest.json": "cb32157c8372cd4d2433a619e597ff3529adcdef303c30cc94f8307c5312fbf0",
+    "next-rules.yaml": "b7b29875237164df5459d404f245cc7d0c4eaebe07ef85a7484282c52069bd39",
+    "next-rules.js": "8896cdd6f80b9f8253dbea6c1a44fbc692b357a8cd143b49f9c0964842325d41"
   },
   "schema": 1,
-  "checked_at": "2026-12-29T14:06:10+00:00"
+  "checked_at": "2026-12-30T06:54:15+00:00"
 }

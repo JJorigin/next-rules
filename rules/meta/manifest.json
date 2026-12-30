@@ -3,23 +3,23 @@
   "groups": {
     "cn": {
       "path": "rules/meta/cn.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 108970,
-      "sha256": "6a5585fcf7d57bfe4168e51bc315100f41fb9d0abd5bb575292c50d2f5c3528f",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 108985,
+      "sha256": "f1e3b1409ea0db163e8eae9dd7a23b1161d041fea4920b04fa3b3c1d29e3f3c4",
       "inputs": {
         "geo/geosite/apple-cn.list": "007806f3dae22353ae4c45cf1b5d3291499ad21a520df8157e5226f6e99caa2f",
-        "geo/geosite/cn.list": "66eee01db8fc6e745be0ae2a68baaf0fdea6f6b5163e9d8992aae48be105a7d2",
+        "geo/geosite/cn.list": "5a2c20a89f707801122e17b77ac23136d2437d88914f6dd5f669b6a7009703a8",
         "geo/geosite/microsoft@cn.list": "fca296058b1417a4db7c25684ece5ec6871b452876361f0b47d50771252672b0",
         "geo/geosite/steam@cn.list": "b3722306896e5b0d22071a65d726577dee91ac37e9c930c43e51eccc688e812f"
       }
     },
     "ads": {
       "path": "rules/meta/ads.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 917,
-      "sha256": "212ade86f9df144c937e435b7406b0e40e26ffa7db0568822272cf5697dd3c01",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 904,
+      "sha256": "862f82cf49680c6514f98d5c30a6b7d4057da4e6800a52c77f8881016887749c",
       "inputs": {
-        "geo/geosite/category-ads-all.list": "ee41fca064ddc06032732b43f009610f7be0ccd870331026061731890c701af6"
+        "geo/geosite/category-ads-all.list": "fee91b5bfc3125ed474803a6cd635b4abeec7a7082e964d208c03d6559c55796"
       }
     },
     "youtube": {
@@ -33,20 +33,20 @@
     },
     "google": {
       "path": "rules/meta/google.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 983,
-      "sha256": "3f3daf4407671c3e9c5e39ec6e921d09a7603a4c38acfcb501e648a1e9987676",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 984,
+      "sha256": "57349b4e736bb53d85eb09822be73fb98f5a8c5ae379b89957a44187c6e26b3e",
       "inputs": {
-        "geo/geosite/google.list": "021147bf42111edd2b2b6b8c8b501475dde58de8c419dcf19874176b44ffa6f0"
+        "geo/geosite/google.list": "fef44649a288122eb465133719baaba3d2c0c03b83b79e3a046f026c69d85bf2"
       }
     },
     "microsoft": {
       "path": "rules/meta/microsoft.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 713,
-      "sha256": "6c7cad5291e892a21ce9857dc7b9949c4b7089d5251dc096ab74589fccf4ff8b",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 714,
+      "sha256": "51b21466e4f4a7ece6e29a2f840d10e3748cbe4b3ab5aa59ced36476160ff14f",
       "inputs": {
-        "geo/geosite/microsoft.list": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f"
+        "geo/geosite/microsoft.list": "a120950e509ddf77ca1eef1d62cbd60957cf9970e0a39f2aa2199b92c51ed7ea"
       }
     },
     "apple": {
@@ -69,9 +69,9 @@
     },
     "media-global": {
       "path": "rules/meta/media-global.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 566,
-      "sha256": "e90927199e5ad290680f1ffcf4a01eed5658e233a76d071a325a991ee855c82c",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 567,
+      "sha256": "3144c7de6d5ea6e14d4f4ec9b30571d4b9f3f1563accf764a8bf601eb4ccf9a1",
       "inputs": {
         "geo/geosite/amc.list": "c602859e72be7cfe0f7f4a3f14fcabcf1731c4b88dc60a7ebb3651545b9ee890",
         "geo/geosite/apple-tvplus.list": "1de85cd7fc826f7708a67a1d150aa0aba825fbb5d8ef38532e9d7b9de8a848cf",
@@ -83,7 +83,7 @@
         "geo/geosite/discoveryplus.list": "7ad4eac9d40807c11922bc99eb8d96730932fcb513b9490de056e36a4f6543b8",
         "geo/geosite/disney.list": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
         "geo/geosite/formula1.list": "65d4c8b49c4cc68224af34c394e7ab9e645ba208ce8139956d9136421e3bcc19",
-        "geo/geosite/hbo.list": "bf90b8f092d14139ea1c30bf3a06118c4bd099e5f15c13e90e3e99ca1830923b",
+        "geo/geosite/hbo.list": "88f634a2eebf3b988ddc5ee1db86e82dfb6b64fdc77c51d894ff4b90ad576e54",
         "geo/geosite/mubi.list": "741c060b88f4123e71926312e0102b9a102ac2352fd9651864d9defa1196380e",
         "geo/geosite/nbcuniversal.list": "d29a1a0df44074a2e029aa3f102fbe268716b05ca0abd9245027f55165062bc9",
         "geo/geosite/netflix.list": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
@@ -141,35 +141,35 @@
     },
     "crypto": {
       "path": "rules/meta/crypto.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 248,
-      "sha256": "61c390d9ac8348cac636b672c243d9084b629b475ec808cdac45d1a55f12614e",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 249,
+      "sha256": "9803dddd5a6e6ad808832703f837a12a0562d092d5594021afb3a790bcadd1a6",
       "inputs": {
-        "geo/geosite/category-cryptocurrency.list": "ca1f391c7ca8c15306bf73b7d9a44e2696b5e03b5df091d655c6c2eba9f5b347"
+        "geo/geosite/category-cryptocurrency.list": "0831fb90addd922c31d2c64a5f1c27c045dc362fef5b683c9bf600ff9b41fa46"
       }
     },
     "ai": {
       "path": "rules/meta/ai.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 249,
-      "sha256": "45e87ffee8944037ee2c8e681a8b4c5fcfdeae7996d2ddd44dda2ab8487f23f1",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 250,
+      "sha256": "705d69ce6efc10faa4b97e707b283653941572383f7ea02d5eda972761bf219e",
       "inputs": {
-        "geo/geosite/category-ai-!cn.list": "69eca5fac6f8c92fe1e5479b5ca717e4b20862ff7193ec8e2442360473c6ada4",
+        "geo/geosite/category-ai-!cn.list": "558b9c56b1099edf8734346dbae2ee9ec83902124d0cd51c29108687be1de27d",
         "geo/geosite/envato.list": "2e16f5e9b49bfc1ac0152b2926ae3622ea732fdba4f55a381de87701eb9acf62",
         "geo/geosite/liveperson.list": "dfd4a76c132e23fed7a8b81d5dc90fc64f4e8b514f5eceaef1e1419172f53576"
       }
     },
     "ai-native": {
       "path": "rules/meta/ai-native.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 139,
-      "sha256": "e81a6d8ddd452cace1dd473ae1c3b0f173d259696e47f2f223b1baa2cf055672",
+      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
+      "count": 140,
+      "sha256": "6e621fb33325b57fad363166ee54f3618615daed1d5649e48f6c0265d2150c2c",
       "inputs": {
         "geo/geosite/anthropic.list": "30b6815eb5dfd7e6af11933a8612537a110a72cf5e0b281864ef73b88d93ee9d",
         "geo/geosite/cursor.list": "1fa1a8434c9c232b2790274feb664673744bc58ced2c9d9804e27a729baa2139",
         "geo/geosite/elevenlabs.list": "081fff2678ff7972b718c89388fcccea49ecc125b6a28247d8c902574602f16d",
         "geo/geosite/github-copilot.list": "1a3210d5ce218d0a738421339de4442b72d965d7dc610ccf988f14aab72cc673",
-        "geo/geosite/google-gemini.list": "aecfa830cdac7d3f936c1673f87ae8c7facdb18216cebadd3001e427895a0136",
+        "geo/geosite/google-gemini.list": "239dd592cc6b1828a7e775b58988471b7ed59b9b43a0c24ca81ca1c1b402e16f",
         "geo/geosite/openai.list": "6b1c73476cb00e9b972818cbb0d435bba623e0743f06066153a1e976d6c1444c",
         "geo/geosite/perplexity.list": "1392b65a82fc6db30c57c04408b4521dbe12f52fd537869b23e747e78c757972",
         "geo/geosite/poe.list": "f52d7d2063b7330fb1decb98fd994ef61bbc4d499f51c1c581246140825a8d85",
