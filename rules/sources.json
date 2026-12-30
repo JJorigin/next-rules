@@ -3,8 +3,8 @@
   "sources": {
     "ai": {
       "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml",
-      "sha256": "507c8f8d877865e0a058678b2c53801a0abb54f76823ea9e5ec06927a92ba953",
-      "commit": "df8b646fe5ed139c429ef00231a17294308d75f8",
+      "sha256": "21465bb0884a204f16702a6d3a83837621d948e9468ad4000ce5dda861851ddf",
+      "commit": "932c93622beadfe0b779564b4628250ef097adbc",
       "approved": [
         "DOMAIN-SUFFIX,302.ai",
         "DOMAIN-SUFFIX,agentclientprotocol.com",
@@ -480,7 +480,39 @@
         "DOMAIN-SUFFIX,talkai.info",
         "DOMAIN-SUFFIX,undetectable.ai"
       ],
-      "pending": []
+      "pending": [
+        "DOMAIN-SUFFIX,acestudio.ai",
+        "DOMAIN-SUFFIX,tdacestudio.com",
+        "DOMAIN-SUFFIX,akool.com",
+        "DOMAIN-SUFFIX,arcads.ai",
+        "DOMAIN-SUFFIX,boomy.com",
+        "DOMAIN-SUFFIX,creatify.ai",
+        "DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com",
+        "DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com",
+        "DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com",
+        "DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com",
+        "DOMAIN-SUFFIX,d-id.com",
+        "DOMAIN,weave.figma.com",
+        "DOMAIN-SUFFIX,weavy.ai",
+        "DOMAIN-SUFFIX,flora.ai",
+        "DOMAIN-SUFFIX,florafauna.ai",
+        "DOMAIN-SUFFIX,hedra.com",
+        "DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com",
+        "DOMAIN-SUFFIX,arpeggi.io",
+        "DOMAIN-SUFFIX,kits.ai",
+        "DOMAIN-SUFFIX,kitsstorage.com",
+        "DOMAIN-SUFFIX,captions-cdn.xyz",
+        "DOMAIN-SUFFIX,captions.ai",
+        "DOMAIN-SUFFIX,mirage.app",
+        "DOMAIN-SUFFIX,mubert.com",
+        "DOMAIN-SUFFIX,opus.pro",
+        "DOMAIN-SUFFIX,pollo.ai",
+        "DOMAIN,rh-hk-canvas-files.xiaoyaoyou.com",
+        "DOMAIN,rh-hk-images.xiaoyaoyou.com",
+        "DOMAIN-SUFFIX,runninghub.ai",
+        "DOMAIN-SUFFIX,submagic.co",
+        "DOMAIN-SUFFIX,submagic.pro"
+      ]
     },
     "voice": {
       "url": "https://openai.com/chatgpt-voice.json",
@@ -521,11 +553,11 @@
     }
   },
   "counts": {
-    "ai_total": 530,
+    "ai_total": 561,
     "ai_exact": 441,
     "ai_regex": 1,
     "ai_deferred": 31,
-    "ai_excluded": 57,
+    "ai_excluded": 88,
     "voice_official": 859
   }
 }
