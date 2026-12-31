@@ -3,8 +3,8 @@
   "sources": {
     "ai": {
       "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml",
-      "sha256": "21465bb0884a204f16702a6d3a83837621d948e9468ad4000ce5dda861851ddf",
-      "commit": "932c93622beadfe0b779564b4628250ef097adbc",
+      "sha256": "e34e2d73bdd8cde6d90ba68ac4c7ac1017fecb98c8e17c82865f78ef005fc89c",
+      "commit": "525044d8dba01449c64b31dd8b42abbf2c8c9d39",
       "approved": [
         "DOMAIN-SUFFIX,302.ai",
         "DOMAIN-SUFFIX,agentclientprotocol.com",
@@ -486,6 +486,7 @@
         "DOMAIN-SUFFIX,akool.com",
         "DOMAIN-SUFFIX,arcads.ai",
         "DOMAIN-SUFFIX,boomy.com",
+        "DOMAIN-SUFFIX,traecdn.ai",
         "DOMAIN-SUFFIX,creatify.ai",
         "DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com",
         "DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com",
@@ -553,11 +554,11 @@
     }
   },
   "counts": {
-    "ai_total": 561,
+    "ai_total": 560,
     "ai_exact": 441,
     "ai_regex": 1,
     "ai_deferred": 31,
-    "ai_excluded": 88,
+    "ai_excluded": 87,
     "voice_official": 859
   }
 }

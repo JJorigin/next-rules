@@ -15,11 +15,11 @@
     },
     "ads": {
       "path": "rules/meta/ads.txt",
-      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
-      "count": 904,
-      "sha256": "862f82cf49680c6514f98d5c30a6b7d4057da4e6800a52c77f8881016887749c",
+      "commit": "59a27ca9d64050847ac56c25456c8594c549e882",
+      "count": 905,
+      "sha256": "24e93a0d4a56ff72e8eacb8bab54969962babb4ac542eb2a65a5ee59c1de53a7",
       "inputs": {
-        "geo/geosite/category-ads-all.list": "fee91b5bfc3125ed474803a6cd635b4abeec7a7082e964d208c03d6559c55796"
+        "geo/geosite/category-ads-all.list": "a57849be086db513c4bee2d3a63296963bc3cfc86e2a1ffb8a4b2dda50bcef6e"
       }
     },
     "youtube": {
@@ -33,11 +33,11 @@
     },
     "google": {
       "path": "rules/meta/google.txt",
-      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
-      "count": 984,
-      "sha256": "57349b4e736bb53d85eb09822be73fb98f5a8c5ae379b89957a44187c6e26b3e",
+      "commit": "59a27ca9d64050847ac56c25456c8594c549e882",
+      "count": 986,
+      "sha256": "5e9450feec04600799ead8deeb22fba9d1bd6327802036681e4dc30ea6d77067",
       "inputs": {
-        "geo/geosite/google.list": "fef44649a288122eb465133719baaba3d2c0c03b83b79e3a046f026c69d85bf2"
+        "geo/geosite/google.list": "de20fff385c0abd6976f2fbb1732b720ab7c7c75e78a497768e66cc36ba9bab7"
       }
     },
     "microsoft": {
@@ -178,20 +178,20 @@
     },
     "cn-ip": {
       "path": "rules/meta/cn-ip.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 5404,
-      "sha256": "94176ac1bee29f219139c7a942d266ce8c79c4c115ba2497e68fff09258cbb3d",
+      "commit": "59a27ca9d64050847ac56c25456c8594c549e882",
+      "count": 5407,
+      "sha256": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff",
       "inputs": {
-        "geo/geoip/cn.list": "0030f507355b702d4cde8e8cee42462630957e25a10c30ec6cafff6c76eaf754"
+        "geo/geoip/cn.list": "0da4645646afd7b115cf295eda5314290fa586ea27e970fe49531a0273885d96"
       }
     },
     "google-ip": {
       "path": "rules/meta/google-ip.txt",
-      "commit": "c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4",
-      "count": 6698,
-      "sha256": "7ffc08eda69a3dff5f6cc63e57c444552c708c1865ca6a0edb4b208e9013e94f",
+      "commit": "59a27ca9d64050847ac56c25456c8594c549e882",
+      "count": 6733,
+      "sha256": "9896acd360e102dbf0beaf4b0f7ab6491cb9c531a2bb269ee6b319ea091e7de8",
       "inputs": {
-        "geo/geoip/google.list": "997bcd93ac87dc99770063470db265b4315020f72d2cf4993497e656409c4839"
+        "geo/geoip/google.list": "6aa276127f8a054534e78af923e0b7b2995d1cb9a1d777112e2f724f2597320e"
       }
     },
     "netflix-ip": {
