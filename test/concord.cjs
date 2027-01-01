@@ -77,19 +77,30 @@ async function run() {
   }
   await call('core.hello',{protocol:{min:1,max:1},client:{name:'flclash',version:latest ? '0.9.7':'0.9.6'}});
   await call('core.init',{home});
-  const groups = require('../tools/v2-policy.cjs').group;
+  const groups = require('../tools/policy.cjs').group;
   const providers = require('../tools/provider-data.cjs').providers;
   const mode = process.argv[2] || 'panel';
   const empty = mode === 'empty';
   const cold = mode === 'cold' || mode === 'offline';
-  const download=mode==='download';
+  const partial = ['missing-primary','missing-pair','missing-pair-2'].includes(mode);
+  const multiple = ['missing-six','missing-ten'].includes(mode);
+  const missingLists = ['ai-domain','ai-check','ai-stop','meta-apac-priority','crypto-priority','priority-guard'];
+  if(mode==='missing-ten')missingLists.push('meta-cn','extra-ai-native','meta-ai-native','meta-ai');
+  const absent = name => multiple ? missingLists.includes(name.replace(/^next-rules-/u,'')) : partial && (name==='next-rules-ai-domain' ||
+    (mode==='missing-pair' && name==='next-rules-ai-stop') ||
+    (mode==='missing-pair-2' && name==='next-rules-ai-check'));
+  const missingASN=mode==='missing-asn';
+  const download=mode==='download'||partial||multiple||missingASN||mode==='empty-regex';
+  const recovery=mode==='recover-asn';
+  const asnFixture=path.resolve('.cache/asn-recovery.yaml');
+  const prefilled=mode==='prefill'||recovery;
   const attempted = new Set(), files = new Map();
   let unavailable;
-  if (mode === 'cold' || download) {
+  if (mode === 'cold' || download || prefilled) {
     const server = require('node:http').createServer((req,res)=>{
       const key=req.url.slice(1);
       attempted.add(key);
-      if (download && files.has(key)) {
+      if (download && !absent(key) && files.has(key)) {
         res.writeHead(200,{Connection:'close'});res.end(files.get(key));return;
       }
       res.writeHead(503,{Connection:'close'});res.end();
@@ -107,7 +118,7 @@ async function run() {
     for (const key of ['rules','rule-providers','proxy-groups']) config[key] = panel[key];
   }
   for (const name of ['geosite.dat','Country.mmdb','ASN.mmdb','geoip.metadb']) {
-    fs.copyFileSync(path.join(resources,name),path.join(home,name));
+    if(!missingASN||name!=='ASN.mmdb') fs.copyFileSync(path.join(resources,name),path.join(home,name));
   }
   const labels = ['default','ai','google','youtube','media','mediaAsia','crypto','telegram','direct','microsoft','software','apple'];
   config.proxies = [];
@@ -124,12 +135,20 @@ async function run() {
   }
   for (const [name,item] of Object.entries(config['rule-providers'])) {
     if (item.type !== 'http') continue;
-    if (cold || download) {
-      const relative = new URL(item.url).pathname.split('/main/')[1];
-      assert.ok(relative.startsWith('rules/') && !relative.includes('..'));
+    if (cold || download || prefilled) {
+      const relative = new URL(item.url).pathname.split('@main/')[1];
+      assert.ok(relative.startsWith('rules/sets/') && !relative.includes('..'));
       files.set(name,fs.readFileSync(path.resolve(relative)));
+      if(mode==='empty-regex'&&name.endsWith('-ai-regex'))files.set(name,Buffer.from('payload:\n  - "DOMAIN-REGEX,a^"\n'));
       item.url = 'http://' + h.host + ':' + unavailable + '/' + name;
-      item.path = path.join(home, name + '.' + item.format);
+      item.path = path.resolve(home,item.path);
+      assert.ok(item.path.startsWith(home+path.sep));
+      fs.mkdirSync(path.dirname(item.path),{recursive:true});
+      if(prefilled){
+        const restored=recovery&&name.endsWith('-ai-context') ? fs.readFileSync(asnFixture) : files.get(name);
+        assert.ok(restored.equals(files.get(name)));
+        fs.writeFileSync(item.path,restored);
+      }
       // Only the test fixture must bypass the fake DIRECT routing sink. Otherwise
       // its HTTP 200 body "direct" becomes a valid one-line domain provider.
       item.proxy = 'DIRECT';
@@ -138,8 +157,8 @@ async function run() {
     const file = path.join(home,name+'.'+item.format);
     if (item.format === 'mrs') fs.copyFileSync(path.join(resources,'telegram.mrs'),file);
     else {
-      const relative = new URL(item.url).pathname.split('/main/')[1];
-      assert.ok(relative.startsWith('rules/') && !relative.includes('..'));
+      const relative = new URL(item.url).pathname.split('@main/')[1];
+      assert.ok(relative.startsWith('rules/sets/') && !relative.includes('..'));
       fs.copyFileSync(path.resolve(relative),file);
     }
     config['rule-providers'][name] = {type:'file',format:item.format,behavior:item.behavior,path:file};
@@ -163,6 +182,8 @@ async function run() {
     'default-nameserver':[h.host+':'+upstreamPort]
   };
   const overlay = {'mixed-port':port,mode:'rule',tun:{enable:false},dns,'allow-lan':false};
+  if (mode==='download') config['find-process-mode']='always';
+  if(missingASN)config['geox-url']={asn:'http://'+h.host+':'+unavailable+'/asn-down'};
   const file = path.join(home,'profile.yaml');
   fs.writeFileSync(file,JSON.stringify(config));
   const inspection = await call('profile.inspect',{profile:{path:file}});
@@ -197,9 +218,11 @@ async function run() {
   }
   // Strict counts for empty, seeded and downloaded lists on both Concord versions.
   const entries=Object.entries(providers).map(([id,entry])=>{
-    const key='next-rules-v2-'+id;
+    const key='next-rules-'+id;
     const provider=config['rule-providers'][key];
-    const expected=cold ? (provider.payload?.length ?? 0) : entry.payload.length;
+    let expected=(cold || absent(key)) ? (provider.payload?.length ?? 0) : entry.payload.length;
+    if(missingASN&&id==='ai-context')expected-=entry.payload.filter(x=>x.startsWith('IP-ASN,')).length;
+    if(mode==='empty-regex'&&id==='ai-regex')expected=1;
     return {key,expected,provider};
   });
   let counts;
@@ -213,10 +236,11 @@ async function run() {
     const count=counts.get(item.key);
     assert.ok(count===item.expected,item.key+' invalid size '+count+' expected '+item.expected);
     if(mode==='cold'||download) assert.ok(attempted.has(item.key),'missing HTTP attempt '+item.key);
-    if(cold) assert.ok(!fs.existsSync(item.provider.path),'failed response cached '+item.key);
-    if(download) assert.ok(fs.readFileSync(item.provider.path).equals(files.get(item.key)),'download mismatch '+item.key);
+    if(cold||absent(item.key)) assert.ok(!fs.existsSync(item.provider.path),'failed response cached '+item.key);
+    if(download&&!absent(item.key)) assert.ok(fs.readFileSync(item.provider.path).equals(files.get(item.key)),'download mismatch '+item.key);
   }
   if (mode==='cold'||download) console.log('Observed HTTP downloads',mode,attempted.size);
+  if(recovery)console.log('ASN restored. AI context rules loaded',counts.get('next-rules-ai-context'));
   const cases = {'www.itv.com':'media','www.channel4.com':'media','www.hulu.jp':'mediaAsia',
     'www.fubo.tv':'media','video.friday.tw':'mediaAsia','firefly.adobe.com':'ai','www.linetv.tw':'mediaAsia','www.crunchyroll.com':'media',
     'www.qoder.com':'ai','api.x.ai':'ai','www.bitmart.com':'crypto','context7.com':'ai','openrouter.ai':'ai','location.microsoft.com':'microsoft',
@@ -227,8 +251,88 @@ async function run() {
   // These hosts match only the downloaded software list. Test the absence of a
   // match when offline, and an actual positive match when the list is loaded.
   Object.assign(cases, {'discord.com':cold?'default':'software','www.epicgames.com':cold?'default':'software'});
+  for(const domain of ['discord.dev','discordapp.io','whatsapp.org']){
+    if(providers['meta-software'].payload.includes('+.'+domain)&&!cold)cases[domain]='software';
+  }
+  if(cold){
+    for (const id of ['ai-domain','ai-regex'])assert.equal(counts.get('next-rules-'+id),0);
+    for(const prefix of require("../data/state/cn-conflicts.json")){
+      const addr=prefix.split("/")[0];
+      assert.equal(await h.requestThrough(port,addr.includes(":")?"["+addr+"]":addr),"blocked","offline address overlap");
+    }
+    for (const name of Object.keys(cases)) cases[name]="blocked";
+    console.log("Cold start without verified data rejects traffic");
+  }
+  if(multiple){
+    Object.assign(cases,{'iq.com':'mediaAsia','dreamcast.hk':'mediaAsia','biliintl.com':'mediaAsia',
+      'www.iqiyi.com':'direct','www.bilibili.com':'direct','rh-images.xiaoyaoyou.com':'direct'});
+  }
+  if(partial||multiple){
+    const seen={};
+    const probes=[...new Set(providers["ai-domain"].payload.flatMap(r=>{
+      const [kind,name]=r.split(",");
+      return kind==="DOMAIN"?[name]:[name,"nrtest."+name];
+    }))];
+    for(let i=0;i<probes.length;i+=5) await Promise.all(probes.slice(i,i+5).map(async name=>{
+      const exit=await h.requestThrough(port,name);
+      assert.ok((multiple?["ai"]:["ai","blocked"]).includes(exit),"no protected destination may fall through to another exit");
+      seen[exit]=(seen[exit]||0)+1;
+    }));
+    for(const key of Object.keys(cases)) if(cases[key]==="ai")delete cases[key];
+    cases["chatgpt.com"]="ai";cases["gemini.google.com"]="ai";cases["copilot.microsoft.com"]="ai";
+    fs.writeFileSync(path.resolve('.cache/concord-'+mode+'.json'),JSON.stringify(seen));
+  }
+  if(prefilled)for(const item of entries)assert.ok(fs.readFileSync(item.provider.path).equals(files.get(item.key)));
+  if(missingASN){
+    assert.ok(!fs.existsSync(path.join(home,'ASN.mmdb')),'unexpected ASN data');
+    fs.writeFileSync(asnFixture,fs.readFileSync(config['rule-providers']['next-rules-ai-context'].path));
+    console.log('ASN unavailable. AI context rules loaded',counts.get('next-rules-ai-context'));
+  }
   for (const [target,wanted] of Object.entries(cases)) {
     assert.equal(await h.requestThrough(port,target),wanted,target);
+  }
+  if (mode==='download') {
+    const fingerprint=()=>['next-rules.yaml','next-rules.js'].map(name=>createHash('sha256').update(fs.readFileSync(name)).digest('hex'));
+    const unchanged=fingerprint();
+    const exe=path.join(home,'UpdateProbe.exe');
+    fs.copyFileSync(process.execPath,exe);
+    h.closers.push(()=>fs.unlinkSync(exe));
+    // The official Flutter client invokes provider.update by name (rpc_core_api.dart).
+    const exercise=async stage=>{
+      const sample={
+        'meta-media-apac':['apac-'+stage+'.audit.iana.org'],
+        'meta-telegram':['telegram-'+stage+'.audit.iana.org'],
+        'meta-google':['google-'+stage+'.audit.iana.org'],
+        'meta-microsoft':['microsoft-'+stage+'.audit.iana.org'],
+        'meta-apple':['apple-'+stage+'.audit.iana.org'],
+        'meta-youtube':[...providers['meta-youtube'].payload,'youtube-'+stage+'.audit.iana.org'],
+        'ai-domain':['DOMAIN,ai-'+stage+'.audit.iana.org'],
+        'media-crunchyroll':['DOMAIN,media-'+stage+'.audit.iana.org'],
+        'crypto-priority':['GEOSITE,'+(stage==='one'?'youtube':'netflix')],
+        'software':['PROCESS-NAME-WILDCARD,*'+(stage==='one'?'UpdateProbe':'UnusedProbe')+'*']
+      };
+      for(const [id,conditions] of Object.entries(sample)) {
+        const name='next-rules-'+id;
+        const body=providers[id].format==='text' ? Buffer.from(conditions.join('\n')+'\n') : Buffer.from('payload:\n'+conditions.map(r=>'  - '+JSON.stringify(r)).join('\n')+'\n');
+        files.set(name,body);
+        await call('provider.update',{name});
+        assert.ok(fs.readFileSync(config['rule-providers'][name].path).equals(body),'reload '+id);
+      }
+      const previous=stage==='one'?'two':'one';
+      for(const label of ['ai','media','apac','telegram','google','microsoft','apple','youtube']){
+        assert.equal(await h.requestThrough(port,label+'-'+stage+'.audit.iana.org'),label==='apac'?'mediaAsia':label,'add '+label);
+        assert.equal(await h.requestThrough(port,label+'-'+previous+'.audit.iana.org'),'default','retire '+label);
+      }
+      assert.equal(await h.requestThrough(port,'www.youtube.com'),stage==='one'?'crypto':'youtube','tag priority');
+      assert.equal(await h.requestThrough(port,'www.netflix.com'),stage==='one'?'media':'crypto','tag replacement');
+      assert.equal(await h.requestThrough(port,'aicoinstorge.com'),'blocked','old HTTP payload must not be active');
+      assert.equal(await h.requestThrough(port,'www.baidu.com',exe),'direct','process cannot supersede domestic traffic');
+      assert.equal(await h.requestThrough(port,'unclassified.audit.iana.org',exe),stage==='one'?'software':'default','updated process');
+      assert.deepEqual(fingerprint(),unchanged,'entry points stay fixed');
+    };
+    await exercise('one');
+    await exercise('two');
+    console.log('Concord two live updates passed');
   }
   let udpBound=false;
   const started=Date.now();
@@ -242,7 +346,7 @@ async function run() {
   const fakeAnswer = require('./fake-answer.cjs');
   for (const [name,expected] of [['nr-unlisted-probe.example.org','default'],['www.baidu.com','direct'],['api.openai.com','ai']]) {
     const address = await fakeAnswer(h,dnsPort,name);
-    assert.equal(await h.requestThrough(port,address),expected,name);
+    assert.equal(await h.requestThrough(port,address),cold?'blocked':expected,name);
   }
   if(cold) for(const {key,provider} of entries) assert.ok(!fs.existsSync(provider.path),'invalid data cached '+key);
   assert.equal(queries,0,'extra DNS queries during routing');

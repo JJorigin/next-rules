@@ -1,0 +1,24 @@
+{
+  "legacyProvider": {
+    "next-rules-v2-ai-domain": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=2.7",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]",
+      "path": "./providers/ai-v2.7/next-rules-v2-ai-domain.yaml"
+    }
+  },
+  "collision": {
+    "type": "inline",
+    "behavior": "domain",
+    "payload": [
+      "selected.audit.iana.org"
+    ]
+  },
+  "inputs": {
+    "version": "2.7",
+    "commit": "f9ead4d673954a6e3fa20ab9942781ed8edff343"
+  }
+}

@@ -1,0 +1,4 @@
+# 仅用于国内 UDP 请求的 STUN 补充识别
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\."

@@ -16,12 +16,21 @@ const home = fs.mkdtempSync(path.join(root, '.cache/http-' + variant + '-'));
 const harness = require('./harness.cjs')({flavor: 'verge', home, exe});
 const {host, closers, bind, reserve, close, fakeOutbound, requestThrough} = harness;
 const cache = require('../tools/provider-data.cjs').providers;
-const group = require('../tools/v2-policy.cjs').group;
-const aiDomain = 'next-rules-v2-ai-domain';
-const aiVoice = 'next-rules-v2-ai-voice';
-const media = 'next-rules-v2-media-crunchyroll';
-const telegram = 'next-rules-v2-telegram-ip';
+const group = require('../tools/policy.cjs').group;
+const aiDomain = 'next-rules-ai-domain';
+const aiVoice = 'next-rules-ai-voice';
+const media = 'next-rules-media-crunchyroll';
+const telegram = 'next-rules-telegram-ip';
+const appList = 'next-rules-software';
+const priority = 'next-rules-crypto-priority';
+const switches = { "meta-youtube":"youtube", "meta-media-apac":"mediaAsia", "meta-google":"google",
+  "meta-apple":"apple", "meta-microsoft":"microsoft", "meta-telegram":"telegram", "meta-software":"software",
+  "meta-cn":"direct", "meta-media-global":"media", "meta-ai":"ai", "meta-ads":"blocked", "crypto":"crypto" };
+const varied = Object.fromEntries(Object.keys(switches).map(key=>["next-rules-"+key,cache[key]]));
 const entries = {
+  ...varied,
+  [appList]: cache.software,
+  [priority]: cache['crypto-priority'],
   [aiDomain]: cache['ai-domain'],
   [aiVoice]: cache['ai-voice'],
   [media]: cache['media-crunchyroll']
@@ -41,7 +50,16 @@ async function run() {
     if (id === telegram) {res.end(fs.readFileSync(cache['telegram-ip'].snapshot));return;}
     const source = entries[id];
     if (!source) {res.writeHead(404);res.end();return;}
-    const rows = [...source.payload];
+    let rows = [...source.payload];
+    if(Object.hasOwn(varied,id)){
+      const key=id.slice("next-rules-".length);
+      const name=key+"-"+state.suffix+".audit.iana.org";
+      rows.push(source.behavior==="domain"? name : "DOMAIN,"+name);
+    }
+    // These names only exist in the isolated HTTP fixture. They are never part of real data.
+    if (id === appList) rows.push('PROCESS-NAME-WILDCARD,*UpdateProbe'+state.suffix+'*');
+    if (id === priority) rows = ['GEOSITE,'+(state.suffix==='one'?'youtube':'netflix')];
+    if (id === media) rows.push('DOMAIN,video-'+state.suffix+'.audit.iana.org');
     if (id === aiDomain) rows.push('DOMAIN,remote-' + state.suffix + '.audit.iana.org');
     if (id === aiVoice && state.voiceUpdated) rows.pop();
     res.end(source.format === 'text' ? rows.join('\n') + '\n' : 'payload:\n' + rows.map(row => '  - ' + JSON.stringify(row)).join('\n') + '\n');
@@ -80,14 +98,24 @@ async function run() {
   closers.push(() => {for (const socket of sockets) socket.destroy();return close(relay);});
   const ai = await fakeOutbound('ai');
   const fallback = await fakeOutbound('default');
+  const extra = {};
+  for (const scene of ['software','media','crypto','youtube','direct','mediaAsia','apple','google','microsoft','telegram']) extra[scene] = await fakeOutbound(scene);
+  const paths = {};
+  for (const stage of ['one','two']) {
+    const file = path.join(home,'UpdateProbe'+stage+'.exe');
+    fs.copyFileSync(process.execPath,file);
+    closers.push(()=>fs.unlinkSync(file));
+    paths[stage] = file;
+  }
   const mixedPort = await harness.reserveMixed();
   const config = JSON.parse(fs.readFileSync(path.join(root, '.cache/fragment.json'), 'utf8'));
-  config.rules = config.rules.map(row => row.replace(/,DIRECT(?=,|$)/g, ',Test default'));
+  config.rules = config.rules.map(row => row.replace(/,DIRECT(?=,|$)/g, ',Test direct'));
   Object.assign(config, {proxies: [
+    ...Object.entries(extra).map(([key, endpoint])=>({name:'Test '+key,type:'socks5',server:host,port:endpoint.port,udp:true})),
     {name: 'Download relay', type: 'socks5', server: host, port: relayPort},
     {name: 'Test AI', type: 'socks5', server: host, port: ai.port, udp: true},
     {name: 'Test default', type: 'socks5', server: host, port: fallback.port, udp: true}
-  ], mode: 'rule', 'mixed-port': mixedPort, 'log-level': 'debug', 'find-process-mode': 'off',
+  ], mode: 'rule', 'mixed-port': mixedPort, 'log-level': 'debug', 'find-process-mode': 'always',
   'geodata-mode': true, 'geo-auto-update': false, tun: {enable: false},
   dns: {enable: true, 'use-hosts': true, 'use-system-hosts': false, nameserver: [host + ':1'], 'default-nameserver': [host + ':1']},
   hosts: {
@@ -112,18 +140,22 @@ async function run() {
     if (downloaded.includes(name)) provider.url = 'http://' + host + ':' + fixturePort + '/' + name;
     else {
       provider.type = 'file';delete provider.url;delete provider.proxy;delete provider.interval;
-      const rows = cache[name.replace('next-rules-v2-', '')].payload;
+      const rows = cache[name.replace('next-rules-', '')].payload;
       fs.writeFileSync(provider.path, provider.format === 'text' ? rows.join('\n') + '\n' : 'payload:\n' + rows.map(row => '  - ' + JSON.stringify(row)).join('\n') + '\n');
     }
   }
   const controller = await harness.vergeController();
   await controller.setup(config);
   await controller.select(group.ai, 'Test AI');
+  for (const key of Object.keys(extra).filter(k=>k!=='direct')) await controller.select(group[key], 'Test '+key);
   const providers = async () => (await controller.api('/providers/rules')).json().providers;
   const expected = {
+    ...Object.fromEntries(Object.entries(varied).map(([key,item])=>[key,item.payload.length+1])),
     [aiDomain]: cache['ai-domain'].payload.length + 1,
     [aiVoice]: cache['ai-voice'].payload.length,
-    [media]: cache['media-crunchyroll'].payload.length
+    [media]: cache['media-crunchyroll'].payload.length + 1,
+    [priority]: 1,
+    [appList]: cache.software.payload.length + 1
   };
   // The listener can be ready while asynchronous initial provider updates are finishing.
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -136,13 +168,32 @@ async function run() {
   check(loaded[telegram]?.ruleCount > 0, true, 'downloaded verified Telegram ranges parse');
   check(state.relays >= downloaded.length, true, 'all HTTP providers download via configured proxy');
   for (const name of downloaded) check(fs.existsSync(config['rule-providers'][name].path), true, 'download is cached');
-  async function requestProbe(domain, wanted) {
+  async function requestProbe(domain, wanted, executable) {
     await controller.select(group.default, 'Test default');
-    check(await requestThrough(mixedPort, domain), wanted, 'live route ' + domain);
+    check(await requestThrough(mixedPort, domain, executable), wanted, 'live route ' + domain);
     await controller.select(group.default, 'Download relay');
   }
   await requestProbe('remote-one.audit.iana.org', 'ai');
   await requestProbe('remote-stale.audit.iana.org', 'default');
+  async function proveRoutes(current,other) {
+    for(const [key,scene] of Object.entries(switches)){
+      await requestProbe(key+"-"+current+".audit.iana.org",scene);
+      await requestProbe(key+"-"+other+".audit.iana.org","default");
+    }
+    await requestProbe('video-'+current+'.audit.iana.org','media');
+    await requestProbe('video-'+other+'.audit.iana.org','default');
+    await requestProbe('unclassified.audit.iana.org','software',paths[current]);
+    await requestProbe('unclassified.audit.iana.org','default',paths[other]);
+    await requestProbe('www.baidu.com','direct',paths[current]);
+    // Swapping a local database tag in a downloaded classical list. No production class changes.
+    await requestProbe('www.youtube.com',current==='one'?'crypto':'youtube');
+    await requestProbe('www.netflix.com',current==='two'?'crypto':'media');
+    await requestProbe('aicoinstorge.com','blocked'); // the withdrawn exception no longer overrides the domestic classification
+  }
+  const entrypoints = () => ['next-rules.yaml','next-rules.js'].map(file=>
+    createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'));
+  const fingerprint=entrypoints();
+  await proveRoutes('one','two');
   const file = config['rule-providers'][aiDomain].path;
   const voiceFile = config['rule-providers'][aiVoice].path;
   const first = fs.readFileSync(file);
@@ -163,6 +214,11 @@ async function run() {
   check(fs.readFileSync(file).equals(first), false, 'valid new data replaces cache');
   await requestProbe('remote-two.audit.iana.org', 'ai');
   await requestProbe('remote-one.audit.iana.org', 'default');
+  for (const key of [priority, media, appList,...Object.keys(varied)]) {
+    check((await controller.api('/providers/rules/' + key,'PUT')).status,204,'accept updated '+key);
+  }
+  await proveRoutes('two','one');
+  check(entrypoints(),fingerprint,'entry points unchanged across live updates');
   state.voiceUpdated = true;
   check((await controller.api('/providers/rules/' + aiVoice, 'PUT')).status, 204, 'valid voice refresh');
   check(fs.readFileSync(voiceFile).equals(firstVoice), false, 'valid voice list replaces cache');

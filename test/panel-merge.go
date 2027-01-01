@@ -48,10 +48,10 @@ func main() {
         must(mergeRemoteClashRules(base, fragment, allowClientDNS))
         require(reflect.DeepEqual(base["rules"], fragment["rules"]), "remote MATCH supersedes the panel fallback")
         rules := base["rules"].([]any)
-        require(len(rules)==len(fragment["rules"].([]any)) && strings.HasPrefix(rules[len(rules)-1].(string),"MATCH,🚀"), "final fallback and all guards")
+        require(len(rules)==len(fragment["rules"].([]any)) && rules[len(rules)-1].(string)=="MATCH,REJECT" && strings.Contains(rules[len(rules)-3].(string),"default-traffic,🚀"), "final fallback and all guards")
         providers := base["rule-providers"].(map[string]any)
-        telegram := providers["next-rules-v2-telegram-ip"].(map[string]any)
-        require(telegram["type"]=="http" && telegram["format"]=="text" && telegram["behavior"]=="ipcidr" && telegram["url"]=="https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/telegram-ip.txt", "verified Telegram provider")
+        telegram := providers["next-rules-telegram-ip"].(map[string]any)
+        require(telegram["type"]=="http" && telegram["format"]=="text" && telegram["behavior"]=="ipcidr" && telegram["url"]=="https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-ip.txt", "verified Telegram provider")
         groups := base["proxy-groups"].([]any)
         require(clashProxyGroupName(groups[0])=="🚀 默认代理 [自选]" && clashProxyGroupName(groups[len(groups)-1])=="PROXY", "panel group ordering")
         require(groups[0].(map[string]any)["empty-fallback"]=="REJECT", "empty fallback field is carried")
@@ -61,12 +61,28 @@ func main() {
         updated, err := json.Marshal(fragment)
         must(err)
         require(string(frozen)==string(updated), "shared cached source is unmodified")
+        // The panel replaces the provider map. The preflight comparison must
+        // catch either kind of broken reference, even when DNS itself is unchanged.
+        for _, key := range []string{"custom-dns-only", "next-rules-ai-domain"} {
+            sample := parse(os.Args[1])
+            original := map[string]any{"type":"file","behavior":"domain","path":"./custom.yaml"}
+            dns := map[string]any{"nameserver-policy":map[string]any{"rule-set:"+key:[]any{"system"}}}
+            sample["dns"]=dns
+            sample["rule-providers"]=map[string]any{key:original}
+            sample["proxies"]=beforeProxies
+            sample["rules"]=[]any{"MATCH,DIRECT"}
+            sample["proxy-groups"]=[]any{}
+            must(mergeRemoteClashRules(sample,fragment,allowClientDNS))
+            require(reflect.DeepEqual(dns,sample["dns"]),"DNS options unchanged")
+            item, present := sample["rule-providers"].(map[string]any)[key]
+            require(present==(key=="next-rules-ai-domain") && !reflect.DeepEqual(item,original),"original dependency removed or rebound")
+        }
         merged = base
     }
     result, err := json.MarshalIndent(merged, "", "  ")
     must(err)
     must(os.WriteFile(os.Args[2], result, 0644))
-    fmt.Println("3X-UI v3.13.0 upstream merge and route graph validation passed with both DNS options.")
+    fmt.Println("3X-UI pinned upstream merge and route graph validation passed with both DNS options.")
 }
 
 

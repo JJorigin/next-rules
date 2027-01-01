@@ -1,0 +1,8 @@
+# MetaCubeX 已核验的分类补充表达式，含已核实的海外专用目标
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "DOMAIN-REGEX,^ewcdn[0-9]+\\.nowe\\.com$"
+  - "DOMAIN-REGEX,^hses[1-7]?\\.akamaized\\.net$"
+  - "DOMAIN-SUFFIX,biliintl.com"
+  - "DOMAIN-SUFFIX,dreamcast.hk"
+  - "DOMAIN-SUFFIX,iq.com"

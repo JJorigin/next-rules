@@ -1,0 +1,5 @@
+# 有可用规则时允许其他连接进入默认代理
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "NETWORK,TCP"
+  - "NETWORK,UDP"

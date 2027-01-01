@@ -1,0 +1,6 @@
+# Claude 官方入口地址，仅限访问服务的方向
+# 来源：https://platform.claude.com/docs/en/api/ip-addresses.md
+payload:
+  - "160.79.104.0/23"
+  - "153.61.224.0/22"
+  - "2607:6bc0::/48"

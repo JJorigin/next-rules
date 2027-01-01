@@ -1,0 +1,78 @@
+{
+  "files": {
+    "geosite.dat": {
+      "sha256": "7c52dd8f1085a863529743896badb8a034b37b28f66f783dd62215b1f5c514e8",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/041e1cb664ed8df4f91f9c329d07face2565a1ec/geosite.dat"
+    },
+    "geoip.dat": {
+      "sha256": "ee2eef2e340ee28729eb2a81929e20fc4662a98151f893f1a04bf4b275606ffc",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/041e1cb664ed8df4f91f9c329d07face2565a1ec/geoip.dat"
+    },
+    "ASN.mmdb": {
+      "sha256": "397f7c0549849a70463779c0710aa17c098ab705d98d0231f97e4cf4127a88c8",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/041e1cb664ed8df4f91f9c329d07face2565a1ec/GeoLite2-ASN.mmdb"
+    },
+    "Country.mmdb": {
+      "sha256": "fded1433834a974a398e7c8f2841246df152badbbb69264e4c14b24b98a63a66",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/041e1cb664ed8df4f91f9c329d07face2565a1ec/country.mmdb"
+    },
+    "geoip.metadb": {
+      "sha256": "c5204d5f83f1ee351806eb4b717b43d0393c31ff27d41a3feeed8fe22f6283f5",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/041e1cb664ed8df4f91f9c329d07face2565a1ec/geoip.metadb"
+    },
+    "netflix-fixture.json": {
+      "sha256": "3fec0f20518a7ede61459923a5dee63fddc0059ac238bf20bb8fddaa151c020d",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7f884e9a477d37cc3b913c72d71ad0e29da674d7/geo/geoip/netflix.list"
+    }
+  },
+  "cores": {
+    "1.19.33": {
+      "file": "mihomo-1.19.33.exe",
+      "sha256": "926bfea2ce48a247d6a7ce4cf641980e416202d5e40fe4ee5c949089ace0e197",
+      "archive_sha256": "7aaf636a4f2172dcd8ec34ac4f52797b059195e5afd6409508c963e545f8864d",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.33/mihomo-windows-amd64-compatible-v1.19.33.zip"
+    },
+    "1.19.34": {
+      "file": "mihomo-1.19.34.exe",
+      "sha256": "5a0231811a80b27477ebdee15684b41946d01afbd2114534e9a4b256125ca147",
+      "archive_sha256": "cd6738d4648cc1a5f48049a1343b697ab510889d648f045c5c780fc1ab443a79",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-windows-amd64-compatible-v1.19.34.zip"
+    },
+    "1.19.35": {
+      "file": "mihomo-1.19.35.exe",
+      "sha256": "c9fd94ddd922bbf0151d046f3b3db4f4be02da9f8bfc32cf288acde0cd507f27",
+      "archive_sha256": "ef7dd4dfd66a3c0f89325b6a69a946ca0962f5419c2e35df70d64647cde5dc6a",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-windows-amd64-compatible-v1.19.35.zip"
+    },
+    "flclash": {
+      "file": "FlClashCore.exe",
+      "sha256": "866ee89af2ea5c47f228dc3f2f5b876439270d2997928b9b5cfcb560d109b36f",
+      "archive_sha256": "8fab8ab4edead33a6c6d4f249fd90a287acbf66a99cc5bd207fcfc034f3b1224",
+      "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.4/FlClash-0.9.4-windows-amd64-portable.zip"
+    },
+    "concord": {
+      "file": "Concord.exe",
+      "sha256": "a0add8458eb686b73bb5c6a808e010076f57e103d7380cd0179d59c19e7036b8",
+      "archive_sha256": "e97f6081abb32f0ea2b9ad5a3ceb960d4b12fea7708e2df353f9a1f760826ddd",
+      "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-amd64-portable.zip"
+    },
+    "concord97": {
+      "file": "Concord97.exe",
+      "sha256": "350a6bfe4a9889fe1e13b21f85726ae379b46c2109f9cee310a307993f8c8bec",
+      "archive_sha256": "701ecf2e6e26b3eb703f1adc32283a72319a1f7b1a24f49857794c94a667edad",
+      "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-portable.zip"
+    },
+    "1.19.36": {
+      "file": "mihomo-1.19.36.exe",
+      "sha256": "b52a72e207ada0074425e75e7bdf8c0cfdf30d5db507a6d9bc52acd7efa1a74b",
+      "archive_sha256": "db4f54de11ebc2e8dcfeb1fe5bee722a4cdcafe66c5f79fc652a55ad98911609",
+      "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-compatible-v1.19.36.zip"
+    },
+    "verge260": {
+      "file": "verge-mihomo.exe",
+      "sha256": "ab30f18dbe4daa7923ce119287e6493c190a63eb18ca12ecbc00ab2549ae7a89",
+      "archive_sha256": "11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0",
+      "url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe"
+    }
+  }
+}

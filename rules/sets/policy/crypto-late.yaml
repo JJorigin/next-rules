@@ -1,0 +1,5 @@
+# 已识别的国内地址直连，其余行情接口走币圈组，含已核实的海外专用目标
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "DOMAIN,api.gateio.ws"
+  - "DOMAIN-SUFFIX,aicoinstorge.com"

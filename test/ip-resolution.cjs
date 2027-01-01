@@ -19,13 +19,13 @@ const {host, bind, closers, close, udpServer, fakeOutbound, requestThrough} = h;
 const context = vm.createContext({});
 const released = process.argv.includes('--released');
 const observing = process.argv.includes('--observe');
-const code = released ? execFileSync('git', ['show', 'v2.1:v2/next-rules.js'], {cwd: root, encoding: 'utf8'}) : fs.readFileSync(path.join(root, 'v2/next-rules.js'), 'utf8');
+const code = released ? execFileSync('git', ['show', 'v2.1:next-rules.js'], {cwd: root, encoding: 'utf8'}) : fs.readFileSync(path.join(root, 'next-rules.js'), 'utf8');
 vm.runInContext(code, context);
 const fragment = JSON.parse(JSON.stringify(context.remoteFragment()));
 const cache = released
-  ? JSON.parse(execFileSync('git', ['show', 'v2.1:v2/data/source-cache.json'], {cwd: root, encoding: 'utf8'})).providers
+  ? JSON.parse(execFileSync('git', ['show', 'v2.1:data/sources/source-cache.json'], {cwd: root, encoding: 'utf8'})).providers
   : require('../tools/provider-data.cjs').providers;
-const group = require('../tools/v2-policy.cjs').group;
+const group = require('../tools/policy.cjs').group;
 const results = [];
 const metadb = process.argv.includes('--metadb');
 const ipv6 = process.argv.includes('--ipv6');
@@ -62,7 +62,7 @@ if (!released) {
   targets[providerDomain] = {ip: ipv6 ? '2606:4700:4700::1001' : '1.0.0.1', wanted: 'mediaAsia'};
 }
 if (!released) {
-  for (const [i,prefix] of require('../v2/data/cn-conflicts.json').entries()) {
+  for (const [i,prefix] of require('../data/state/cn-conflicts.json').entries()) {
     if (prefix.includes(':') === ipv6) targets['cn-overlap-'+i+'.audit.iana.org'] = {ip:prefix.split('/')[0],wanted:'direct'};
   }
 }
@@ -126,9 +126,9 @@ async function run() {
       provider.type = 'file';provider.path = path.join(home, name + '.' + provider.format);
       if (provider.format === 'mrs') fs.copyFileSync(path.join(resources, 'telegram.mrs'), provider.path);
       else {
-        const rows = [...cache[name.replace('next-rules-v2-', '')].payload];
+        const rows = [...cache[name.replace('next-rules-', '')].payload];
         // Simulate a future media source adding an IP rule without its own no-resolve flag.
-        if (!released && name === 'next-rules-v2-media-linetv') {
+        if (!released && name === 'next-rules-media-linetv') {
           rows.push((ipv6 ? 'IP-CIDR6,' : 'IP-CIDR,') + targets[providerDomain].ip + (ipv6 ? '/128' : '/32'));
         }
         fs.writeFileSync(provider.path, provider.format === 'text' ? rows.join('\n') + '\n' : 'payload:\n' + rows.map(row => '  - ' + JSON.stringify(row)).join('\n') + '\n');

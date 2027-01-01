@@ -1,12 +1,13 @@
-// Next-Rules 3.0 · Clash Verge Rev 订阅扩展脚本
+// Next-Rules 3.1 · Clash Verge Rev 订阅扩展脚本
 // 右键节点订阅，打开「扩展脚本」，粘贴完整脚本并保存。刷新订阅后使用「规则」模式。
 // 3X-UI 和妙妙屋 X 共用 next-rules.yaml。若主控已下发 Next-Rules，请跳过本地脚本。
 // 脚本会替换原订阅的分流规则。远程名单可自动更新，升级脚本需重新粘贴。
+// 首次使用前请确认所有规则集已下载。缺少名单可能出现误分流或连接被拒绝。
 // DNS、TUN 和 IPv6 沿用订阅与客户端设置。
 // 由 JJorigin 维护 · https://github.com/JJorigin/next-rules
 
 const POLICY = {
-  "version": "3.0",
+  "version": "3.1",
   // 策略组 · 在客户端选择线路。DIRECT 表示直连，REJECT 表示拒绝连接。
   "group": {
     // 按连通性和延迟自动选节点。测速间隔为 5 分钟，组闲置时可暂停测速。
@@ -36,1282 +37,820 @@ const POLICY = {
     // 默认用 REJECT 拦截广告。选 DIRECT 会放行并直连已收录的广告请求。
     "ads": "🛑 广告拦截 [系统]"
   },
-  // 规则集 · 客户端通过默认代理检查远程名单更新，间隔为 24 小时（86400 秒）。内置备用名单只覆盖部分服务。
+  // 规则集 · 客户端通过默认代理从 jsDelivr 下载，每 24 小时检查一次。日常更新无需重新导入模板。首次使用请确认所有名单已下载。
   "providers": {
     // 按应用进程和网络地址补充识别 AI 服务。已命中国内直连规则的连接会跳过这一步。
-    "next-rules-v2-ai-context": {
+    "next-rules-ai-context": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/context.yaml?v=3.0",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/context.yaml"
-    },
-    // AI 网站和接口的域名。下方 payload 是启动时的备用名单，完整名单由客户端下载。
-    "next-rules-v2-ai-domain": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml?v=3.0",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-exact.yaml",
-      "payload": [
-        "DOMAIN-SUFFIX,302.ai",
-        "DOMAIN-SUFFIX,agentclientprotocol.com",
-        "DOMAIN-SUFFIX,firefly.adobe.com",
-        "DOMAIN-SUFFIX,firefly.adobe.io",
-        "DOMAIN,api.inferera.com",
-        "DOMAIN-SUFFIX,aihubmix.com",
-        "DOMAIN-SUFFIX,aiva.ai",
-        "DOMAIN,aws-language-servers.us-east-1.amazonaws.com",
-        "DOMAIN,aws-toolkit-language-servers.amazonaws.com",
-        "DOMAIN,codewhisperer.us-east-1.amazonaws.com",
-        "DOMAIN,idetoolkits-hostedfiles.amazonaws.com",
-        "DOMAIN,idetoolkits.amazonwebservices.com",
-        "DOMAIN,q-developer-integration.us-east-1.api.aws",
-        "DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com",
-        "DOMAIN-SUFFIX,q.us-east-1.amazonaws.com",
-        "DOMAIN-SUFFIX,anthropic.com.cn",
-        "DOMAIN-SUFFIX,modelcontextprotocol.com",
-        "DOMAIN-SUFFIX,modelcontextprotocol.io",
-        "DOMAIN-SUFFIX,modelcontextprotocol.net",
-        "DOMAIN-SUFFIX,modelcontextprotocol.org",
-        "DOMAIN,anthropic-com.ghost.io",
-        "DOMAIN,anthropic.auth0.com",
-        "DOMAIN,anthropic.com.cdn.cloudflare.net",
-        "DOMAIN-SUFFIX,interface.feedback",
-        "DOMAIN-SUFFIX,lcicat.org",
-        "DOMAIN-SUFFIX,lcicollections.org",
-        "DOMAIN-SUFFIX,mcpservertest.online",
-        "DOMAIN-SUFFIX,muthos.com",
-        "DOMAIN-SUFFIX,sillylittleguy.org",
-        "DOMAIN-SUFFIX,anythingllm.com",
-        "DOMAIN-SUFFIX,artificialanalysis.ai",
-        "DOMAIN-SUFFIX,augmentcode.com",
-        "DOMAIN,speech.azure.us",
-        "DOMAIN,speech.microsoft.com",
-        "DOMAIN-SUFFIX,customvoice.api.speech.microsoft.com",
-        "DOMAIN-SUFFIX,tts.speech.azure.us",
-        "DOMAIN-SUFFIX,tts.speech.microsoft.com",
-        "DOMAIN-SUFFIX,voice.speech.microsoft.com",
-        "DOMAIN-SUFFIX,beatoven.ai",
-        "DOMAIN,prompt-to-audio.lovable.app",
-        "DOMAIN-SUFFIX,bfl.ai",
-        "DOMAIN-SUFFIX,bolt.new",
-        "DOMAIN-SUFFIX,bytegate-sg.byteintlapi.com",
-        "DOMAIN-SUFFIX,cici.com",
-        "DOMAIN-SUFFIX,ciciai.com",
-        "DOMAIN-SUFFIX,ciciaicdn.com",
-        "DOMAIN-SUFFIX,coze.com",
-        "DOMAIN-SUFFIX,dola.com",
-        "DOMAIN-SUFFIX,marscode.com",
-        "DOMAIN-SUFFIX,trae-api-sg.mchost.guru",
-        "DOMAIN-SUFFIX,trae.ai",
-        "DOMAIN-SUFFIX,tron-sg.bytelemon.com",
-        "DOMAIN,ark.ap-southeast.bytepluses.com",
-        "DOMAIN-SUFFIX,cartesia.ai",
-        "DOMAIN-SUFFIX,cerebras.ai",
-        "DOMAIN-SUFFIX,character.ai",
-        "DOMAIN-SUFFIX,chutes.ai",
-        "DOMAIN-SUFFIX,civitai.com",
-        "DOMAIN-SUFFIX,cline.bot",
-        "DOMAIN-SUFFIX,clipdrop.co",
-        "DOMAIN-SUFFIX,ai.cloudflare.com",
-        "DOMAIN-SUFFIX,coderabbit.ai",
-        "DOMAIN-SUFFIX,cohere.ai",
-        "DOMAIN-SUFFIX,cohere.com",
-        "DOMAIN-SUFFIX,comfy.org",
-        "DOMAIN-SUFFIX,comfyci.org",
-        "DOMAIN-SUFFIX,comfyregistry.org",
-        "DOMAIN-SUFFIX,oystermercury.top",
-        "DOMAIN-SUFFIX,commandcode.ai",
-        "DOMAIN-SUFFIX,context7.com",
-        "DOMAIN-SUFFIX,continue.dev",
-        "DOMAIN,copilot-reports.github.com",
-        "DOMAIN,sydney.bing.com",
-        "DOMAIN-SUFFIX,copilot.cloud.microsoft",
-        "DOMAIN-SUFFIX,copilot.com",
-        "DOMAIN-SUFFIX,copilot.microsoft.com",
-        "DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com",
-        "DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com",
-        "DOMAIN,production-copilot-host-centralus.webpubsub.azure.com",
-        "DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com",
-        "DOMAIN,production-copilot-host-westus3.webpubsub.azure.com",
-        "DOMAIN,production-copilot-host.webpubsub.azure.com",
-        "DOMAIN,default.exp-tas.com",
-        "DOMAIN,edgeservices.bing.com",
-        "DOMAIN,gateway.bingviz.microsoft.net",
-        "DOMAIN,gateway.bingviz.microsoftapp.net",
-        "DOMAIN,origin-tracker.githubusercontent.com",
-        "DOMAIN-SUFFIX,copilot-stg.com",
-        "DOMAIN-SUFFIX,crewai.com",
-        "DOMAIN-SUFFIX,deepgram.com",
-        "DOMAIN-SUFFIX,deepinfra.com",
-        "DOMAIN-SUFFIX,descript.com",
-        "DOMAIN-SUFFIX,deepwiki.com",
-        "DOMAIN-SUFFIX,devin.ai",
-        "DOMAIN-SUFFIX,deepwiki.org",
-        "DOMAIN-SUFFIX,diabrowser.com",
-        "DOMAIN-SUFFIX,diabrowser.engineering",
-        "DOMAIN-SUFFIX,dify.ai",
-        "DOMAIN-SUFFIX,domoai.app",
-        "DOMAIN-SUFFIX,domoai.com",
-        "DOMAIN-SUFFIX,dreamina.capcut.com",
-        "DOMAIN,p16-dreamina-sign-sg.ibyteimg.com",
-        "DOMAIN-SUFFIX,dubverse.ai",
-        "DOMAIN-SUFFIX,duck.ai",
-        "DOMAIN-SUFFIX,dupdub.com",
-        "DOMAIN-SUFFIX,eigent.ai",
-        "DOMAIN-SUFFIX,elevenmusic.io",
-        "DOMAIN-SUFFIX,factory.ai",
-        "DOMAIN-SUFFIX,fal.ai",
-        "DOMAIN-SUFFIX,fal.media",
-        "DOMAIN-SUFFIX,fal.run",
-        "DOMAIN-SUFFIX,falrun.com",
-        "DOMAIN-SUFFIX,fireworks.ai",
-        "DOMAIN-SUFFIX,fish.audio",
-        "DOMAIN-SUFFIX,flova.ai",
-        "DOMAIN-SUFFIX,gamma.app",
-        "DOMAIN-SUFFIX,genspark.ai",
-        "DOMAIN,aisandbox-pa-webchannel.clients6.google.com",
-        "DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app",
-        "DOMAIN,jetski-webchannel.googleapis.com",
-        "DOMAIN-SUFFIX,generativelanguage.googleapis.com",
-        "DOMAIN-SUFFIX,google.ai",
-        "DOMAIN-SUFFIX,aisandbox-pa.googleapis.com",
-        "DOMAIN-SUFFIX,flowmusic.app",
-        "DOMAIN-SUFFIX,producer.ai",
-        "DOMAIN-SUFFIX,riffusion.com",
-        "DOMAIN,asia-northeast1-texttospeech.googleapis.com",
-        "DOMAIN,asia-southeast1-texttospeech.googleapis.com",
-        "DOMAIN,content-texttospeech.googleapis.com",
-        "DOMAIN,content-texttospeech.mtls.googleapis.com",
-        "DOMAIN,eu-texttospeech.googleapis.com",
-        "DOMAIN,europe-west2-texttospeech.googleapis.com",
-        "DOMAIN,northamerica-northeast1-texttospeech.googleapis.com",
-        "DOMAIN,texttospeech.googleapis.com",
-        "DOMAIN,texttospeech.mtls.googleapis.com",
-        "DOMAIN,us-central1-texttospeech.googleapis.com",
-        "DOMAIN,us-texttospeech.googleapis.com",
-        "DOMAIN-SUFFIX,grammarly.com",
-        "DOMAIN-SUFFIX,groq.com",
-        "DOMAIN-SUFFIX,h2o.ai",
-        "DOMAIN-SUFFIX,hailuoai.video",
-        "DOMAIN-SUFFIX,happyhorse.com",
-        "DOMAIN-SUFFIX,happywan.com",
-        "DOMAIN-SUFFIX,hermes-agent.nousresearch.com",
-        "DOMAIN-SUFFIX,heygen.ai",
-        "DOMAIN-SUFFIX,heygen.com",
-        "DOMAIN,images.higgs.ai",
-        "DOMAIN-SUFFIX,higgsfield.ai",
-        "DOMAIN-SUFFIX,hf.co",
-        "DOMAIN-SUFFIX,hf.space",
-        "DOMAIN-SUFFIX,huggingface.co",
-        "DOMAIN-SUFFIX,ideogram.ai",
-        "DOMAIN-SUFFIX,inflection.ai",
-        "DOMAIN-SUFFIX,pi.ai",
-        "DOMAIN-SUFFIX,invideo.io",
-        "DOMAIN-SUFFIX,jasper.ai",
-        "DOMAIN-SUFFIX,grazie.ai",
-        "DOMAIN-SUFFIX,grazie.aws.intellij.net",
-        "DOMAIN-SUFFIX,jetbrains.ai",
-        "DOMAIN-SUFFIX,kie.ai",
-        "DOMAIN,kieai.redpandaai.co",
-        "DOMAIN,static.aiquickdraw.com",
-        "DOMAIN,tempfile.aiquickdraw.com",
-        "DOMAIN,tempfile.redpandaai.co",
-        "DOMAIN-SUFFIX,kilo.ai",
-        "DOMAIN-SUFFIX,kilo.codes",
-        "DOMAIN-SUFFIX,kiro.dev",
-        "DOMAIN-SUFFIX,krea.ai",
-        "DOMAIN-SUFFIX,langchain.com",
-        "DOMAIN-SUFFIX,leonardo.ai",
-        "DOMAIN-SUFFIX,arena.ai",
-        "DOMAIN-SUFFIX,lmarena.ai",
-        "DOMAIN-SUFFIX,lmstudio.ai",
-        "DOMAIN-SUFFIX,loudly.com",
-        "DOMAIN-SUFFIX,loudme.ai",
-        "DOMAIN-SUFFIX,lovable.dev",
-        "DOMAIN-SUFFIX,lovart.ai",
-        "DOMAIN-SUFFIX,ltx.io",
-        "DOMAIN-SUFFIX,ltx.studio",
-        "DOMAIN-SUFFIX,cdn-luma.com",
-        "DOMAIN-SUFFIX,lumalabs.ai",
-        "DOMAIN-SUFFIX,magnific.ai",
-        "DOMAIN-SUFFIX,magnific.com",
-        "DOMAIN-SUFFIX,manus.im",
-        "DOMAIN-SUFFIX,manuscdn.com",
-        "DOMAIN,ai.developer.meta.com",
-        "DOMAIN,llama.developer.meta.com",
-        "DOMAIN-SUFFIX,ai.meta.com",
-        "DOMAIN-SUFFIX,aidemos.meta.com",
-        "DOMAIN-SUFFIX,atmeta.com",
-        "DOMAIN-SUFFIX,llama.com",
-        "DOMAIN-SUFFIX,llamameta.net",
-        "DOMAIN-SUFFIX,meta.ai",
-        "DOMAIN-SUFFIX,metaaiusercontent.com",
-        "DOMAIN-SUFFIX,metaaivm.com",
-        "DOMAIN-SUFFIX,muse.ai",
-        "DOMAIN-SUFFIX,vibes.ai",
-        "DOMAIN-SUFFIX,midjourney.com",
-        "DOMAIN-SUFFIX,mistral.ai",
-        "DOMAIN-SUFFIX,mureka.ai",
-        "DOMAIN-SUFFIX,murf.ai",
-        "DOMAIN-SUFFIX,musicgpt.com",
-        "DOMAIN-SUFFIX,noiz.ai",
-        "DOMAIN-SUFFIX,notegpt.io",
-        "DOMAIN-SUFFIX,notegpt.jp",
-        "DOMAIN-SUFFIX,novelai.net",
-        "DOMAIN-SUFFIX,novita.ai",
-        "DOMAIN,build.nvidia.com",
-        "DOMAIN,integrate.api.nvidia.com",
-        "DOMAIN-SUFFIX,oiioii.ai",
-        "DOMAIN-SUFFIX,oiioii.art",
-        "DOMAIN-SUFFIX,oiioii.tv",
-        "DOMAIN-SUFFIX,ollama.com",
-        "DOMAIN-SUFFIX,ai.com",
-        "DOMAIN-SUFFIX,openaiapi-site.azureedge.net",
-        "DOMAIN-SUFFIX,openaicom.imgix.net",
-        "DOMAIN,cdn.workos.com",
-        "DOMAIN,client-api.arkoselabs.com",
-        "DOMAIN,forwarder.workos.com",
-        "DOMAIN,frontend-apps-multi-region.workos.com",
-        "DOMAIN,images.workoscdn.com",
-        "DOMAIN,openai-api.arkoselabs.com",
-        "DOMAIN,setup.workos.com",
-        "DOMAIN,workos.imgix.net",
-        "DOMAIN-SUFFIX,openart.ai",
-        "DOMAIN,clawhub.com",
-        "DOMAIN,www.clawhub.com",
-        "DOMAIN-SUFFIX,clawhub.ai",
-        "DOMAIN-SUFFIX,openclaw.ai",
-        "DOMAIN-SUFFIX,opencode.ai",
-        "DOMAIN-SUFFIX,openrouter.ai",
-        "DOMAIN-SUFFIX,openspec.dev",
-        "DOMAIN-SUFFIX,otter.ai",
-        "DOMAIN-SUFFIX,phind.com",
-        "DOMAIN-SUFFIX,pika.art",
-        "DOMAIN-SUFFIX,pixverse.ai",
-        "DOMAIN-SUFFIX,plannotator.ai",
-        "DOMAIN-SUFFIX,qoder.com",
-        "DOMAIN-SUFFIX,rask.ai",
-        "DOMAIN-SUFFIX,recraft.ai",
-        "DOMAIN-SUFFIX,replicate.com",
-        "DOMAIN-SUFFIX,replicate.delivery",
-        "DOMAIN-SUFFIX,replicateassets.com",
-        "DOMAIN-SUFFIX,repl.co",
-        "DOMAIN-SUFFIX,repl.it",
-        "DOMAIN-SUFFIX,replit.app",
-        "DOMAIN-SUFFIX,replit.com",
-        "DOMAIN-SUFFIX,replit.dev",
-        "DOMAIN-SUFFIX,runway.com",
-        "DOMAIN-SUFFIX,runwayml.com",
-        "DOMAIN,runway-static-assets.s3.amazonaws.com",
-        "DOMAIN-SUFFIX,seaart.ai",
-        "DOMAIN-SUFFIX,seaart.me",
-        "DOMAIN-SUFFIX,sider.ai",
-        "DOMAIN-SUFFIX,skyreels.ai",
-        "DOMAIN-SUFFIX,soundraw.io",
-        "DOMAIN-SUFFIX,ampcode.com",
-        "DOMAIN-SUFFIX,ampworkers.com",
-        "DOMAIN-SUFFIX,cody.dev",
-        "DOMAIN-SUFFIX,sourcegraph.com",
-        "DOMAIN-SUFFIX,speechify.ai",
-        "DOMAIN-SUFFIX,speechify.com",
-        "DOMAIN,us-central1-speechifymobile.cloudfunctions.net",
-        "DOMAIN-SUFFIX,stability.ai",
-        "DOMAIN-SUFFIX,stableaudio.com",
-        "DOMAIN-SUFFIX,suno.ai",
-        "DOMAIN-SUFFIX,suno.com",
-        "DOMAIN-SUFFIX,synthesia.io",
-        "DOMAIN-SUFFIX,syntx.ai",
-        "DOMAIN-SUFFIX,tabnine.com",
-        "DOMAIN-SUFFIX,tapnow.ai",
-        "DOMAIN-SUFFIX,tapnow.plus",
-        "DOMAIN-SUFFIX,together.ai",
-        "DOMAIN-SUFFIX,together.xyz",
-        "DOMAIN-SUFFIX,topview.ai",
-        "DOMAIN-SUFFIX,topviewai.app",
-        "DOMAIN-SUFFIX,sonauto.ai",
-        "DOMAIN-SUFFIX,treblo.com",
-        "DOMAIN-SUFFIX,tripo3d.ai",
-        "DOMAIN-SUFFIX,tunee.ai",
-        "DOMAIN-SUFFIX,tunee.net",
-        "DOMAIN-SUFFIX,typecast.ai",
-        "DOMAIN-SUFFIX,typesafe.ai",
-        "DOMAIN-SUFFIX,udio.com",
-        "DOMAIN-SUFFIX,v0.app",
-        "DOMAIN-SUFFIX,v0.dev",
-        "DOMAIN,ai-gateway.vercel.sh",
-        "DOMAIN-SUFFIX,vidnoz.com",
-        "DOMAIN-SUFFIX,vidu.com",
-        "DOMAIN-SUFFIX,vidu.studio",
-        "DOMAIN-SUFFIX,viggle.ai",
-        "DOMAIN-SUFFIX,voyageai.com",
-        "DOMAIN,cdn.wanxai.com",
-        "DOMAIN-SUFFIX,wan.video",
-        "DOMAIN-SUFFIX,wavespeed.ai",
-        "DOMAIN-SUFFIX,grok.com",
-        "DOMAIN-SUFFIX,grok.x.com",
-        "DOMAIN-SUFFIX,grokbot.com",
-        "DOMAIN-SUFFIX,grokipedia.com",
-        "DOMAIN-SUFFIX,grokusercontent.com",
-        "DOMAIN-SUFFIX,spacexsi.com",
-        "DOMAIN-SUFFIX,x.ai",
-        "DOMAIN-SUFFIX,you.com",
-        "DOMAIN-SUFFIX,youmind.ai",
-        "DOMAIN-SUFFIX,youmind.com",
-        "DOMAIN-SUFFIX,youmind.site",
-        "DOMAIN-SUFFIX,zed.dev",
-        "DOMAIN-SUFFIX,dreamgen.com",
-        "DOMAIN-SUFFIX,mozilla.ai",
-        "DOMAIN-SUFFIX,spicywriter.com",
-        "DOMAIN-SUFFIX,talkai.info",
-        "DOMAIN-SUFFIX,undetectable.ai"
-      ]
-    },
-    // 根据域名的命名规律补充识别 AI 服务，已直连的国内域名不受影响。
-    "next-rules-v2-ai-regex": {
-      "type": "http",
-      "behavior": "classical",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/domains-regex.yaml",
-      "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "payload": [
-        "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
-      ]
-    },
-    // ChatGPT 语音。只匹配发往名单内地址、目标端口为 3478 的 UDP 请求。
-    "next-rules-v2-ai-voice": {
-      "type": "http",
-      "behavior": "ipcidr",
-      "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/ai/voice-ip.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/context.yaml",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
-    // 补充币圈服务的域名，与客户端的币圈分类一起使用。
-    "next-rules-v2-crypto": {
+    // AI 网站和接口。首次使用请确认名单下载成功，避免遗漏分流。
+    "next-rules-ai-domain": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/crypto.yaml?v=3.0",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-exact.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-cryptocurrency.list"
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 在国内直连前核对 AI 专用主机和已确认的海外 AI 服务。
+    "next-rules-ai-regex": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-regex.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // Claude 官方入口。只匹配服务入口地址，优先于通用 Google 网段。
+    "next-rules-claude-inbound": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/claude-inbound.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // ChatGPT 语音。只匹配发往名单内地址、目标端口为 3478 的 UDP 请求。
+    "next-rules-ai-voice": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/voice-ip.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 交易所与行情服务。
+    "next-rules-crypto": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/crypto/exchanges.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
     },
     // Channel 4 的播放和服务域名。
-    "next-rules-v2-media-channel4": {
+    "next-rules-media-channel4": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/channel4.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/channel4.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/All4/All4.yaml",
-      "payload": [
-        "DOMAIN-SUFFIX,c4assets.com",
-        "DOMAIN-SUFFIX,channel4.com"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // ITVX / ITV 的播放和服务域名。
-    "next-rules-v2-media-itv": {
+    "next-rules-media-itv": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/itv.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/itv.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ITV/ITV.yaml",
-      "payload": [
-        "DOMAIN,itvpnpmobile-a.akamaihd.net",
-        "DOMAIN-SUFFIX,itv.com",
-        "DOMAIN-SUFFIX,itvstatic.com"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // Fubo 的播放和服务域名。
-    "next-rules-v2-media-fubo": {
+    "next-rules-media-fubo": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/fubo.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/fubo.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/FuboTV/FuboTV.yaml",
-      "payload": [
-        "DOMAIN-SUFFIX,fubo.tv",
-        "DOMAIN-SUFFIX,fubotv.com"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // Crunchyroll 的播放和服务域名。
-    "next-rules-v2-media-crunchyroll": {
+    "next-rules-media-crunchyroll": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/crunchyroll-domains.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/crunchyroll.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list",
-      "payload": [
-        "DOMAIN-SUFFIX,crunchyroll.com",
-        "DOMAIN-SUFFIX,crunchyrollcdn.com",
-        "DOMAIN-SUFFIX,crunchyrollsvc.com"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // LINE TV 的补充规则，可按应用进程识别。
-    "next-rules-v2-media-linetv": {
+    "next-rules-media-linetv": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/linetv.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/LineTV/LineTV.yaml"
+      "proxy": "🚀 默认代理 [自选]"
     },
     // LINE TV 的域名，优先于进程匹配。
-    "next-rules-v2-media-linetv-domain": {
+    "next-rules-media-linetv-domain": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/linetv-domains.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv-domain.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "payload": [
-        "DOMAIN,d17lx9ucc6k9fc.cloudfront.net",
-        "DOMAIN,d3pgb93pk7bvxj.cloudfront.net",
-        "DOMAIN,d3vm9lcxb6xcm4.cloudfront.net",
-        "DOMAIN-SUFFIX,chocotv.com.tw",
-        "DOMAIN-SUFFIX,d3c7rimkq79yfu.cloudfront.net",
-        "DOMAIN-SUFFIX,line-cdn.net",
-        "DOMAIN-SUFFIX,line-scdn.net",
-        "DOMAIN-SUFFIX,linetv.tw"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // friDay 影音的播放和服务域名。
-    "next-rules-v2-media-friday": {
+    "next-rules-media-friday": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/friday.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/friday.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/friDay/friDay.yaml",
-      "payload": [
-        "DOMAIN-SUFFIX,fetnet.net",
-        "DOMAIN-SUFFIX,friday.tw"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
     },
     // Hulu 日本站的播放和服务域名。
-    "next-rules-v2-media-hulujp": {
+    "next-rules-media-hulujp": {
       "type": "http",
       "behavior": "classical",
       "format": "yaml",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/hulujp.yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/hulujp.yaml",
       "interval": 86400,
-      "proxy": "🚀 默认代理 [自选]",
-      "legacyUrl": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluJP/HuluJP.yaml",
-      "payload": [
-        "DOMAIN-SUFFIX,happyon.jp",
-        "DOMAIN-SUFFIX,hjholdings.jp",
-        "DOMAIN-SUFFIX,hulu.jp",
-        "DOMAIN-SUFFIX,streaks.jp",
-        "DOMAIN-SUFFIX,yb.uncn.jp"
-      ]
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 软件进程名单随远程规则更新。使用 FlClash Windows 时请开启「查找进程」。
+    "next-rules-software": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/software.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 少数同时列入国内分类的币圈服务优先走币圈组。
+    "next-rules-crypto-priority": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-priority.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 与币圈主表共同核对海外专用目标。普通行情接口仍在国内地址直连后识别。
+    "next-rules-crypto-late": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-late.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 局域网等本地地址。
+    "next-rules-local-ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-ip.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 路由器等本地设备的域名。
+    "next-rules-local-host": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-host.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 按域名特征补充识别 STUN 服务。
+    "next-rules-stun-pattern": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/stun-pattern.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 仅与语音地址和 UDP 一起使用。
+    "next-rules-voice-port": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/voice-port.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 国内服务的域名补充条件。
+    "next-rules-extra-cn": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-cn.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 广告域名补充条件。
+    "next-rules-extra-ads": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ads.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 谷歌服务的域名补充条件。
+    "next-rules-extra-google": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-google.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 微软服务的域名补充条件。
+    "next-rules-extra-microsoft": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-microsoft.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 全球流媒体的域名补充条件。
+    "next-rules-extra-media-global": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-global.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 亚太流媒体补充条件。与亚太主表共同核对国际版服务。
+    "next-rules-extra-media-apac": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-apac.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 补充已核实的海外 AI 服务，防止缺表时按国内 IP 直连。
+    "next-rules-extra-ai-native": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ai-native.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // AI 域名核对表。没有命中 AI 组的已知海外 AI 请求会被拒绝。
+    "next-rules-ai-stop": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-stop.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 独立下载的第二份核对表。两表更新不同步时，任意一份命中都能阻止误分流。
+    "next-rules-ai-check": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-check.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 其余 TCP 和 UDP 连接走默认代理。本表下载失败且无可用缓存时，未分类连接会被拒绝。
+    "next-rules-default-traffic": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/default-traffic.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
     },
     // 国内网站和已识别的中国区服务直连。
-    "next-rules-v2-meta-cn": {
+    "next-rules-meta-cn": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/cn.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 广告域名。是否拦截由广告拦截组决定。
-    "next-rules-v2-meta-ads": {
+    "next-rules-meta-ads": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/ads.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ads.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 视频和缩略图。优先于通用 Google 域名。
-    "next-rules-v2-meta-youtube": {
+    "next-rules-meta-youtube": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/youtube.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/youtube.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // Google 搜索、登录和其他服务。
-    "next-rules-v2-meta-google": {
+    "next-rules-meta-google": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/google.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 微软服务。AI 服务和已识别的中国区服务优先。
-    "next-rules-v2-meta-microsoft": {
+    "next-rules-meta-microsoft": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/microsoft.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/microsoft.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 苹果服务。Apple TV+ 在流媒体组中单独识别。
-    "next-rules-v2-meta-apple": {
+    "next-rules-meta-apple": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/apple.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apple.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // Telegram 网站、短链接和服务域名。
-    "next-rules-v2-meta-telegram": {
+    "next-rules-meta-telegram": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/telegram.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 全球流媒体服务域名，包含 Apple TV+。
-    "next-rules-v2-meta-media-global": {
+    "next-rules-meta-media-global": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/media-global.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-global.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 亚太流媒体服务域名，同组内共用线路。
-    "next-rules-v2-meta-media-apac": {
+    "next-rules-meta-media-apac": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/media-apac.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-apac.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // Steam、Discord、Epic Games 和 WhatsApp 的常用服务域名。
-    "next-rules-v2-meta-software": {
+    "next-rules-meta-software": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/software.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/software.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 其他海外 AI 服务。已匹配的国内服务仍直连。
-    "next-rules-v2-meta-ai": {
+    "next-rules-meta-ai": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/ai.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 补充识别常用海外 AI 产品和接口。
-    "next-rules-v2-meta-ai-native": {
+    "next-rules-meta-ai-native": {
       "type": "http",
       "behavior": "domain",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/ai-native.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai-native.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
-    // 域名未匹配、目标地址已知时，国内地址优先直连。
-    "next-rules-v2-meta-cn-ip": {
+    // 已知的国内地址优先直连。
+    "next-rules-meta-cn-ip": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/cn-ip.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-ip.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 无法按域名识别时，补充匹配 Google 地址。
-    "next-rules-v2-meta-google-ip": {
+    "next-rules-meta-google-ip": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/google-ip.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google-ip.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // 无法按域名识别时，补充匹配 Netflix 地址。
-    "next-rules-v2-meta-netflix-ip": {
+    "next-rules-meta-netflix-ip": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/netflix-ip.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/netflix-ip.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
     // Telegram 官方公布并经 MetaCubeX 核对的服务地址。
-    "next-rules-v2-telegram-ip": {
+    "next-rules-telegram-ip": {
       "type": "http",
       "behavior": "ipcidr",
       "format": "text",
-      "url": "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/meta/telegram-ip.txt",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-ip.txt",
       "interval": 86400,
       "proxy": "🚀 默认代理 [自选]"
     },
-    // 应用名称写在本文件中，随主配置更新。使用 FlClash Windows 时请开启「查找进程」。
-    "next-rules-v2-software": {
-      "type": "inline",
+    // 优先识别与国内服务同品牌的国际版。
+    "next-rules-meta-apac-priority": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apac-priority.txt",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 优先直连的中国区服务。
+    "next-rules-meta-cn-priority": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-priority.txt",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 用于识别部分通话和网页连接的 STUN 服务。
+    "next-rules-meta-stun": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/stun.txt",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 由 MetaCubeX 维护的 Telegram 网段。
+    "next-rules-meta-telegram-service-ip": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-service-ip.txt",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
+    },
+    // 优先分流的补充检查。指定名单缺失时，阻止已确认的海外服务误走直连。
+    "next-rules-priority-guard": {
+      "type": "http",
       "behavior": "classical",
-      "payload": [
-        "PROCESS-NAME-WILDCARD,*Discord*",
-        "PROCESS-NAME-WILDCARD,*Steam*",
-        "PROCESS-NAME-WILDCARD,*EpicGames*",
-        "PROCESS-NAME-WILDCARD,*WhatsApp*"
-      ]
+      "format": "yaml",
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/priority-guard.yaml",
+      "interval": 86400,
+      "proxy": "🚀 默认代理 [自选]"
     }
   },
   // 分流顺序 · 从上往下匹配。先命中的规则决定出口，策略组在界面上的排列顺序不影响分流。
   // 每条规则依次写匹配条件和处理方式。末尾有 true 时，若节点不支持 UDP，就拒绝该 UDP 请求，避免改走其他线路。
   "routes": [
-    // 局域网设备使用的私有地址直接连接。
+    // 本地网络地址直连。
     [
-      "GEOIP,private,no-resolve",
+      "RULE-SET,next-rules-local-ip,no-resolve",
       "DIRECT"
     ],
-    // 把部分国内 STUN 请求交给默认代理，减少网页通话通过 WebRTC 暴露本地出口的风险。
+    // 对部分国内 STUN 请求使用默认代理，减少 WebRTC 暴露本地出口的风险。
     [
       [
         "NETWORK,UDP",
-        "GEOSITE,CN",
-        "OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.))"
+        "RULE-SET,next-rules-meta-cn,no-resolve",
+        "RULE-SET,next-rules-meta-stun,no-resolve"
       ],
       "🚀 默认代理 [自选]",
       true
     ],
-    // 远程国内名单也使用这项 STUN 保护。
     [
       [
         "NETWORK,UDP",
-        "RULE-SET,next-rules-v2-meta-cn,no-resolve",
-        "OR,((GEOSITE,category-stun),(DOMAIN-REGEX,(?i)^(?:[a-z0-9-]+\\.)*stun[0-9]*\\.))"
+        "RULE-SET,next-rules-meta-cn,no-resolve",
+        "RULE-SET,next-rules-stun-pattern,no-resolve"
       ],
       "🚀 默认代理 [自选]",
       true
     ],
-    // 局域网域名直连，广告请求交给广告拦截组。
-    [
-      "GEOSITE,private",
-      "DIRECT"
-    ],
-    [
-      "GEOSITE,category-ads-all",
-      "🛑 广告拦截 [系统]"
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-ads,no-resolve",
-      "🛑 广告拦截 [系统]"
-    ],
-    // 先匹配 AI 名单和常用 AI 服务的域名，再判断国内通用域名。
-    [
-      "RULE-SET,next-rules-v2-ai-domain,no-resolve",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "DOMAIN-SUFFIX,grokusercontent.com",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "DOMAIN-SUFFIX,spacexsi.com",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,openai",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,anthropic",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,google-gemini",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,cursor",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,github-copilot",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,perplexity",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,poe",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,windsurf",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,elevenlabs",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-ai-native,no-resolve",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    // 先识别 niconico、哔哩哔哩国际版和爱奇艺国际版，交给亚太流媒体组。
-    [
-      "GEOSITE,niconico",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,bilibili@!cn",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,iqiyi@!cn",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    // 苹果、微软和 Steam 已收录的中国区服务直连。
-    [
-      "GEOSITE,apple-cn",
-      "DIRECT"
-    ],
-    [
-      "GEOSITE,microsoft@cn",
-      "DIRECT"
-    ],
-    [
-      "GEOSITE,steam@cn",
-      "DIRECT"
-    ],
-    // 优先把这个域名及其子域名交给币圈组，避免命中后面的国内直连规则。
-    [
-      "DOMAIN-SUFFIX,aicoinstorge.com",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    // 前面没有匹配的域名，如果在国内名单中就直连。
-    [
-      "GEOSITE,CN",
-      "DIRECT"
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-cn,no-resolve",
-      "DIRECT"
-    ],
-    [
-      "DOMAIN-SUFFIX,ku6.com",
-      "DIRECT"
-    ],
-    [
-      "RULE-SET,next-rules-v2-ai-regex,no-resolve",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    // 先匹配 YouTube，再匹配 Google。这样视频可以单独选线，Google 账号登录仍走谷歌服务组。
-    [
-      "GEOSITE,youtube",
-      "📺 YouTube [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-youtube,no-resolve",
-      "📺 YouTube [自选]",
-      true
-    ],
-    [
-      "GEOSITE,google",
-      "🔍 谷歌服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-google,no-resolve",
-      "🔍 谷歌服务 [自选]",
-      true
-    ],
-    // 先检查单独列出的币圈网站，再检查补充名单和客户端的币圈分类。
-    [
-      "DOMAIN-SUFFIX,solscan.io",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "DOMAIN-SUFFIX,dydx.trade",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "DOMAIN-SUFFIX,aicoin.com",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "DOMAIN-SUFFIX,bitmart.com",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-crypto,no-resolve",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,category-cryptocurrency",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    // 先识别亚太平台，避免地区版和全球版混用线路。
-    [
-      "GEOSITE,mytvsuper",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,now",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,viu",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,rthk",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,bahamut",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,litv",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,hamivideo",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,catchplay",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,kkbox",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      [
-        "RULE-SET,next-rules-v2-media-linetv-domain,no-resolve",
-        "NOT,((DOMAIN-SUFFIX,line-cdn.net))",
-        "NOT,((DOMAIN-SUFFIX,line-scdn.net))"
-      ],
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      [
-        "RULE-SET,next-rules-v2-media-friday,no-resolve",
-        "NOT,((DOMAIN-SUFFIX,fetnet.net))"
-      ],
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,abema",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,tver",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,unext",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,nhk",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,radiko",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-hulujp,no-resolve",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,hotstar",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-media-apac,no-resolve",
-      "🌏 亚太流媒体 [自选]",
-      true
-    ],
-    // 全球流媒体。Apple TV+ 在这里匹配，优先于后面的苹果服务。
-    [
-      "GEOSITE,netflix",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,disney",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,hbo",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,primevideo",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,apple-tvplus",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,spotify",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,twitch",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,cbs",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,nbcuniversal",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,discoveryplus",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,bbc",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,amc",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,pbs",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,formula1",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,dazn",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,mubi",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,vimeo",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,dailymotion",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,plutotv",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,tubi",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,plex",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,sling",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,roku",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,deezer",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,soundcloud",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,tidal",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-channel4,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-itv,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-fubo,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-media-crunchyroll,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-media-global,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    // 其他苹果服务和 Telegram 域名各走自己的组。
-    [
-      "GEOSITE,apple",
-      "🍎 苹果服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-apple,no-resolve",
-      "🍎 苹果服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,telegram",
-      "💬 电报专用 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-telegram,no-resolve",
-      "💬 电报专用 [自选]",
-      true
-    ],
-    // 同时属于微软和海外 AI 的域名优先走 AI 组，其他微软域名走微软服务组。
-    [
-      [
-        "GEOSITE,category-ai-!cn",
-        "GEOSITE,microsoft"
-      ],
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      [
-        "RULE-SET,next-rules-v2-meta-ai,no-resolve",
-        "GEOSITE,microsoft"
-      ],
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "GEOSITE,microsoft",
-      "Ⓜ️ 微软服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-microsoft,no-resolve",
-      "Ⓜ️ 微软服务 [自选]",
-      true
-    ],
-    // 补充识别海外 AI 域名，排除 Envato 素材平台和 LivePerson 客服平台。
-    [
-      [
-        "GEOSITE,category-ai-!cn",
-        "NOT,((GEOSITE,envato))",
-        "NOT,((GEOSITE,liveperson))"
-      ],
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-ai,no-resolve",
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "IP-CIDR,103.104.155.0/24,no-resolve",
-      "DIRECT"
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-cn-ip,no-resolve",
-      "DIRECT"
-    ],
-    // 如果前面的规则都没匹配，且已知目标 IP 属于中国大陆，就直接连接。
-    [
-      "GEOIP,CN,no-resolve",
-      "DIRECT"
-    ],
-    // 按已有目标 IP 匹配 ChatGPT 语音、Telegram、Netflix 和 Google。no-resolve 表示匹配时不额外查询 DNS。
     [
       [
         "NETWORK,UDP",
-        "DST-PORT,3478",
-        "RULE-SET,next-rules-v2-ai-voice,no-resolve"
+        "RULE-SET,next-rules-extra-cn,no-resolve",
+        "RULE-SET,next-rules-meta-stun,no-resolve"
       ],
-      "🤖 AI服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-telegram-ip,no-resolve",
-      "💬 电报专用 [自选]",
-      true
-    ],
-    [
-      "GEOIP,telegram,no-resolve",
-      "💬 电报专用 [自选]",
-      true
-    ],
-    [
-      "GEOIP,netflix,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-netflix-ip,no-resolve",
-      "🎬 全球流媒体 [自选]",
-      true
-    ],
-    [
-      "GEOIP,google,no-resolve",
-      "🔍 谷歌服务 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-google-ip,no-resolve",
-      "🔍 谷歌服务 [自选]",
-      true
-    ],
-    [
-      "DOMAIN,api.gateio.ws",
-      "💰 币圈专用 [自选]",
-      true
-    ],
-    [
-      "RULE-SET,next-rules-v2-meta-software,no-resolve",
-      "🖥️ 软件分流 [自选]",
-      true
-    ],
-    // 最后按补充名单和应用进程分流，避免软件进程抢先匹配国内请求。
-    [
-      "RULE-SET,next-rules-v2-ai-context,no-resolve",
-      "🤖 AI服务 [自选]",
+      "🚀 默认代理 [自选]",
       true
     ],
     [
       [
-        "RULE-SET,next-rules-v2-media-linetv,no-resolve",
-        "NOT,((DOMAIN-SUFFIX,line-cdn.net))",
-        "NOT,((DOMAIN-SUFFIX,line-scdn.net))"
+        "NETWORK,UDP",
+        "RULE-SET,next-rules-extra-cn,no-resolve",
+        "RULE-SET,next-rules-stun-pattern,no-resolve"
       ],
-      "🌏 亚太流媒体 [自选]",
+      "🚀 默认代理 [自选]",
+      true
+    ],
+    // 本地域名直连，广告请求交给广告拦截组。
+    [
+      "RULE-SET,next-rules-local-host,no-resolve",
+      "DIRECT"
+    ],
+    [
+      "RULE-SET,next-rules-meta-ads,no-resolve",
+      "🛑 广告拦截 [系统]"
+    ],
+    [
+      "RULE-SET,next-rules-extra-ads,no-resolve",
+      "🛑 广告拦截 [系统]"
+    ],
+    // 先识别 AI 服务，再检查通用国内域名。
+    [
+      "RULE-SET,next-rules-ai-domain,no-resolve",
+      "🤖 AI服务 [自选]",
       true
     ],
     [
-      "RULE-SET,next-rules-v2-software,no-resolve",
-      "🖥️ 软件分流 [自选]",
+      "RULE-SET,next-rules-meta-ai-native,no-resolve",
+      "🤖 AI服务 [自选]",
       true
     ],
-    // 其余连接走默认代理。若所选节点不支持 UDP，拒绝该 UDP 请求。
+    // 再核对已知海外 AI 服务。名单更新不同步时，阻止已识别的 AI 请求误走直连。
     [
-      "NETWORK,UDP",
-      "🚀 默认代理 [自选]"
+      [
+        "RULE-SET,next-rules-meta-ai,no-resolve",
+        "RULE-SET,next-rules-ai-stop,no-resolve"
+      ],
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    // 同时属于微软和海外 AI 的服务优先走 AI 组。
+    [
+      [
+        "RULE-SET,next-rules-meta-ai,no-resolve",
+        "RULE-SET,next-rules-ai-check,no-resolve"
+      ],
+      "🤖 AI服务 [自选]",
+      true
     ],
     [
-      "NETWORK,UDP",
+      "RULE-SET,next-rules-ai-stop,no-resolve",
       "REJECT"
     ],
     [
+      "RULE-SET,next-rules-ai-check,no-resolve",
+      "REJECT"
+    ],
+    // 优先识别亚太国际版，避免国内品牌分类抢先匹配。
+    [
+      "RULE-SET,next-rules-meta-apac-priority,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    // 苹果、微软和 Steam 的中国区服务直连。
+    [
+      "RULE-SET,next-rules-meta-cn-priority,no-resolve",
+      "DIRECT"
+    ],
+    // 先识别少量与国内分类重叠的交易所服务。
+    [
+      "RULE-SET,next-rules-crypto-priority,no-resolve",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-priority-guard,no-resolve",
+      "REJECT"
+    ],
+    [
+      "RULE-SET,next-rules-extra-ai-native,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      [
+        "RULE-SET,next-rules-extra-media-apac,no-resolve",
+        "RULE-SET,next-rules-meta-media-apac,no-resolve"
+      ],
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      [
+        "RULE-SET,next-rules-crypto-late,no-resolve",
+        "RULE-SET,next-rules-crypto,no-resolve"
+      ],
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-ai-regex,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    // 其余已识别的国内域名直连。
+    [
+      "RULE-SET,next-rules-meta-cn,no-resolve",
+      "DIRECT"
+    ],
+    [
+      "RULE-SET,next-rules-extra-cn,no-resolve",
+      "DIRECT"
+    ],
+    // 先匹配 YouTube，再匹配谷歌服务。谷歌账号登录仍走谷歌服务组。
+    [
+      "RULE-SET,next-rules-meta-youtube,no-resolve",
+      "📺 YouTube [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-google,no-resolve",
+      "🔍 谷歌服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-extra-google,no-resolve",
+      "🔍 谷歌服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-crypto,no-resolve",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    // 先匹配亚太流媒体，再匹配全球流媒体。
+    [
+      "RULE-SET,next-rules-media-linetv-domain,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-friday,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-hulujp,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-media-apac,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-extra-media-apac,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    // 全球流媒体包含 Apple TV+，先于苹果服务匹配。
+    [
+      "RULE-SET,next-rules-media-channel4,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-itv,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-fubo,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-crunchyroll,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-media-global,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-extra-media-global,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    // 其他苹果服务和 Telegram 各走自己的组。
+    [
+      "RULE-SET,next-rules-meta-apple,no-resolve",
+      "🍎 苹果服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-telegram,no-resolve",
+      "💬 电报专用 [自选]",
+      true
+    ],
+    [
+      [
+        "RULE-SET,next-rules-meta-ai,no-resolve",
+        "RULE-SET,next-rules-meta-microsoft,no-resolve"
+      ],
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-microsoft,no-resolve",
+      "Ⓜ️ 微软服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-extra-microsoft,no-resolve",
+      "Ⓜ️ 微软服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-ai,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    // 仅使用已知地址，不为匹配规则额外查询 DNS。国内地址先直连。
+    [
+      "RULE-SET,next-rules-meta-cn-ip,no-resolve",
+      "DIRECT"
+    ],
+    // 语音必须同时符合 UDP、端口和官方地址三个条件。
+    [
+      [
+        "NETWORK,UDP",
+        "RULE-SET,next-rules-voice-port,no-resolve",
+        "RULE-SET,next-rules-ai-voice,no-resolve"
+      ],
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-telegram-ip,no-resolve",
+      "💬 电报专用 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-telegram-service-ip,no-resolve",
+      "💬 电报专用 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-netflix-ip,no-resolve",
+      "🎬 全球流媒体 [自选]",
+      true
+    ],
+    // 已知的国内地址优先直连，再按 Claude 官方入口识别 AI 流量。
+    [
+      "RULE-SET,next-rules-claude-inbound,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-google-ip,no-resolve",
+      "🔍 谷歌服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-crypto-late,no-resolve",
+      "💰 币圈专用 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-meta-software,no-resolve",
+      "🖥️ 软件分流 [自选]",
+      true
+    ],
+    // 最后按补充名单和进程识别，避免抢先匹配国内服务。
+    [
+      "RULE-SET,next-rules-ai-context,no-resolve",
+      "🤖 AI服务 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-media-linetv,no-resolve",
+      "🌏 亚太流媒体 [自选]",
+      true
+    ],
+    [
+      "RULE-SET,next-rules-software,no-resolve",
+      "🖥️ 软件分流 [自选]",
+      true
+    ],
+    // 其余连接使用默认代理。安全条件都未通过时，拒绝未匹配的请求。
+    [
+      "RULE-SET,next-rules-default-traffic,no-resolve",
+      "🚀 默认代理 [自选]",
+      true
+    ],
+    [
       "MATCH",
-      "🚀 默认代理 [自选]"
+      "REJECT"
     ]
   ]
 };
 const OWNED_GROUPS = new Set(Object.values(POLICY.group));
-const AI_DOMAIN_PROVIDER = "next-rules-v2-ai-domain";
-const AI_CONTEXT_PROVIDER = "next-rules-v2-ai-context";
 const unique = (items) => [...new Set(items.filter(Boolean))];
 const asRecord = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 // 排除拒绝连接等特殊选项，避免把它们当作代理节点。
@@ -1431,8 +970,8 @@ function cachePathKey(path) {
 }
 
 function sameProvider(existing, expected) {
-  if (!existing) return false;
-  // 比较远程规则集时忽略内置备用名单，这份名单会随脚本升级而变化。
+  if (!existing || Object.hasOwn(existing, "payload")) return false;
+  // 原有同名规则集由下方注册表处理，保留订阅中被引用的定义。
   const keys = (item) => Object.keys(item).filter((key) => !(item.type === "http" && key === "payload"));
   return keys(existing).length === keys(expected).length &&
     keys(expected).every((key) => {
@@ -1454,59 +993,22 @@ function isOwnedProvider(name, definition) {
   );
 }
 
-const providerBase = (name) => name.replace(/-(?:[2-9]|[1-9][0-9]+)$/, "");
-
-// 下列旧网址只用来识别旧版规则集。
-function isRetiredProvider(name, definition) {
-  const base = providerBase(name);
-  const current = POLICY.providers[base];
-  if (base === "next-rules-v2-telegram-ip" && definition?.type === "http" && definition.format === "mrs") {
-    return sameProvider(definition, {type:"http",behavior:"ipcidr",format:"mrs",interval:86400,
-      proxy: POLICY.group.default, url:"https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs",
-      "path-in-bundle":"geo/geoip/telegram.mrs",path:"./providers/"+name+".mrs"});
-  }
-  const previous = current?.legacyUrl ? {format: current.format, url: current.legacyUrl} : {
-    "next-rules-v2-ai": { format: "yaml", url: "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/global.yaml" },
-    "next-rules-v2-ai-ip": { format: "text", url: "https://ruleset.skk.moe/Clash/ip/ai.txt" }
-  }[base];
-  if (!previous || !definition || definition.type !== "http" || definition.behavior !== "classical" ||
-      definition.interval !== 86400 ||
-      ownedGroupBase(definition.proxy) !== POLICY.group.default ||
-      !Object.keys(definition).every(key => ["type", "behavior", "format", "interval", "url", "path", "proxy", "payload"].includes(key))) {
-    return false;
-  }
-  if (base === "next-rules-v2-media-crunchyroll" && definition.format === "text") {
-    return (definition.path === "./providers/verified/" + name + ".text" &&
-      definition.url === "https://raw.githubusercontent.com/JJorigin/next-rules/main/rules/media/upstream/crunchyroll.txt") ||
-      (definition.path === "./providers/" + name + ".text" && definition.url === previous.url);
-  }
-  if (definition.format !== previous.format) return false;
-  const filename = name + "." + previous.format;
-  if (definition.url === previous.url && definition.path === "./providers/" + filename) return true;
-  if (base === AI_CONTEXT_PROVIDER && definition.url === previous.url + "?v=2.4" &&
-      definition.path === "./providers/ai/" + filename) return true;
-  if (base === "next-rules-v2-crypto" && definition.url === current.url.split("?")[0] &&
-      definition.path === "./providers/verified/" + filename) return true;
-  if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.7" &&
-      definition.path === "./providers/ai-v2.7/" + filename) return true;
-  if (base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.5" &&
-      definition.path === "./providers/ai-v2.5/" + filename) return true;
-  return base === AI_DOMAIN_PROVIDER && definition.url === previous.url + "?v=2.4" &&
-    definition.path === "./providers/ai/" + filename;
-}
-
-function dropUnusedRetiredProviders(config) {
-  const providers = asRecord(config["rule-providers"]);
-  const names = Object.keys(providers).filter(name => isRetiredProvider(name, providers[name]));
-  if (!names.length) return;
+function referencedProviders(config) {
   const used = new Set(), visited = new WeakSet();
+  function read(text) {
+    const rule = /\bRULE-SET\s*,\s*([^,\s)]+)/gi;
+    const policy = /\brule-set:\s*([^#;]+)/gi;
+    let match;
+    while ((match = rule.exec(text))) used.add(match[1].toLowerCase());
+    while ((match = policy.exec(text))) {
+      for (const name of match[1].split(",")) used.add(name.trim().toLowerCase());
+    }
+  }
   const inspect = value => {
     if (typeof value === "string") {
-      let decoded = value;
-      try { decoded = decodeURIComponent(value); } catch (_) { /* 保留原文。 */ }
-      for (const name of names) {
-        const matcher = new RegExp("RULE-SET\\s*,\\s*" + name + "(?=\\s*[,)]|\\s*$)|rule-set:\\s*" + name + "(?=[,\\s#]|$)", "i");
-        if ([value, decoded].some(text => matcher.test(text))) used.add(name);
+      read(value);
+      if (value.includes("%")) {
+        try { read(decodeURIComponent(value)); } catch (_) { /* 原文已检查。 */ }
       }
     } else if (value && typeof value === "object" && !visited.has(value)) {
       visited.add(value);
@@ -1514,14 +1016,12 @@ function dropUnusedRetiredProviders(config) {
     }
   };
   for (const [key, value] of Object.entries(config)) {
-    if (!["rules", "proxy-groups", "rule-providers"].includes(key)) inspect(value);
+    if (!["rules", "proxy-groups"].includes(key)) inspect(value);
   }
-  for (const [name, definition] of Object.entries(providers)) if (!names.includes(name)) inspect(definition);
-  // 只移除原订阅已不再使用的旧规则集。
-  config["rule-providers"] = Object.fromEntries(Object.entries(providers).filter(([name]) => !names.includes(name) || used.has(name)));
+  return used;
 }
 
-function ruleProviderRegistry(config, groupNames) {
+function ruleProviderRegistry(config, groupNames, used = new Set()) {
   const providers = { ...(asRecord(config["rule-providers"])) };
   const occupiedNames = new Map(Object.keys(providers).map((name) => [name.toLowerCase(), name]));
   const paths = [
@@ -1536,7 +1036,12 @@ function ruleProviderRegistry(config, groupNames) {
       const name = suffix === 1 ? base : base + "-" + suffix;
       const desired = providerDefinition(name, definition, groupNames);
       const occupied = occupiedNames.get(name);
+      // 不把订阅里尚未绑定的 DNS 或子规则名称悄悄指向本项目。
+      if (!occupied && used.has(name)) continue;
       if (occupied && (occupied !== name || !sameProvider(providers[occupied], desired))) continue;
+      // 若 DNS 或子规则依赖原有的下载代理或备用内容，保留原定义，另建分流规则集。
+      if (occupied && used.has(name) && (providers[occupied].proxy !== desired.proxy ||
+          Object.prototype.hasOwnProperty.call(providers[occupied], "payload"))) continue;
       const cachePath = cachePathKey(desired.path);
       // 无法确定工作目录时，完整路径和相对路径结尾相同也视为冲突。
       if (cachePath && paths.some(([owner, used]) =>
@@ -1557,12 +1062,9 @@ function ruleProviderRegistry(config, groupNames) {
 function providerDefinition(name, definition, groupNames = new Map()) {
   if (definition.type === "http") {
     // 部分规则集已更换来源或缩小范围。分开存放缓存，避免启动时读回旧名单。
-    const {legacyUrl, ...provider} = definition;
-    const base = providerBase(name);
-    const directory = base === AI_DOMAIN_PROVIDER ? "./providers/ai-v3.0/"
-      : base === AI_CONTEXT_PROVIDER || base === "next-rules-v2-crypto" ? "./providers/verified-v3.0/"
-      : legacyUrl ? "./providers/verified/" : "./providers/";
-    return { ...provider, proxy: groupNames.get(provider.proxy) || provider.proxy, path: directory + name + "." + provider.format };
+    const provider = definition;
+    const directory = "./providers/next-rules/";
+    return { ...provider, proxy: groupNames.get(provider.proxy) || provider.proxy, path: directory + name.slice("next-rules-".length) + (provider.format === "text" ? ".txt" : ".yaml") };
   }
   return { ...definition, payload: [...definition.payload] };
 }
@@ -1623,7 +1125,11 @@ function ruleTokens(condition, providerNames) {
 }
 
 function matcher(conditions, providerNames) {
-  return "AND,(" + conditions.map(condition => "(" + ruleTokens(condition, providerNames).join(",") + ")").join(",") + ")";
+  return "AND,(" + conditions.map(condition => {
+    const invert = condition.startsWith("NOT,");
+    const row = ruleTokens(invert ? condition.slice(4) : condition, providerNames).join(",");
+    return invert ? "(NOT,((" + row + ")))" : "(" + row + ")";
+  }).join(",") + ")";
 }
 
 function renderRules(providerNames, groupNames) {
@@ -1659,7 +1165,7 @@ function remoteFragment() {
 // Clash Verge Rev 从这里应用本地脚本，保留节点和网络设置，替换分流规则。
 function main(config) {
   if (!config || typeof config !== "object" || Array.isArray(config)) return config;
-  dropUnusedRetiredProviders(config);
+  const used = referencedProviders(config);
   const inlineNodes = Array.isArray(config.proxies)
     ? config.proxies.filter((node) => (
       node && typeof node.name === "string" &&
@@ -1670,7 +1176,7 @@ function main(config) {
   const providerNames = Object.keys(asRecord(config["proxy-providers"]));
   const retained = retainSubscriptionGroups(config, asRecord(config["rule-providers"]));
   const groupNames = allocateGroupNames(config, retained);
-  const registry = ruleProviderRegistry(config, groupNames);
+  const registry = ruleProviderRegistry(config, groupNames, used);
   for (const [name, definition] of Object.entries(POLICY.providers)) registry.add(name, definition);
 
   config["proxy-groups"] = [...buildGroups(groupNames, inlineNodes, providerNames), ...retained];

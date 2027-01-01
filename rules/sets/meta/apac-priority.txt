@@ -1,0 +1,15 @@
++.bilibili.tv
++.biliintl.com
++.dreamcast.hk
++.iq.com
++.nico
++.nico.ms
++.nicochannel.jp
++.nicodic.jp
++.nicomanga.jp
++.niconico.com
++.nicoseiga.jp
++.nicovideo.jp
++.nimg.jp
++.simg.jp
+upos-hz-mirrorakam.akamaized.net

@@ -1,0 +1,7 @@
+# 按进程补充识别软件，已匹配的国内连接不受影响
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "PROCESS-NAME-WILDCARD,*Discord*"
+  - "PROCESS-NAME-WILDCARD,*Steam*"
+  - "PROCESS-NAME-WILDCARD,*EpicGames*"
+  - "PROCESS-NAME-WILDCARD,*WhatsApp*"

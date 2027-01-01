@@ -19,10 +19,8 @@ if not match:
 version = match[1].decode()
 if not templates["js"].startswith(f"// Next-Rules {version} ".encode()):
     raise ValueError("The committed YAML and JS have different versions")
-for folder in ("v2", "rules"):
-    for extension, contents in templates.items():
-        if git("show", f"{commit}:{folder}/next-rules.{extension}") != contents:
-            raise ValueError(f"Compatibility entry differs: {folder}/next-rules.{extension}")
+if version!="3.1" or git("ls-tree","-r","--name-only",commit,"v2","rules/next-rules.yaml","rules/next-rules.js"):
+    raise ValueError("Unexpected release version or stale entry points")
 
 destination = root / ".cache/release"
 destination.mkdir(parents=True, exist_ok=True)

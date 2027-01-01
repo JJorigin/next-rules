@@ -18,12 +18,12 @@ const exe = path.join(resources, binary.file);
 assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'), binary.sha256);
 const home = fs.mkdtempSync(path.join(root, '.cache/run-' + variant + '-'));
 const harness = require('./harness.cjs')({flavor: variant === 'flclash' ? 'flclash' : 'verge', home, exe});
-const {host, bind, reserve, close, wait, closers, udpServer, sendDatagram, fakeOutbound, requestThrough} = harness;
+const {host, bind, close, wait, closers, udpServer, sendDatagram, fakeOutbound, requestThrough} = harness;
 const normalize = value => JSON.parse(JSON.stringify(value));
-const group = require('../tools/v2-policy.cjs').group;
+const group = require('../tools/policy.cjs').group;
 const sourceCache = require('../tools/provider-data.cjs');
 const ctx = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(root, 'v2/next-rules.js'), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'next-rules.js'), 'utf8'), ctx);
 const panelFile = path.join(home, 'panel.json');
 const merger = process.env.NEXT_RULES_MERGER || path.join(root, '.cache/panel-merge.exe');
 execFileSync(merger, [path.join(root, '.cache/fragment.json'), panelFile], {windowsHide: true});
@@ -101,13 +101,27 @@ async function run() {
   const healthPort = await bind(health, 'listen');
   closers.push(() => close(health));
   const tcpInlets = {}, udpInlets = {}, tunnels = [];
+  // Keep every inlet bound until the core takes over. Asking Windows for an
+  // ephemeral port and immediately releasing it can reuse one within a batch.
+  const held = new Set();
+  async function inlet(socket, method) {
+    const port = await bind(socket, method);
+    held.add(socket);
+    return port;
+  }
+  async function releaseInlets() {
+    const pending = Array.from(held);
+    held.clear();
+    await Promise.all(pending.map(close));
+  }
+  closers.push(releaseInlets);
   function address(value, port) { return (net.isIP(value) === 6 ? '[' + value + ']' : value) + ':' + port; }
   for (const [key, value] of Object.entries(ips)) {
-    const port = await reserve(() => net.createServer(), 'listen');
+    const port = await inlet(net.createServer(), 'listen');
     tcpInlets[key] = port;
     tunnels.push({network: ['tcp'], address: host + ':' + port, target: address(value, 80)});
   }
-  const voice = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/openai-voice.json'), 'utf8'));
+  const voice = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/sources/ai/openai-voice.json'), 'utf8'));
   const voiceAddresses = [];
   function collect(value) {
     if (Array.isArray(value)) return value.forEach(collect);
@@ -120,7 +134,7 @@ async function run() {
   const ipCases = {voiceFirst: voiceAddresses[0], voiceLast: voiceAddresses.at(-1), voiceMiddle: voiceAddresses[Math.floor(voiceAddresses.length / 2)], telegram: '149.154.160.1', google: '74.125.250.129'};
   const tcpOwner = key => key.startsWith('voice') ? 'default' : key;
   for (const [key, value] of Object.entries(ipCases)) {
-    const port = await reserve(() => net.createServer(), 'listen');
+    const port = await inlet(net.createServer(), 'listen');
     tcpInlets[key] = port;
     tunnels.push({network: ['tcp'], address: host + ':' + port, target: address(value, 80)});
   }
@@ -133,11 +147,11 @@ async function run() {
     ...Object.fromEntries(Object.entries(ipCases).map(([key, value]) => [value, key.startsWith('voice') ? ['ai', 3478] : [key, 443]]))
   };
   for (const [target, [, targetPort]] of Object.entries(udpTargets)) {
-    const port = await reserve(udpServer, 'bind');
+    const port = await inlet(udpServer(), 'bind');
     udpInlets[target] = port;
     tunnels.push({network: ['udp'], address: host + ':' + port, target: address(target, targetPort)});
   }
-  const unrelatedVoicePort = await reserve(udpServer, 'bind');
+  const unrelatedVoicePort = await inlet(udpServer(), 'bind');
   udpInlets['voice-other-port'] = unrelatedVoicePort;
   tunnels.push({network: ['udp'], address: host + ':' + unrelatedVoicePort, target: address(ipCases.voiceFirst, 9999)});
   const processExecutables = {};
@@ -183,7 +197,7 @@ async function run() {
       provider.path = path.join(home, name + '.' + provider.format);
       if (provider.format === 'mrs') fs.copyFileSync(path.join(resources, 'telegram.mrs'), provider.path);
       else {
-        const entry = sourceCache.providers[name.replace('next-rules-v2-', '')];
+        const entry = sourceCache.providers[name.replace('next-rules-', '')];
         assert.ok(entry, 'missing snapshot');
         fs.writeFileSync(provider.path, provider.format === 'text' ? entry.payload.join('\n') + '\n' : 'payload:\n' + entry.payload.map(row => '  - ' + JSON.stringify(row)).join('\n') + '\n');
       }
@@ -195,11 +209,26 @@ async function run() {
     for (const key of labels.filter(key => !['youtube', 'apac', 'direct'].includes(key))) await controller.select(group[key], nodeName(key));
     await controller.select(group.mediaAsia, nodeName('apac'));
   }
-  async function datagram(target) {
-    const marker = randomBytes(16);
-    await sendDatagram(udpInlets[target], marker);
-    await wait(180);
-    return labels.filter(label => mocks[label].packets.has(marker.toString('hex')));
+  // Send each marker exactly once. Keep observing every mock, including
+  // DIRECT, until the last packet has also had time to arrive under load.
+  async function probeUDP(source, reject) {
+    const probes = Object.entries(udpTargets).map(([target, [expected]]) => ({
+      target, expected: reject ? [] : [expected],
+      description: (reject ? 'unsupported UDP must reject ' : 'UDP ') + target
+    }));
+    if (!reject) probes.push({target: 'voice-other-port', expected: ['default'],
+      description: 'an unrelated UDP port does not use the voice route'});
+    for (const probe of probes) {
+      const marker = randomBytes(16);
+      probe.id = marker.toString('hex');
+      await sendDatagram(udpInlets[probe.target], marker);
+      await wait(180);
+    }
+    await wait(1000);
+    for (const probe of probes) {
+      const received = labels.filter(label => mocks[label].packets.has(probe.id));
+      check(received, probe.expected, source + ': ' + probe.description);
+    }
   }
   async function ruleStates() {
     if (controller.api) return (await controller.api('/providers/rules')).json().providers;
@@ -211,17 +240,19 @@ async function run() {
       // An HTTP fallback can be non-empty before the file has finished loading.
       const ready = Object.entries(sourceCache.providers).every(([id, item]) =>
         !item.payload.length || skip.includes(id) ||
-        loaded['next-rules-v2-' + id]?.ruleCount === item.payload.length);
-      if (ready && loaded['next-rules-v2-telegram-ip']?.ruleCount > 0) return loaded;
+        loaded['next-rules-' + id]?.ruleCount === item.payload.length);
+      if (ready && loaded['next-rules-telegram-ip']?.ruleCount > 0) return loaded;
       await wait(50);
     }
     throw Error('file rule providers did not finish loading');
   }
   for (const source of (testV3 ? ['mmwx'] : ['panel', 'js'])) {
-    await controller.setup(profile(source));
+    const initial = profile(source);
+    await releaseInlets();
+    await controller.setup(initial);
     const loaded = await loadedFileRules();
     for (const [id, entry] of Object.entries(sourceCache.providers)) {
-      if (entry.payload.length) check(loaded['next-rules-v2-' + id].ruleCount, entry.payload.length, source + ': all source rows parsed ' + id);
+      if (entry.payload.length) check(loaded['next-rules-' + id].ruleCount, entry.payload.length, source + ': all source rows parsed ' + id);
     }
     const state = await controller.all();
     for(const [key,name]of Object.entries(group))if(key!=='ads'){
@@ -239,15 +270,21 @@ async function run() {
     check(await controller.get(group.youtube), group.google, 'YouTube follows Google by default');
     const tests = {...require('./media-cases.cjs'),
       'grokusercontent.com': 'ai', 'spacexsi.com': 'ai', 'www.ku6.com': 'direct',
-      'aicoinstorge.com': 'crypto', 'www.aicoin.com': 'crypto', 'solscan.io': 'crypto',
+      'aicoinstorge.com': 'crypto', 'www.aicoin.com': 'crypto',
+      'hses2.akamaized.net':'apac','ewcdn42.nowe.com':'apac',
+      'productionresultssa5.blob.core.windows.net':'microsoft',
+      '123vod-adaptive.akamaized.net':'media',
+      'chatgpt-async-webps-prod-abc-123.webpubsub.azure.com':'ai',
+      'apiproxy-device-prod-nlb-example.amazonaws.com':'media',
+      'a-mihayo.akamaized.net':'direct',  'solscan.io': 'crypto',
       'dydx.trade': 'crypto', 'www.tradingview.com': 'default', 'api.gateio.ws': 'crypto',
       'lh3.googleusercontent.com': 'google', 'js.stripe.com': 'default', 'lovart.ai': 'ai',
       'store.steampowered.com': 'software','discord.com':'software', 'cdn.discordapp.com':'software','www.epicgames.com':'software','wa.me':'software','www.artstation.com':'default',
-      'www.whatsapp.com':'software','www.epicgames.com':'software', 'www.tiktok.com': 'default',
+      'discord.gift':'software','steamdeck.com':'software', 'www.whatsapp.com':'software', 'www.tiktok.com': 'default',
       'www.deepseek.com': 'direct', 'www.doubao.com': 'direct', 'www.kimi.com': 'direct',
       'www.trae.cn': 'direct', 'www.trae.ai': 'ai',
       'api.openai.com': 'ai', 'api.anthropic.com': 'ai', 'storage.googleapis.com': 'google',
-      'www.msn.cn': 'direct', 'api.msn.com': 'microsoft', 'assets.msn.com': 'microsoft',
+      'www.kimi.ai':'direct', 'www.qwen.ai':'direct','www.msn.cn': 'direct', 'api.msn.com': 'microsoft', 'assets.msn.com': 'microsoft',
       'img-s-msn-com.akamaized.net': 'microsoft', 'challenges.cloudflare.com': 'default',
       'in.appcenter.ms': 'microsoft', 'www.microsoft.com.cn': 'direct', 'lf3-static.bytednsdoc.com': 'direct',
       'odc.officeapps.live.com': 'microsoft', 'login.microsoftonline.com': 'microsoft',
@@ -260,6 +297,10 @@ async function run() {
       'sentry-domestic.audit.iana.org': 'default', 'domestic-probe.audit.iana.org': 'default',
       'audit-unknown.iana.org': 'default',
       'ad.qq.com': 'blocked', 'sdk.e.qq.com': 'blocked', 'ad.mi.com': 'blocked', 'ad.xiaomi.com': 'blocked'};
+    for(const prefix of sourceCache.providers['claude-inbound'].payload) {
+      const ip = prefix.split('/')[0];
+      tests[ip.includes(':') ? '[' + ip + ']' : ip] = 'ai';
+    }
     const tcp = {};
     for (const [target, expected] of Object.entries(tests)) {
       tcp[target] = await requestThrough(mixedPort, target);
@@ -303,10 +344,9 @@ async function run() {
         processResults[name + '/' + target] = result;
       }
     }
-    for (const [target, [expected]] of Object.entries(udpTargets)) check(await datagram(target), [expected], source + ': UDP ' + target);
-    check(await datagram('voice-other-port'), ['default'], source + ': an unrelated UDP port does not use the voice route');
+    await probeUDP(source, false);
     for (const name of [group.ai, group.google, group.youtube, group.media, group.mediaAsia, group.telegram, group.default]) await controller.select(name, 'TCP-only');
-    for (const target of Object.keys(udpTargets)) check(await datagram(target), [], source + ': unsupported UDP must reject ' + target);
+    await probeUDP(source, true);
     for (const mode of testV3 ? [true,'metadata'] : [true]) {
       await controller.setup(profile(source, mode));
       const empty = await controller.all();
@@ -321,20 +361,158 @@ async function run() {
         check(empty[group.default].all, [group.auto], source + ': empty default');
       }
     }
-    // Native domain classification keeps recognized AI on its scene when the precise view is unavailable.
+    // A failed CN download with no cache must not give the AI group a domestic app.
+    for (const lost of ['meta-cn','extra-cn']) {
+      const cfg=profile(source);
+      Object.assign(cfg['rule-providers']['next-rules-'+lost],{
+        type:'http',url:'http://'+host+':'+healthPort+'/unavailable',proxy:group.default,
+        path:path.join(home,'missing-'+source+'-'+lost+'.txt')
+      });
+      await controller.setup(cfg);
+      const rules=await loadedFileRules([lost]);
+      check(rules['next-rules-'+lost].ruleCount,0,source+': no cached '+lost);
+      await selectAll();
+      await controller.select(group.youtube, nodeName('youtube')); // independent exit for the outage test
+      for (const d of ['www.baidu.com','www.qq.com','www.jd.com','www.taobao.com','www.deepseek.com',
+                       'www.doubao.com','www.kimi.ai','www.moonshot.ai','www.qwen.ai','www.qwenlm.ai',
+                       'www.minimax.io','www.iqiyi.com','www.microsoft.com.cn','www.ggpht.cn','www.msn.cn']) {
+        check(await requestThrough(mixedPort,d),'direct',source+': domestic entry missing '+lost+' '+d);
+      }
+      for (const [d,expected] of [['www.youtube.com','youtube'],['accounts.google.com','google'],
+            ['www.chatgpt.com','ai'],['www.qoder.com','ai'],['lovart.ai','ai'],['www.iq.com','apac']]) {
+        check(await requestThrough(mixedPort,d),expected,source+': foreign entry missing '+lost+' '+d);
+      }
+    }
+    // An independent MetaCubeX view can corroborate AI while the primary is unavailable.
     const partial = profile(source);
-    const missingView = partial['rule-providers']['next-rules-v2-ai-domain'];
+    const missingView = partial['rule-providers']['next-rules-ai-domain'];
     missingView.type = 'http';missingView.url = 'http://' + host + ':' + healthPort + '/unavailable';
     missingView.proxy = group.default;missingView.path = path.join(home, 'partial-' + source + '-ai-domain.yaml');
     await controller.setup(partial);
     const partialState = await loadedFileRules(['ai-domain']);
-    check(partialState['next-rules-v2-ai-domain'].ruleCount, missingView.payload.length, source + ': startup AI rules');
+    check(partialState['next-rules-ai-domain'].ruleCount, 0, source + ': startup AI rules');
     await selectAll();
     for (const target of ['auditcn.chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'www.baidu.com', 'www.deepseek.com', 'www.kimi.com', 'auditcn.kimi.ai', 'auditcn.moonshot.ai']) {
-      check(await requestThrough(mixedPort, target), ['www.baidu.com','www.deepseek.com','www.kimi.com','auditcn.kimi.ai','auditcn.moonshot.ai'].includes(target) ? 'direct' : 'ai', source + ': native fallback with missing precise view ' + target);
+      check(await requestThrough(mixedPort, target), ['www.baidu.com','www.deepseek.com','www.kimi.com','auditcn.kimi.ai','auditcn.moonshot.ai'].includes(target) ? 'direct' : 'ai', source + ': verified match with missing precise view ' + target);
+    }
+    for (const target of ["firefly.adobe.com","www.qoder.com","lovart.ai","anthropic.com.cn"]){
+      for(const exit of [await requestThrough(mixedPort,target), await requestAt(tcpInlets.cn,target)])
+        check(["ai","blocked"].includes(exit),true,source+": missed primary cannot send protected AI to a different exit "+target);
+    }
+    const misses = {};
+    if (["verge260","1.19.36"].includes(variant)) {
+      const probes = [...new Set(sourceCache.providers["ai-domain"].payload.flatMap(r=>{
+        const [kind,host]=r.split(",");
+        return kind==="DOMAIN" ? [host] : [host,"nrtest."+host];
+      }))];
+      for(let i=0;i<probes.length;i+=6) await Promise.all(probes.slice(i,i+6).map(async host=>{
+        const exits = [await requestThrough(mixedPort,host),await requestAt(tcpInlets.cn,host)];
+        for (const value of exits)
+          check(["ai","blocked"].includes(value),true,source+": AI loss must not reach another exit");
+        const pair=exits.join("/");
+        misses[pair]=(misses[pair]||0)+1;
+      }));
+    }
+    // On either lost safety file, a failure of the primary must not route protected
+    // services through DIRECT. A surviving safety file still permits ordinary traffic.
+    if (source === 'panel' && ["verge260","1.19.36"].includes(variant)) {
+      for (const missing of [["ai-domain","ai-stop"], ["ai-domain","ai-check"],
+                             ["ai-stop","ai-check"]]) {
+        const cfg=profile(source);
+        for(const id of missing) Object.assign(cfg['rule-providers']['next-rules-'+id], {
+          type:'http',url:'http://'+host+':'+healthPort+'/unavailable',proxy:group.default,
+          path:path.join(home,'missing-'+id+'.yaml')
+        });
+        await controller.setup(cfg);
+        const state=await loadedFileRules(missing);
+        for (const id of missing) check(state['next-rules-'+id].ruleCount,0,'absent '+id);
+        await selectAll();
+        const hasMain=missing.includes('ai-domain')===false;
+        for (const h of ['www.qoder.com','firefly.adobe.com','lovart.ai','anthropic.com.cn','copilot.microsoft.com']) {
+          for(const exit of [await requestThrough(mixedPort,h),await requestAt(tcpInlets.cn,h)])
+            check((hasMain?['ai']:['ai','blocked']).includes(exit),true,'AI double loss must not leak');
+        }
+        for(const h of ['www.baidu.com','www.kimi.com','www.deepseek.com'])
+          check(await requestThrough(mixedPort,h),'direct','domestic routes must survive protection list outages');
+      }
+    }
+    if (source === 'panel' && ['verge260','1.19.36'].includes(variant)) {
+      const six=['ai-domain','ai-check','ai-stop','meta-apac-priority','crypto-priority','priority-guard'];
+      for (const missing of [six,[...six,'meta-cn','extra-ai-native','meta-ai-native','meta-ai']]) {
+        const cfg=profile(source);
+        for (const id of missing) Object.assign(cfg['rule-providers']['next-rules-'+id],{
+          type:'http',url:'http://'+host+':'+healthPort+'/unavailable',proxy:group.default,
+          path:path.join(home,'failed-'+missing.length+'-'+id+'.yaml')
+        });
+        await controller.setup(cfg);
+        const state=await loadedFileRules(missing);
+        for(const id of missing)check(state['next-rules-'+id].ruleCount,0,'absent '+id);
+        await selectAll();
+        const routes=new Map();
+        for(const row of sourceCache.providers['ai-domain'].payload){
+          const [kind,target]=row.split(',');
+          routes.set(target,'ai');
+          if(kind==='DOMAIN-SUFFIX')routes.set('nrtest.'+target,'ai');
+        }
+        for(const id of ['iq.com','dreamcast.hk','biliintl.com'])routes.set(id,'apac');
+        routes.set('aicoinstorge.com','crypto');
+        for(const id of ['www.baidu.com','www.iqiyi.com','www.bilibili.com','www.kimi.com','rh-images.xiaoyaoyou.com','xiaoyaoyou.com','x.rh-hk-images.xiaoyaoyou.com'])routes.set(id,'direct');
+        const rows=[...routes];
+        for(let i=0;i<rows.length;i+=6)await Promise.all(rows.slice(i,i+6).map(async ([id,want])=>{
+          check(await requestThrough(mixedPort,id),want,missing.length+' lost, domain '+id);
+          check(await requestAt(tcpInlets.cn,id),want,missing.length+' lost, known CN address '+id);
+        }));
+      }
+    }
+    // A stale response must not override a newer positive match. Repeat each
+    // request with only a hostname and with the same hostname over a CN address.
+    if (source === 'panel' && ['verge260','1.19.36'].includes(variant)) {
+      const primary='ai-domain', stop='ai-stop', checkList='ai-check';
+      const hostName='new-single-feed.audit.iana.org';
+      const permutations=[
+        [[primary,stop,checkList], [], 'ai'],
+        [[primary], [], 'ai'],
+        [[stop], [], 'blocked'],
+        [[checkList], [], 'blocked'],
+        [[stop], [primary], 'blocked'],
+        [[checkList], [primary,stop], 'blocked'],
+        [[primary], [stop,checkList], 'ai'],
+        [[stop,checkList], [primary], 'blocked'],
+        [['meta-ai'], [], 'ai']
+      ];
+      for (const [updates,losses,expected] of permutations) {
+        const cfg=profile(source);
+        for (const id of updates) {
+          const p=cfg['rule-providers']['next-rules-'+id];
+          fs.appendFileSync(p.path,p.format==='text'?'+.'+hostName+'\n':'  - "DOMAIN-SUFFIX,'+hostName+'"\n');
+        }
+        for (const id of losses) {
+          Object.assign(cfg['rule-providers']['next-rules-'+id], {
+            type:'http', url:'http://'+host+':'+healthPort+'/unavailable',proxy:group.default,
+            path:path.join(home,'mixed-absent-'+id+'.yaml')
+          });
+        }
+        await controller.setup(cfg);
+        const status=await loadedFileRules(losses.concat(updates));
+        for(const id of losses) check(status['next-rules-'+id].ruleCount,0,'missing '+id);
+        for(const id of updates)
+          check(status['next-rules-'+id].ruleCount,sourceCache.providers[id].payload.length+1,'updated '+id);
+        await selectAll();
+        await controller.select(group.youtube,nodeName('youtube'));
+        for (const [target,route] of [[hostName,expected],['www.baidu.com','direct'],['www.kimi.ai','direct'],
+                                       ['www.qwen.ai','direct'],['accounts.google.com','google'],['www.youtube.com','youtube'],['google.ai','ai']]) {
+          const actual=[await requestThrough(mixedPort,target),await requestAt(tcpInlets.cn,target)];
+          check(actual,[route,route],'mixed independent snapshots '+updates.join('/')+' '+target);
+        }
+        check(await requestAt(tcpInlets.cn,'unlisted-domestic.audit.iana.org'),'direct','unknown at known domestic IP');
+      }
     }
     // No valid cache or first download is available.
     const cold = profile(source);
+    // When every remote file is absent even the local classification is unavailable.
+    // Only the harness readiness socket has a dedicated probe rule. No test target uses this port.
+    assert.ok(healthPort>1024 && ![3478,19302,9999].includes(healthPort));
+    cold.rules.unshift('AND,((IP-CIDR,'+host+'/32,no-resolve),(DST-PORT,'+healthPort+')),DIRECT');
     for (const [name, provider] of Object.entries(cold['rule-providers'])) {
       if (provider.type !== 'file') continue;
       provider.type = 'http'; provider.url = 'http://' + host + ':' + healthPort + '/unavailable';
@@ -345,31 +523,43 @@ async function run() {
     await selectAll();
     const unavailable = await ruleStates();
     for (const id of Object.keys(sourceCache.providers).filter(id => sourceCache.providers[id].payload.length)) {
-      check(unavailable['next-rules-v2-' + id].ruleCount, cold['rule-providers']['next-rules-v2-' + id].payload?.length || 0, source + ': verified first-download fallback ' + id);
+      check(unavailable['next-rules-' + id].ruleCount, cold['rule-providers']['next-rules-' + id].payload?.length || 0, source + ': verified first-download fallback ' + id);
     }
-    for (const prefix of require('../v2/data/cn-conflicts.json')) {
-      const addr = prefix.split('/')[0];
-      check(await requestThrough(mixedPort,addr.includes(':')?'['+addr+']':addr),'direct',source + ': cold CN address overlap');
+    // Without any data, the only possible outcome is rejection, including for unknown targets.
+    const degraded={};
+    for (const target of ["chatgpt.com","gemini.google.com","copilot.microsoft.com","api.binance.com",
+      "www.linetv.tw","www.baidu.com","www.qwen.ai","www.kimi.ai","www.trae.cn","aicoinstorge.com",
+      "www.viu.com","www.youtube.com","www.channel4.com","www.crunchyroll.com","audit-unknown.iana.org",
+      "grokusercontent.com","spacexsi.com","lovart.ai","nrtest.lovart.ai","grok.com","www.qoder.com","api.x.ai",
+      "openrouter.ai","www.trae.ai","trae-api-sg.mchost.guru","anthropic.com.cn"]) {
+      const hits = [await requestThrough(mixedPort,target), await requestAt(tcpInlets.cn,target)];
+      check(hits,["blocked","blocked"],source+": no rules must never fall through "+target);
+      degraded[target] = hits;
     }
-    check(await requestThrough(mixedPort, 'www.baidu.com'), 'direct', source + ': known domestic domain after failed downloads');
-    check(await requestAt(tcpInlets.cn, 'domestic-probe.audit.iana.org'), 'direct', source + ': known domestic IP after failed downloads');
-    check(await requestThrough(mixedPort, 'domestic-probe.audit.iana.org'), 'default', source + ': domain-only fallback after failed downloads');
-    check(await requestAt(tcpInlets.telegram, ips.foreign), 'telegram', source + ': cold start Telegram GeoIP backup');
-    for (const target of ['grokusercontent.com','spacexsi.com']) {
-      check(await requestThrough(mixedPort,target),'ai',source + ': AI resources without downloads');
+    for(const target of ["cn","telegram","google"])
+      check(await requestAt(tcpInlets[target],ips.foreign),"blocked",source+": offline known address");
+    for(const prefix of require("../data/state/cn-conflicts.json")){
+      const addr = prefix.split("/")[0];
+      check(await requestThrough(mixedPort,addr.includes(":")?"["+addr+"]":addr),"blocked",source+": offline CN overlap");
     }
-    for (const [target,expected] of Object.entries({
-      'www.linetv.tw':'apac','www.channel4.com':'media','www.crunchyroll.com':'media',
-      'lovart.ai':'ai','nrtest.lovart.ai':'ai',
-      'grok.com':'ai','www.qoder.com':'ai','api.x.ai':'ai','openrouter.ai':'ai',
-      'www.trae.ai':'ai','trae-api-sg.mchost.guru':'ai','anthropic.com.cn':'ai',
-      'www.kimi.ai':'direct','www.qwen.ai':'direct','www.trae.cn':'direct'
-    })) {
-      check(await requestThrough(mixedPort,target),expected,source + ': cold ' + target);
-      check(await requestAt(tcpInlets.cn,target),expected,source + ': cold CN ' + target);
-    }
-    // A native rule counts only when a real core still chooses AI with no providers.
+    // Offline installation gate. Rehydrate every cached file from the verified release
+    // without changing the provider type, disabling user DNS, or using a real subscription.
     if (['1.19.35','1.19.36','verge260'].includes(variant) && source === 'panel') {
+      const manifest=require('../rules/manifest.json').files;
+      for (const [key,p] of Object.entries(cold['rule-providers'])) {
+        if (p.type!=='http') continue;
+        const meta=manifest[key.slice('next-rules-'.length)];
+        const data=fs.readFileSync(meta.path);
+        check(require('node:crypto').createHash('sha256').update(data).digest('hex'),meta.sha256,'verified cached file');
+        fs.writeFileSync(p.path,data);
+      }
+      await controller.setup(cold);
+      await loadedFileRules([]);
+      await selectAll();
+      for (const [host,wanted] of Object.entries({'www.linetv.tw':'apac','www.channel4.com':'media','www.crunchyroll.com':'media','www.bitmart.com':'crypto'})) {
+        check(await requestThrough(mixedPort,host),wanted,source + ': prefilled ' + host);
+        check(await requestAt(tcpInlets.cn,host),wanted,source + ': prefilled with known address ' + host);
+      }
       const rows = sourceCache.providers['ai-domain'].payload;
       const targets = rows.flatMap(row => {
         const [kind,host] = row.split(',');
@@ -377,18 +567,12 @@ async function run() {
       });
       for (let i=0;i<targets.length;i+=4) {
         await Promise.all(targets.slice(i,i+4).map(async host=>{
-          check(await requestThrough(mixedPort,host),'ai','AI cold domain '+host);
-          check(await requestAt(tcpInlets.cn,host),'ai','AI cold known address '+host);
+          check(await requestThrough(mixedPort,host),'ai','offline verified cache domain '+host);
+          check(await requestAt(tcpInlets.cn,host),'ai','offline verified cache with known address '+host);
         }));
       }
     }
-    const degraded = {};
-    for (const target of ['chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'api.binance.com', 'www.linetv.tw']) degraded[target] = await requestThrough(mixedPort, target);
-    check(degraded['chatgpt.com'], 'ai', source + ': native ChatGPT fallback after failed downloads');
-    check(degraded['gemini.google.com'], 'ai', source + ': native Gemini fallback after failed downloads');
-    check(degraded['copilot.microsoft.com'], 'ai', source + ': native Copilot fallback after failed downloads');
-    check(degraded['api.binance.com'], 'crypto', source + ': native crypto fallback after failed downloads');
-    observations.push({source, tcp, known, processResults, failedColdStart: {providersOffline: Object.keys(sourceCache.providers), classificationReady: false, observedRoutes: degraded}});
+    observations.push({source, tcp, known, processResults, primaryLoss: misses, failedColdStart: {providersOffline: Object.keys(sourceCache.providers), classificationReady: false, observedRoutes: degraded}});
   }
   if (testV3) return controller.version();
   const supplied = profile('js');

@@ -1,0 +1,465 @@
+{
+  "inputs": {
+    "data/media/channel4-domains.yaml": "5ba0ce361a3743af1582d1a21832c741a16a7f550d137e813eb80a73eaab2eaa",
+    "data/media/friday-domains.yaml": "1590c1558fdb48fe026244b9a9be10cea67d5abe33d4fa3695eddc44c4f75370",
+    "data/media/fubo-domains.yaml": "b1533350eb60d5aaf286d12790854567c0cb55c64f2abe1b192a46047e3eb56c",
+    "data/media/hulujp-domains.yaml": "5eafc4a10bad6bd3c8da525fe495034887270af9bc17a6fab921571c4e5c1803",
+    "data/media/itv-domains.yaml": "2e58a2c8c20a626021ac81df4fc97f16e8dd2678020883d81f1c27a3d81ecb82",
+    "data/media/linetv-domains.yaml": "c396837cf42de49cac82d79367feda2bce7f6503ba449292c1d1eb29acc62e64",
+    "data/meta/crypto.txt": "9803dddd5a6e6ad808832703f837a12a0562d092d5594021afb3a790bcadd1a6",
+    "data/meta/manifest.json": "cc69410699ec4cbaa009960527af2d4bf93fdc50d7d07c3306c7582edf4b9f9d",
+    "data/meta/members.json": "b5fad27e6678fabe0fc2488a5d5efff95a80c6a13b2cb92c644d614ef2646e77",
+    "data/meta/suffixes.json": "556f6b467b5eabd972d8fedf5e55249800490c0525e096f836d38dcd2590015f",
+    "data/sources/ai/claude-inbound.yaml": "f20bcc078040df2e8221ef5dc48a31a1c623d3fd6b31a84e19f6793e5dac52a7",
+    "data/sources/ai/openai-voice.json": "dc02a63459b8ecec042ce70e90a2470424103901cdae97b73cd2ec35e55dddcf",
+    "data/sources/ai/upstream-cn.yaml": "af7d372d7790579e1bc8cc2ab7e962c065bd5e253104a0a04babd0c236c8af5f",
+    "data/sources/ai/upstream-global.yaml": "e34e2d73bdd8cde6d90ba68ac4c7ac1017fecb98c8e17c82865f78ef005fc89c",
+    "data/sources/index.json": "cde50a81151f88008beab9047e51563f10cb609a49386e0e1b92d91d60682322",
+    "data/sources/media/channel4.yaml": "7160d5263a0223e6a65e0e0645d69b2854c63f531089745c358d7996e3aef1ad",
+    "data/sources/media/crunchyroll.txt": "e627a06e33126a0ca323137d5e77f106f3c0cc99cca439690062986243ae2bda",
+    "data/sources/media/friday.yaml": "77a7a12a8e8d448d6b067c2bc469096cabcbe276f62465bfb6c6f79637f0b5cc",
+    "data/sources/media/fubo.yaml": "749ef214c594dd74cdbf7f9ddcdcccf5cee126c02b90a6d38e0bc733ba3feea3",
+    "data/sources/media/hulujp.yaml": "121fa0f111cbe802c3f828d2e5b1477439947d780ac13bd3cfd9858cef1a0fe9",
+    "data/sources/media/itv.yaml": "1914c946a81781fc09f034c1d293b7c61f76cc26c9c6af443249b152e8d15c96",
+    "data/sources/media/linetv.yaml": "e85e152823cb484c027d1f93bd047d7adbd2bfa4220009604e2686de45627064",
+    "data/sources/source-cache.json": "ec9cc1d9bb5eb336408dde47a0682354015b3956fee57304e93ab89dc038a77d",
+    "data/sources/telegram/cidr.txt": "3ecd072cedf72eceee6961b18a51e37f905d5ce4a656a5d24cf5fea63e6ec651",
+    "data/state/claims.json": "2ad74eaa57bb4888a0bd97a0445ebb5558f48724445959aa8110eef887da593d",
+    "data/state/cn-conflicts.json": "5aed9415ba2dd52f19223cad11c35f8a9501f3fbbf581d1606b60785e7365b7e",
+    "data/state/history.json": "bb72f737fe565c6d404a7c40b9530a1defb76afbe7381d35004ec9f92714735d",
+    "data/state/pending.json": "af7ab08a96b9348cdeb8bae29e9a4375a74328fb8d59037b97246118751c0c1b",
+    "next-rules.js": "361806c117d464c72a51c4231109d422c8c1de3fc9aa15a37d633e298df6f7a1",
+    "next-rules.yaml": "fa30c4b3d98f4e990cc502fb2cd210747f21de518cb65ceb1c2f90c3b6a6dc1f",
+    "rules/manifest.json": "d09cd188e724cf3fea03804d4d9d178cc77e8d3cd2fcebd0f2318bb69b881ef0",
+    "rules/sets/ai/claude-inbound.yaml": "f20bcc078040df2e8221ef5dc48a31a1c623d3fd6b31a84e19f6793e5dac52a7",
+    "rules/sets/ai/context.yaml": "1280ad52bc77888f1cc90a354f6f7d13caa77507136d7a1cd078ce54489abd31",
+    "rules/sets/ai/domains-exact.yaml": "3c4acfd0fa8457bd88cd9d8e29d425a234738b8f4c1535ddb554a449ea4ef9a3",
+    "rules/sets/ai/domains-regex.yaml": "cb290ecec472e824c96adefbeb505dd2f97f56f9ddf09a92a71d818fd712aec5",
+    "rules/sets/ai/voice-ip.yaml": "1e4c110bc1fe025425e5b14d095e7e7b05b8c9ea4ceb1fdef65f6d23a0c282aa",
+    "rules/sets/crypto/exchanges.yaml": "186f0ff8c19f170faff0e060453bf38c67da6052ccceab5d3b76b8c5b3931539",
+    "rules/sets/media/channel4.yaml": "7160d5263a0223e6a65e0e0645d69b2854c63f531089745c358d7996e3aef1ad",
+    "rules/sets/media/crunchyroll.yaml": "cfbca43b91bfaf4437b683f4fc318b1cebb64895c094837a4cabf5c480f801fe",
+    "rules/sets/media/friday.yaml": "19bbd04020fcb37fcd847ee2e2407368cb57e322add9f278232a2c2e40f5dc81",
+    "rules/sets/media/fubo.yaml": "749ef214c594dd74cdbf7f9ddcdcccf5cee126c02b90a6d38e0bc733ba3feea3",
+    "rules/sets/media/hulujp.yaml": "121fa0f111cbe802c3f828d2e5b1477439947d780ac13bd3cfd9858cef1a0fe9",
+    "rules/sets/media/itv.yaml": "1914c946a81781fc09f034c1d293b7c61f76cc26c9c6af443249b152e8d15c96",
+    "rules/sets/media/linetv-domain.yaml": "7d57087b45ab7d9e5ce73657b45fb719f47d01323f520ad38824cd5d0ba8e96e",
+    "rules/sets/media/linetv.yaml": "1c67bbfa4e3762d91d60caf960b974e59cfdd7157c5ff32855f1f19f3dea3cdc",
+    "rules/sets/meta/ads.txt": "862f82cf49680c6514f98d5c30a6b7d4057da4e6800a52c77f8881016887749c",
+    "rules/sets/meta/ai-native.txt": "3c4e35b2403a48cdb825a2ab9eabb2ed9a426e9ae0fd8148c889a5b329b507e0",
+    "rules/sets/meta/ai.txt": "7349ecc71b47dadbfe96b91dd7f67073547874cc375d470ed387df5eb0e79f46",
+    "rules/sets/meta/apac-priority.txt": "8c9790ef9ce9ff687eb852d1679a69d8f25469a0b3980179ee447836bb7c0f19",
+    "rules/sets/meta/apple.txt": "4f64d1a496ce45f847f67d824611c5e75fdc8a644d403a54a3e707b2c4bb2e5b",
+    "rules/sets/meta/cn-ip.txt": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff",
+    "rules/sets/meta/cn-priority.txt": "7e40aa19cb01dbb63a72b20ca27fd78942a651c36001149971c911380360fdfb",
+    "rules/sets/meta/cn.txt": "582945f2995440154890eb9e8385f5fce63ce7326b9b87af472a6f560fad38ac",
+    "rules/sets/meta/google-ip.txt": "9896acd360e102dbf0beaf4b0f7ab6491cb9c531a2bb269ee6b319ea091e7de8",
+    "rules/sets/meta/google.txt": "5db95f3983caae5018d27386f922cdc810793b4fdfab7d477a6e0f658083595c",
+    "rules/sets/meta/media-apac.txt": "04a1c11998137a9971cda482da92ae82698187da8f59df16d55840b80c14ba5b",
+    "rules/sets/meta/media-global.txt": "3144c7de6d5ea6e14d4f4ec9b30571d4b9f3f1563accf764a8bf601eb4ccf9a1",
+    "rules/sets/meta/microsoft.txt": "51b21466e4f4a7ece6e29a2f840d10e3748cbe4b3ab5aa59ced36476160ff14f",
+    "rules/sets/meta/netflix-ip.txt": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779",
+    "rules/sets/meta/software.txt": "0829443bd27dcd8cdd7db5b45ee61e1472b1b5be7bb403b578a5f0262e0c6b81",
+    "rules/sets/meta/stun.txt": "c9f0bbc11a74d6e86aef3b22db092a493b49c9f178f6924954ee86b90df09a2c",
+    "rules/sets/meta/telegram-ip.txt": "57c01478a9012450194b43f4c6687b43e61c49e8fe6864db893f625dc1736b32",
+    "rules/sets/meta/telegram-service-ip.txt": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961",
+    "rules/sets/meta/telegram.txt": "55ea80be8348a049102558c950cb2187962d4a7570c67a226ec6d38a6a801ec3",
+    "rules/sets/meta/youtube.txt": "4b0981a3d237918563538434a9f73d978a2dca5c6d72768c92af054ccc3a7ef8",
+    "rules/sets/policy/ai-check.yaml": "49215eeaa216d10d077d6c43a35f720b7cb6c9117ceccbc1d7ab8a960ab1d11f",
+    "rules/sets/policy/ai-stop.yaml": "fe83d77ec63c619472d0f7deb3ee6147f316699496ea3899294467ea896d6b35",
+    "rules/sets/policy/crypto-late.yaml": "a0acc142d37aa439e4e1d3c6683e9231611a5838775e172082f4b6ae958895b1",
+    "rules/sets/policy/crypto-priority.yaml": "a8be8b0f51b7306bbe4af473d5de63ebe58148b8cee6e3ecd97d264f0450fcd3",
+    "rules/sets/policy/default-traffic.yaml": "6a29d0df3278dcfefe06ef9b4c683fbee317b7c851b98d31703ce528b16b41ee",
+    "rules/sets/policy/extra-ads.yaml": "f7efd42bf5fcdab272c3c52cd543a83c4fa53e8630d3529bbd20d063896d47fa",
+    "rules/sets/policy/extra-ai-native.yaml": "831556c0c7ba1bbd42778603537266d4e3b802a536d346139293bbf645be2dc5",
+    "rules/sets/policy/extra-cn.yaml": "9ba89405e4f085ec48b62311a6d3a3377d86ccc135573dcbf7613e3dda30ef7d",
+    "rules/sets/policy/extra-google.yaml": "85579702588bd2c8f224c84bde49c2af9b9e2d781f9152a326d9599df85b2b6c",
+    "rules/sets/policy/extra-media-apac.yaml": "50046b190c7711cf98778212131a5fa490b58d84dc36bdf4af62d4f563e98f22",
+    "rules/sets/policy/extra-media-global.yaml": "7cc4a5d020f8a4cc3380be1d266f458a29e15eb29dc40f5406d6d51a65361f7b",
+    "rules/sets/policy/extra-microsoft.yaml": "61513eda8692ba985e88313e6d6b084fb5dea456d4e799895dc2321eebfe5e52",
+    "rules/sets/policy/local-host.yaml": "371317dd54f977c7edf858d5d188a3ccea2f5583b01aaf94ec77acc4db2df625",
+    "rules/sets/policy/local-ip.yaml": "e0a9cd270bf4d46e45ebe4c9b8edbfafca8094a249fd074b86b574e0c5756848",
+    "rules/sets/policy/priority-guard.yaml": "99b56bf5e65f057e2e2aad8bf1adf634775100ba988add929f5584d672ab7545",
+    "rules/sets/policy/software.yaml": "4637c7ec55d8d6a2402441078e811d28cecf2464569d06e35a7ae1f214c1ec00",
+    "rules/sets/policy/stun-pattern.yaml": "7f460af5f7d0402669bf09b1d59990b47a5d271fe402aa6ae51609e675b5d5fd",
+    "rules/sets/policy/voice-port.yaml": "621fad560a328c25315be779501f1270a88c78958562032b7fed6225f8bcaf48"
+  },
+  "schema": 2,
+  "sampled_at": "2027-01-01T07:41:27+00:00",
+  "checked_at": null,
+  "sources": {
+    "ai": {
+      "state": "quarantined:14",
+      "last_success": "2027-01-01T07:41:27+00:00",
+      "since": "2026-12-31T15:15:53+00:00"
+    },
+    "ai-cn": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "claude": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-channel4": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-crunchyroll": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-friday": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-fubo": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-hulujp": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-itv": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "media-linetv": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-ads": {
+      "state": "quarantined:1",
+      "last_success": "2027-01-01T07:41:27+00:00",
+      "since": "2026-12-31T15:15:53+00:00"
+    },
+    "meta-ai": {
+      "state": "quarantined:1",
+      "last_success": "2027-01-01T07:41:27+00:00",
+      "since": "2026-12-31T15:15:53+00:00"
+    },
+    "meta-ai-cn": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-ai-native": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-apac-priority": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-apple": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-cn": {
+      "state": "quarantined:1",
+      "last_success": "2027-01-01T07:41:27+00:00",
+      "since": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-cn-ip": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-cn-overlap": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-cn-priority": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-crypto": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-google": {
+      "state": "quarantined:1",
+      "last_success": "2027-01-01T07:41:27+00:00",
+      "since": "2026-12-31T15:15:53+00:00"
+    },
+    "meta-google-ip": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-media-apac": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-media-global": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-microsoft": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-netflix-ip": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-software": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-stun": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-telegram": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-telegram-ip": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-telegram-service-ip": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "meta-youtube": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "patterns": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "suffixes": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "telegram-official": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    },
+    "voice": {
+      "state": "checked",
+      "last_success": "2027-01-01T07:41:27+00:00"
+    }
+  },
+  "artifacts": {
+    "next-rules.js": {
+      "sha256": "361806c117d464c72a51c4231109d422c8c1de3fc9aa15a37d633e298df6f7a1",
+      "changed_at": "2027-01-01T07:52:52+00:00",
+      "previous": "8896cdd6f80b9f8253dbea6c1a44fbc692b357a8cd143b49f9c0964842325d41"
+    },
+    "next-rules.yaml": {
+      "sha256": "fa30c4b3d98f4e990cc502fb2cd210747f21de518cb65ceb1c2f90c3b6a6dc1f",
+      "changed_at": "2027-01-01T07:52:52+00:00",
+      "previous": "b7b29875237164df5459d404f245cc7d0c4eaebe07ef85a7484282c52069bd39"
+    },
+    "rules/sets/ai/claude-inbound.yaml": {
+      "sha256": "f20bcc078040df2e8221ef5dc48a31a1c623d3fd6b31a84e19f6793e5dac52a7",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/ai/context.yaml": {
+      "sha256": "1280ad52bc77888f1cc90a354f6f7d13caa77507136d7a1cd078ce54489abd31",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/ai/domains-exact.yaml": {
+      "sha256": "3c4acfd0fa8457bd88cd9d8e29d425a234738b8f4c1535ddb554a449ea4ef9a3",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/ai/domains-regex.yaml": {
+      "sha256": "cb290ecec472e824c96adefbeb505dd2f97f56f9ddf09a92a71d818fd712aec5",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/ai/voice-ip.yaml": {
+      "sha256": "1e4c110bc1fe025425e5b14d095e7e7b05b8c9ea4ceb1fdef65f6d23a0c282aa",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/crypto/exchanges.yaml": {
+      "sha256": "186f0ff8c19f170faff0e060453bf38c67da6052ccceab5d3b76b8c5b3931539",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/channel4.yaml": {
+      "sha256": "7160d5263a0223e6a65e0e0645d69b2854c63f531089745c358d7996e3aef1ad",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/crunchyroll.yaml": {
+      "sha256": "cfbca43b91bfaf4437b683f4fc318b1cebb64895c094837a4cabf5c480f801fe",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/friday.yaml": {
+      "sha256": "19bbd04020fcb37fcd847ee2e2407368cb57e322add9f278232a2c2e40f5dc81",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/fubo.yaml": {
+      "sha256": "749ef214c594dd74cdbf7f9ddcdcccf5cee126c02b90a6d38e0bc733ba3feea3",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/hulujp.yaml": {
+      "sha256": "121fa0f111cbe802c3f828d2e5b1477439947d780ac13bd3cfd9858cef1a0fe9",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/itv.yaml": {
+      "sha256": "1914c946a81781fc09f034c1d293b7c61f76cc26c9c6af443249b152e8d15c96",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/linetv-domain.yaml": {
+      "sha256": "7d57087b45ab7d9e5ce73657b45fb719f47d01323f520ad38824cd5d0ba8e96e",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/media/linetv.yaml": {
+      "sha256": "1c67bbfa4e3762d91d60caf960b974e59cfdd7157c5ff32855f1f19f3dea3cdc",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/ads.txt": {
+      "sha256": "862f82cf49680c6514f98d5c30a6b7d4057da4e6800a52c77f8881016887749c",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/ai-native.txt": {
+      "sha256": "3c4e35b2403a48cdb825a2ab9eabb2ed9a426e9ae0fd8148c889a5b329b507e0",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/ai.txt": {
+      "sha256": "7349ecc71b47dadbfe96b91dd7f67073547874cc375d470ed387df5eb0e79f46",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/apac-priority.txt": {
+      "sha256": "8c9790ef9ce9ff687eb852d1679a69d8f25469a0b3980179ee447836bb7c0f19",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/apple.txt": {
+      "sha256": "4f64d1a496ce45f847f67d824611c5e75fdc8a644d403a54a3e707b2c4bb2e5b",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/cn-ip.txt": {
+      "sha256": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/cn-priority.txt": {
+      "sha256": "7e40aa19cb01dbb63a72b20ca27fd78942a651c36001149971c911380360fdfb",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/cn.txt": {
+      "sha256": "582945f2995440154890eb9e8385f5fce63ce7326b9b87af472a6f560fad38ac",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/google-ip.txt": {
+      "sha256": "9896acd360e102dbf0beaf4b0f7ab6491cb9c531a2bb269ee6b319ea091e7de8",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/google.txt": {
+      "sha256": "5db95f3983caae5018d27386f922cdc810793b4fdfab7d477a6e0f658083595c",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/media-apac.txt": {
+      "sha256": "04a1c11998137a9971cda482da92ae82698187da8f59df16d55840b80c14ba5b",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/media-global.txt": {
+      "sha256": "3144c7de6d5ea6e14d4f4ec9b30571d4b9f3f1563accf764a8bf601eb4ccf9a1",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/microsoft.txt": {
+      "sha256": "51b21466e4f4a7ece6e29a2f840d10e3748cbe4b3ab5aa59ced36476160ff14f",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/netflix-ip.txt": {
+      "sha256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/software.txt": {
+      "sha256": "0829443bd27dcd8cdd7db5b45ee61e1472b1b5be7bb403b578a5f0262e0c6b81",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/stun.txt": {
+      "sha256": "c9f0bbc11a74d6e86aef3b22db092a493b49c9f178f6924954ee86b90df09a2c",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/telegram-ip.txt": {
+      "sha256": "57c01478a9012450194b43f4c6687b43e61c49e8fe6864db893f625dc1736b32",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/telegram-service-ip.txt": {
+      "sha256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/telegram.txt": {
+      "sha256": "55ea80be8348a049102558c950cb2187962d4a7570c67a226ec6d38a6a801ec3",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/meta/youtube.txt": {
+      "sha256": "4b0981a3d237918563538434a9f73d978a2dca5c6d72768c92af054ccc3a7ef8",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/ai-check.yaml": {
+      "sha256": "49215eeaa216d10d077d6c43a35f720b7cb6c9117ceccbc1d7ab8a960ab1d11f",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/ai-stop.yaml": {
+      "sha256": "fe83d77ec63c619472d0f7deb3ee6147f316699496ea3899294467ea896d6b35",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/crypto-late.yaml": {
+      "sha256": "a0acc142d37aa439e4e1d3c6683e9231611a5838775e172082f4b6ae958895b1",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/crypto-priority.yaml": {
+      "sha256": "a8be8b0f51b7306bbe4af473d5de63ebe58148b8cee6e3ecd97d264f0450fcd3",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/default-traffic.yaml": {
+      "sha256": "6a29d0df3278dcfefe06ef9b4c683fbee317b7c851b98d31703ce528b16b41ee",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-ads.yaml": {
+      "sha256": "f7efd42bf5fcdab272c3c52cd543a83c4fa53e8630d3529bbd20d063896d47fa",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-ai-native.yaml": {
+      "sha256": "831556c0c7ba1bbd42778603537266d4e3b802a536d346139293bbf645be2dc5",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-cn.yaml": {
+      "sha256": "9ba89405e4f085ec48b62311a6d3a3377d86ccc135573dcbf7613e3dda30ef7d",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-google.yaml": {
+      "sha256": "85579702588bd2c8f224c84bde49c2af9b9e2d781f9152a326d9599df85b2b6c",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-media-apac.yaml": {
+      "sha256": "50046b190c7711cf98778212131a5fa490b58d84dc36bdf4af62d4f563e98f22",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-media-global.yaml": {
+      "sha256": "7cc4a5d020f8a4cc3380be1d266f458a29e15eb29dc40f5406d6d51a65361f7b",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/extra-microsoft.yaml": {
+      "sha256": "61513eda8692ba985e88313e6d6b084fb5dea456d4e799895dc2321eebfe5e52",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/local-host.yaml": {
+      "sha256": "371317dd54f977c7edf858d5d188a3ccea2f5583b01aaf94ec77acc4db2df625",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/local-ip.yaml": {
+      "sha256": "e0a9cd270bf4d46e45ebe4c9b8edbfafca8094a249fd074b86b574e0c5756848",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/priority-guard.yaml": {
+      "sha256": "99b56bf5e65f057e2e2aad8bf1adf634775100ba988add929f5584d672ab7545",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/software.yaml": {
+      "sha256": "4637c7ec55d8d6a2402441078e811d28cecf2464569d06e35a7ae1f214c1ec00",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/stun-pattern.yaml": {
+      "sha256": "7f460af5f7d0402669bf09b1d59990b47a5d271fe402aa6ae51609e675b5d5fd",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    },
+    "rules/sets/policy/voice-port.yaml": {
+      "sha256": "621fad560a328c25315be779501f1270a88c78958562032b7fed6225f8bcaf48",
+      "changed_at": "2027-01-01T07:52:52+00:00"
+    }
+  }
+}

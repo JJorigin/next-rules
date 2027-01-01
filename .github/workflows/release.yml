@@ -1,7 +1,7 @@
 name: Publish verified release
 on:
   push:
-    tags: ['v3.0']
+    tags: ['v3.1']
 permissions:
   contents: write
   actions: read
@@ -9,23 +9,33 @@ jobs:
   publish:
     if: github.repository == 'JJorigin/next-rules'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - name: Check tested commit and publish matching assets
         env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           sha=$(git rev-parse HEAD)
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$sha"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/verify-v2.yml/runs?head_sha=$sha&branch=main&event=push&status=success" --jq '.workflow_runs[].head_sha' | grep -Fx "$sha"
+          test "$GITHUB_REF_NAME" = v3.1
+          export EXPECTED_SHA="$sha"
+          python3 tools/health.py --release-gate
+          python3 tools/distribution.py --check-cdn
+          python3 tools/health.py --files-only --strict
           python3 tools/package-release.py
-          test -f .cache/release/Next-Rules-3.0.zip
+          test -f .cache/release/Next-Rules-3.1.zip
           cd .cache/release
           sha256sum -c SHA256SUMS.txt
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$sha"
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
-            --title 'Next-Rules 3.0' --notes-file ../../tools/release-3.0.md \
-            Next-Rules-3.0.zip next-rules-3.0.yaml next-rules-3.0.js SHA256SUMS.txt
+            --title 'Next-Rules 3.1' --notes-file ../../docs/RELEASE.md \
+            Next-Rules-3.1.zip next-rules-3.1.yaml next-rules-3.1.js SHA256SUMS.txt
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir received
+          cmp SHA256SUMS.txt received/SHA256SUMS.txt
+          (cd received && sha256sum -c SHA256SUMS.txt)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$GITHUB_REF_NAME"

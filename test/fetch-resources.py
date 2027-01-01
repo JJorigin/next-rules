@@ -59,7 +59,7 @@ def core(pair):
     key, item=pair
     binary=DEST/item["file"]
     archive=DEST/item["url"].split("/")[-1]
-    if binary.is_file() and sha(binary.read_bytes())==item["sha256"] and key!="flclash":
+    if binary.is_file() and sha(binary.read_bytes())==item["sha256"]:
         return
     verified(item["url"],archive,item["archive_sha256"])
     if key=="verge260":

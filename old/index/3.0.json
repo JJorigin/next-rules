@@ -1,0 +1,894 @@
+{
+  "base": "ce325491cf74f853591049ce08abf0832850a825",
+  "version": "3.0",
+  "files": [
+    {
+      "source": ".gitattributes",
+      "path": "old/3.0/.gitattributes",
+      "mode": "100644",
+      "blob": "6e34a679776856bbbbb50e439dcf9fb499d87e7a",
+      "bytes": 261,
+      "sha256": "5a3295c097f28bc1415ad4e1da4aec654e3d4adc36d9885edcd3cd94602ef310"
+    },
+    {
+      "source": ".github/actions/runtime/action.yml",
+      "path": "old/3.0/.github/actions/runtime/action.yml",
+      "mode": "100644",
+      "blob": "bf2090d02451c101b18c95a6910e07a95cdf0fec",
+      "bytes": 684,
+      "sha256": "d0f1424780c326e72f7276d66e7d9d1845b5c51c3c68ec184018263231bfafc1"
+    },
+    {
+      "source": ".github/workflows/health.yml",
+      "path": "old/3.0/.github/workflows/health.yml",
+      "mode": "100644",
+      "blob": "e8a79177f5b2ee01e9e3fc5e6665b4d12a113ff6",
+      "bytes": 612,
+      "sha256": "e46ac6b4e40960ec6a1b02e17079409db19ec17d40bcea518b8bd8326dfb579a"
+    },
+    {
+      "source": ".github/workflows/release.yml",
+      "path": "old/3.0/.github/workflows/release.yml",
+      "mode": "100644",
+      "blob": "7a6470558059b4c2eb900e44acea788159681577",
+      "bytes": 1248,
+      "sha256": "66809797e0be32ad271e415505b818f29c7141fdd6a4138497f72856288aa92f"
+    },
+    {
+      "source": ".github/workflows/sync-rules.yml",
+      "path": "old/3.0/.github/workflows/sync-rules.yml",
+      "mode": "100644",
+      "blob": "6231638bfbe23e5e26c4a21b3b4781aa52086c6e",
+      "bytes": 3496,
+      "sha256": "6409f18fa17a3b409774183310d0a9ef01ef9e16fd4bcf36e74d067691539e5b"
+    },
+    {
+      "source": ".github/workflows/verify-v2.yml",
+      "path": "old/3.0/.github/workflows/verify-v2.yml",
+      "mode": "100644",
+      "blob": "eb82cc04357924521a1a5e279e7d2637ac779a8f",
+      "bytes": 906,
+      "sha256": "94ecb4a27f8368a3fb4615de40c76f9a6167dc2f6fb03d7fc94d4139ff411739"
+    },
+    {
+      "source": ".gitignore",
+      "path": "old/3.0/.gitignore",
+      "mode": "100644",
+      "blob": "027b062ddab64190911f0b70a825098cbfaf2919",
+      "bytes": 27,
+      "sha256": "692d48e87d135fd97d9e5e1e229fff1c28f56fecb20c175a05e4449c0e1e040c"
+    },
+    {
+      "source": "MEDIA.md",
+      "path": "old/3.0/MEDIA.md",
+      "mode": "100644",
+      "blob": "c9b16ddbfb570587765e1be4a084e230361e6ec6",
+      "bytes": 1770,
+      "sha256": "d3545c1fc427a68c49c1db3b3fac88da1cdc75ec564d4f7fc8af2113f113661d"
+    },
+    {
+      "source": "README.md",
+      "path": "old/3.0/README.md",
+      "mode": "100644",
+      "blob": "cb425823e8478a92668959ee0add6c98b3d64854",
+      "bytes": 7661,
+      "sha256": "ee44dd6e81a3f0edaff9541a78f81dac723e4d4d8e51d3453c9a087d88924148"
+    },
+    {
+      "source": "next-rules.js",
+      "path": "old/3.0/next-rules.js",
+      "mode": "100644",
+      "blob": "62307f61250115e0df86deacd5c43c23c0c58095",
+      "bytes": 59876,
+      "sha256": "8896cdd6f80b9f8253dbea6c1a44fbc692b357a8cd143b49f9c0964842325d41"
+    },
+    {
+      "source": "next-rules.yaml",
+      "path": "old/3.0/next-rules.yaml",
+      "mode": "100644",
+      "blob": "7e1a4086c096e2be2fa6a7e354f18d0829b4d267",
+      "bytes": 53429,
+      "sha256": "b7b29875237164df5459d404f245cc7d0c4eaebe07ef85a7484282c52069bd39"
+    },
+    {
+      "source": "rules/NOTICE.md",
+      "path": "old/3.0/rules/NOTICE.md",
+      "mode": "100644",
+      "blob": "ccca997a8042e9cda53d5bd2261639c1eebdd946",
+      "bytes": 1659,
+      "sha256": "0f57d59d0896e4922c0d6b16d7519419a69a4bcbf3434b6ef352c20133f6a242"
+    },
+    {
+      "source": "rules/ai/context.yaml",
+      "path": "old/3.0/rules/ai/context.yaml",
+      "mode": "100644",
+      "blob": "3b6c4e331f7b4e5250b1d961965b31fc6b556e2e",
+      "bytes": 1068,
+      "sha256": "1280ad52bc77888f1cc90a354f6f7d13caa77507136d7a1cd078ce54489abd31"
+    },
+    {
+      "source": "rules/ai/domains-exact.yaml",
+      "path": "old/3.0/rules/ai/domains-exact.yaml",
+      "mode": "100644",
+      "blob": "9b2c6090b7abdc513bc6b64ce16d776ac47c3118",
+      "bytes": 16280,
+      "sha256": "937afc13044e205af5df1f54adf28f562109e7304ce4879eb71e718088b7c5b1"
+    },
+    {
+      "source": "rules/ai/domains-regex.yaml",
+      "path": "old/3.0/rules/ai/domains-regex.yaml",
+      "mode": "100644",
+      "blob": "0a7d27efdac8a3e7ebc7874d6c70f2db8dcc8e2a",
+      "bytes": 213,
+      "sha256": "4a527199d2c256a2dfd36cf7933bc03c6d8992da43f2569161bba16d8c9126d4"
+    },
+    {
+      "source": "rules/ai/upstream-global.yaml",
+      "path": "old/3.0/rules/ai/upstream-global.yaml",
+      "mode": "100644",
+      "blob": "1f46df69433c9dfa67a31f45ccdc684ea3ce24cf",
+      "bytes": 23652,
+      "sha256": "e34e2d73bdd8cde6d90ba68ac4c7ac1017fecb98c8e17c82865f78ef005fc89c"
+    },
+    {
+      "source": "rules/ai/voice-ip.yaml",
+      "path": "old/3.0/rules/ai/voice-ip.yaml",
+      "mode": "100644",
+      "blob": "cb65447325150e64db342154b2c226e62eb70a17",
+      "bytes": 19821,
+      "sha256": "1e4c110bc1fe025425e5b14d095e7e7b05b8c9ea4ceb1fdef65f6d23a0c282aa"
+    },
+    {
+      "source": "rules/crypto.yaml",
+      "path": "old/3.0/rules/crypto.yaml",
+      "mode": "100644",
+      "blob": "061907cd18ab720e65673773d59c0522114ad481",
+      "bytes": 8662,
+      "sha256": "186f0ff8c19f170faff0e060453bf38c67da6052ccceab5d3b76b8c5b3931539"
+    },
+    {
+      "source": "rules/licenses/3x-ui-LICENSE.txt",
+      "path": "old/3.0/rules/licenses/3x-ui-LICENSE.txt",
+      "mode": "100644",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "source": "rules/licenses/MetaCubeX-LICENSE.txt",
+      "path": "old/3.0/rules/licenses/MetaCubeX-LICENSE.txt",
+      "mode": "100644",
+      "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "source": "rules/licenses/Surge-LICENSE.txt",
+      "path": "old/3.0/rules/licenses/Surge-LICENSE.txt",
+      "mode": "100644",
+      "blob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "bytes": 34523,
+      "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "source": "rules/licenses/ai-proxy-rules-LICENSE.txt",
+      "path": "old/3.0/rules/licenses/ai-proxy-rules-LICENSE.txt",
+      "mode": "100644",
+      "blob": "8e78fd2d711fba51c5e77ea540827c283efbf824",
+      "bytes": 1065,
+      "sha256": "ab29e472d9d810530b24ba4c8733a46b24b97165eb4d5e49d7f5f073b8b7cd0c"
+    },
+    {
+      "source": "rules/licenses/ios_rule_script-LICENSE.txt",
+      "path": "old/3.0/rules/licenses/ios_rule_script-LICENSE.txt",
+      "mode": "100644",
+      "blob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "source": "rules/media/channel4-domains.yaml",
+      "path": "old/3.0/rules/media/channel4-domains.yaml",
+      "mode": "100644",
+      "blob": "78fbb74230ee7f2f49924dbd3e386fb4e3eec903",
+      "bytes": 201,
+      "sha256": "5ba0ce361a3743af1582d1a21832c741a16a7f550d137e813eb80a73eaab2eaa"
+    },
+    {
+      "source": "rules/media/crunchyroll-domains.yaml",
+      "path": "old/3.0/rules/media/crunchyroll-domains.yaml",
+      "mode": "100644",
+      "blob": "8b2f914f60d9297f581d8f9e94dd9f1dd14650bd",
+      "bytes": 233,
+      "sha256": "cfbca43b91bfaf4437b683f4fc318b1cebb64895c094837a4cabf5c480f801fe"
+    },
+    {
+      "source": "rules/media/friday-domains.yaml",
+      "path": "old/3.0/rules/media/friday-domains.yaml",
+      "mode": "100644",
+      "blob": "2c37aba7e779f599aa2c840979868a04e673ca4f",
+      "bytes": 204,
+      "sha256": "1590c1558fdb48fe026244b9a9be10cea67d5abe33d4fa3695eddc44c4f75370"
+    },
+    {
+      "source": "rules/media/fubo-domains.yaml",
+      "path": "old/3.0/rules/media/fubo-domains.yaml",
+      "mode": "100644",
+      "blob": "68a2c5fc6e2c471522ce3bdffe8a62abb2445b5c",
+      "bytes": 193,
+      "sha256": "b1533350eb60d5aaf286d12790854567c0cb55c64f2abe1b192a46047e3eb56c"
+    },
+    {
+      "source": "rules/media/hulujp-domains.yaml",
+      "path": "old/3.0/rules/media/hulujp-domains.yaml",
+      "mode": "100644",
+      "blob": "39250a39063b573d66efe36bc288f7343d205f87",
+      "bytes": 299,
+      "sha256": "5eafc4a10bad6bd3c8da525fe495034887270af9bc17a6fab921571c4e5c1803"
+    },
+    {
+      "source": "rules/media/itv-domains.yaml",
+      "path": "old/3.0/rules/media/itv-domains.yaml",
+      "mode": "100644",
+      "blob": "923349e335908e1ba7655476a11408b7d04339fa",
+      "bytes": 237,
+      "sha256": "2e58a2c8c20a626021ac81df4fc97f16e8dd2678020883d81f1c27a3d81ecb82"
+    },
+    {
+      "source": "rules/media/linetv-domains.yaml",
+      "path": "old/3.0/rules/media/linetv-domains.yaml",
+      "mode": "100644",
+      "blob": "f0fbce4921c1aaf19d46fdbbf8fe25af0a0623ee",
+      "bytes": 448,
+      "sha256": "c396837cf42de49cac82d79367feda2bce7f6503ba449292c1d1eb29acc62e64"
+    },
+    {
+      "source": "rules/media/upstream/channel4.yaml",
+      "path": "old/3.0/rules/media/upstream/channel4.yaml",
+      "mode": "100644",
+      "blob": "acb0700af62ff1ea6c36aeda54f9f0633bb8b828",
+      "bytes": 224,
+      "sha256": "7160d5263a0223e6a65e0e0645d69b2854c63f531089745c358d7996e3aef1ad"
+    },
+    {
+      "source": "rules/media/upstream/crunchyroll.txt",
+      "path": "old/3.0/rules/media/upstream/crunchyroll.txt",
+      "mode": "100644",
+      "blob": "56d5fd67e9601e5ddf5a17501f01fbbe22749c5b",
+      "bytes": 96,
+      "sha256": "e627a06e33126a0ca323137d5e77f106f3c0cc99cca439690062986243ae2bda"
+    },
+    {
+      "source": "rules/media/upstream/friday.yaml",
+      "path": "old/3.0/rules/media/upstream/friday.yaml",
+      "mode": "100644",
+      "blob": "8c01eafba6e602eb62d88c4748411858660afe45",
+      "bytes": 221,
+      "sha256": "77a7a12a8e8d448d6b067c2bc469096cabcbe276f62465bfb6c6f79637f0b5cc"
+    },
+    {
+      "source": "rules/media/upstream/fubo.yaml",
+      "path": "old/3.0/rules/media/upstream/fubo.yaml",
+      "mode": "100644",
+      "blob": "fa19b9115f487c38f0c675ca0ae5a75b946f9adf",
+      "bytes": 219,
+      "sha256": "749ef214c594dd74cdbf7f9ddcdcccf5cee126c02b90a6d38e0bc733ba3feea3"
+    },
+    {
+      "source": "rules/media/upstream/hulujp.yaml",
+      "path": "old/3.0/rules/media/upstream/hulujp.yaml",
+      "mode": "100644",
+      "blob": "563565508c6b06f83d81836b444b96f57de98bfd",
+      "bytes": 309,
+      "sha256": "121fa0f111cbe802c3f828d2e5b1477439947d780ac13bd3cfd9858cef1a0fe9"
+    },
+    {
+      "source": "rules/media/upstream/itv.yaml",
+      "path": "old/3.0/rules/media/upstream/itv.yaml",
+      "mode": "100644",
+      "blob": "57461097a1c6cfd1bcc445f1294fce11937d3491",
+      "bytes": 270,
+      "sha256": "1914c946a81781fc09f034c1d293b7c61f76cc26c9c6af443249b152e8d15c96"
+    },
+    {
+      "source": "rules/media/upstream/linetv.yaml",
+      "path": "old/3.0/rules/media/upstream/linetv.yaml",
+      "mode": "100644",
+      "blob": "a2265a9f3b42fa5c5d75d25a18229036d198feb2",
+      "bytes": 526,
+      "sha256": "e85e152823cb484c027d1f93bd047d7adbd2bfa4220009604e2686de45627064"
+    },
+    {
+      "source": "rules/meta/ads.txt",
+      "path": "old/3.0/rules/meta/ads.txt",
+      "mode": "100644",
+      "blob": "9ff8f3ebe2026f6ac1d0c59d47f1a4ebffe7046a",
+      "bytes": 17536,
+      "sha256": "24e93a0d4a56ff72e8eacb8bab54969962babb4ac542eb2a65a5ee59c1de53a7"
+    },
+    {
+      "source": "rules/meta/ai-native.txt",
+      "path": "old/3.0/rules/meta/ai-native.txt",
+      "mode": "100644",
+      "blob": "06e62e6889188f5ba2bc50cfe3bff26e8ba26898",
+      "bytes": 3294,
+      "sha256": "6e621fb33325b57fad363166ee54f3618615daed1d5649e48f6c0265d2150c2c"
+    },
+    {
+      "source": "rules/meta/ai.txt",
+      "path": "old/3.0/rules/meta/ai.txt",
+      "mode": "100644",
+      "blob": "e7a0d13eae6877402e00adb97c5af7999eb7df22",
+      "bytes": 4878,
+      "sha256": "705d69ce6efc10faa4b97e707b283653941572383f7ea02d5eda972761bf219e"
+    },
+    {
+      "source": "rules/meta/apple.txt",
+      "path": "old/3.0/rules/meta/apple.txt",
+      "mode": "100644",
+      "blob": "256ea78c3aac98bbc01657d32611fb3c4c9cc4c2",
+      "bytes": 34597,
+      "sha256": "4f64d1a496ce45f847f67d824611c5e75fdc8a644d403a54a3e707b2c4bb2e5b"
+    },
+    {
+      "source": "rules/meta/cn-ip.txt",
+      "path": "old/3.0/rules/meta/cn-ip.txt",
+      "mode": "100644",
+      "blob": "650566656153a74ddbba22e3f230c470428baa24",
+      "bytes": 86933,
+      "sha256": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff"
+    },
+    {
+      "source": "rules/meta/cn.txt",
+      "path": "old/3.0/rules/meta/cn.txt",
+      "mode": "100644",
+      "blob": "a53b5391fa3895449e997bbe8b72c8c60cc8b24f",
+      "bytes": 1594995,
+      "sha256": "211d3408807c96fa12e892fd2e208f765da44918585c95f9a1d22421692773a6"
+    },
+    {
+      "source": "rules/meta/crypto.txt",
+      "path": "old/3.0/rules/meta/crypto.txt",
+      "mode": "100644",
+      "blob": "5a03b3326b6871f8f1fe35289e9a2728fcef29c8",
+      "bytes": 3885,
+      "sha256": "9803dddd5a6e6ad808832703f837a12a0562d092d5594021afb3a790bcadd1a6"
+    },
+    {
+      "source": "rules/meta/google-ip.txt",
+      "path": "old/3.0/rules/meta/google-ip.txt",
+      "mode": "100644",
+      "blob": "b43b7af4a32f33398b5155522f2c9e4bd5bed38c",
+      "bytes": 137181,
+      "sha256": "9896acd360e102dbf0beaf4b0f7ab6491cb9c531a2bb269ee6b319ea091e7de8"
+    },
+    {
+      "source": "rules/meta/google.txt",
+      "path": "old/3.0/rules/meta/google.txt",
+      "mode": "100644",
+      "blob": "4b35d238519adfcd04a73f79aac48d8a7dd29604",
+      "bytes": 16121,
+      "sha256": "5e9450feec04600799ead8deeb22fba9d1bd6327802036681e4dc30ea6d77067"
+    },
+    {
+      "source": "rules/meta/manifest.json",
+      "path": "old/3.0/rules/meta/manifest.json",
+      "mode": "100644",
+      "blob": "a1c2d66ca90ddc5144511c46f50a2afa24432c53",
+      "bytes": 12315,
+      "sha256": "bbd208fe8b84b46261495df88a89cb6c45e1dcbc33fefbd3006ddc1e8b6d4460"
+    },
+    {
+      "source": "rules/meta/media-apac.txt",
+      "path": "old/3.0/rules/meta/media-apac.txt",
+      "mode": "100644",
+      "blob": "f2888ab903b67e53bb6e0243badd750550e811d1",
+      "bytes": 2211,
+      "sha256": "04a1c11998137a9971cda482da92ae82698187da8f59df16d55840b80c14ba5b"
+    },
+    {
+      "source": "rules/meta/media-global.txt",
+      "path": "old/3.0/rules/meta/media-global.txt",
+      "mode": "100644",
+      "blob": "45465d9ffe284b818cd3e8b5606611c690021e9e",
+      "bytes": 10773,
+      "sha256": "3144c7de6d5ea6e14d4f4ec9b30571d4b9f3f1563accf764a8bf601eb4ccf9a1"
+    },
+    {
+      "source": "rules/meta/microsoft.txt",
+      "path": "old/3.0/rules/meta/microsoft.txt",
+      "mode": "100644",
+      "blob": "e0a0184c7d5b72de9d45f487479e96fc8cdb992b",
+      "bytes": 14149,
+      "sha256": "51b21466e4f4a7ece6e29a2f840d10e3748cbe4b3ab5aa59ced36476160ff14f"
+    },
+    {
+      "source": "rules/meta/netflix-ip.txt",
+      "path": "old/3.0/rules/meta/netflix-ip.txt",
+      "mode": "100644",
+      "blob": "340b569e44080bc627685b773631d26fd32ea20b",
+      "bytes": 2245,
+      "sha256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779"
+    },
+    {
+      "source": "rules/meta/software.txt",
+      "path": "old/3.0/rules/meta/software.txt",
+      "mode": "100644",
+      "blob": "93f492d7280c30e486bdbd36db32ba959a702b09",
+      "bytes": 376,
+      "sha256": "ecd90df385f3cb74112a4b78aaf38280b0f87a0d4743b5d683b5e3c78fc62add"
+    },
+    {
+      "source": "rules/meta/telegram-ip.txt",
+      "path": "old/3.0/rules/meta/telegram-ip.txt",
+      "mode": "100644",
+      "blob": "856bab727d5c00f59cee9c8b7133fb1e2523f0c7",
+      "bytes": 178,
+      "sha256": "57c01478a9012450194b43f4c6687b43e61c49e8fe6864db893f625dc1736b32"
+    },
+    {
+      "source": "rules/meta/telegram.txt",
+      "path": "old/3.0/rules/meta/telegram.txt",
+      "mode": "100644",
+      "blob": "fa56321cc885f1fd429254c2b8778e2904050075",
+      "bytes": 305,
+      "sha256": "55ea80be8348a049102558c950cb2187962d4a7570c67a226ec6d38a6a801ec3"
+    },
+    {
+      "source": "rules/meta/youtube.txt",
+      "path": "old/3.0/rules/meta/youtube.txt",
+      "mode": "100644",
+      "blob": "956dbf19aae49eb5c924adbd70751666ef695ffc",
+      "bytes": 3004,
+      "sha256": "4b0981a3d237918563538434a9f73d978a2dca5c6d72768c92af054ccc3a7ef8"
+    },
+    {
+      "source": "rules/next-rules.js",
+      "path": "old/3.0/rules/next-rules.js",
+      "mode": "100644",
+      "blob": "62307f61250115e0df86deacd5c43c23c0c58095",
+      "bytes": 59876,
+      "sha256": "8896cdd6f80b9f8253dbea6c1a44fbc692b357a8cd143b49f9c0964842325d41"
+    },
+    {
+      "source": "rules/next-rules.yaml",
+      "path": "old/3.0/rules/next-rules.yaml",
+      "mode": "100644",
+      "blob": "7e1a4086c096e2be2fa6a7e354f18d0829b4d267",
+      "bytes": 53429,
+      "sha256": "b7b29875237164df5459d404f245cc7d0c4eaebe07ef85a7484282c52069bd39"
+    },
+    {
+      "source": "rules/sources.json",
+      "path": "old/3.0/rules/sources.json",
+      "mode": "100644",
+      "blob": "91c66d810fa32d86e2d9e4f91d1306f7a0318e3a",
+      "bytes": 23385,
+      "sha256": "72a84bd489d7e84449f0323310fef920a8192260d8a53f592e14f5765f05ae84"
+    },
+    {
+      "source": "rules/verified.json",
+      "path": "old/3.0/rules/verified.json",
+      "mode": "100644",
+      "blob": "eb2b5fe1e6002708d0967049b43902915566a857",
+      "bytes": 455,
+      "sha256": "0c013f7825ae206737ea3f020599a58a824da9670ed3901fbd1114ea0c5be6ba"
+    },
+    {
+      "source": "test/NOTICE.md",
+      "path": "old/3.0/test/NOTICE.md",
+      "mode": "100644",
+      "blob": "d02a9064c1e6e9ea9b67598d17acd2d7492982de",
+      "bytes": 1095,
+      "sha256": "2c8d53f8a299a75c37c6a1f62fe39b173f4597bf536400666604180e75953310"
+    },
+    {
+      "source": "test/automation.py",
+      "path": "old/3.0/test/automation.py",
+      "mode": "100644",
+      "blob": "6d7661f7428c81b29666fa9e33b0f5f9d16edc74",
+      "bytes": 5671,
+      "sha256": "88978e08ed7c6d3b07dc5fddc10a33de86fd5821d82f8375eadf69e3bc5a6ef5"
+    },
+    {
+      "source": "test/boa.cjs",
+      "path": "old/3.0/test/boa.cjs",
+      "mode": "100644",
+      "blob": "23316f7c6a91a6150d5434e8870e26ba320b00ff",
+      "bytes": 1796,
+      "sha256": "fdaeb144744ee33b101983ab26c173c2d82853dbe5c570dcbb9d92668009d004"
+    },
+    {
+      "source": "test/build-mmwx.py",
+      "path": "old/3.0/test/build-mmwx.py",
+      "mode": "100644",
+      "blob": "7f5d601cd057eebd32fc602ecbb3975d10da8fb9",
+      "bytes": 1541,
+      "sha256": "fa18fec8c1fc29b260f24e9167cab95f30ff3a1257de60518095e91b39c7c23d"
+    },
+    {
+      "source": "test/check-panel-source.py",
+      "path": "old/3.0/test/check-panel-source.py",
+      "mode": "100644",
+      "blob": "42bc4c047170b533bdb799ecf3b93141fe7e6838",
+      "bytes": 858,
+      "sha256": "20daff55e5fc182dd9f7d71eafcb33c163460d443b8349aa8e293245a3f5a24c"
+    },
+    {
+      "source": "test/check-yaml.py",
+      "path": "old/3.0/test/check-yaml.py",
+      "mode": "100644",
+      "blob": "5eb8aa58acf61b3b0bdd8069062318123ecebdec",
+      "bytes": 1480,
+      "sha256": "a6823fb34de8f6fc81636defb186a41bd2f39f78e660354ce9453b6c6136bcce"
+    },
+    {
+      "source": "test/concord.cjs",
+      "path": "old/3.0/test/concord.cjs",
+      "mode": "100644",
+      "blob": "f6bdfd31092488583ab57137d943fd76051847eb",
+      "bytes": 13485,
+      "sha256": "8637217e6e7d92e8d373e62dcf11d43588fe0f467758febbf43da800df25419a"
+    },
+    {
+      "source": "test/fake-answer.cjs",
+      "path": "old/3.0/test/fake-answer.cjs",
+      "mode": "100644",
+      "blob": "2b968100d34248c96b955066aeb3a9f24d557a6a",
+      "bytes": 1621,
+      "sha256": "2d9a146408df0d86dd2ba1029a377c1b02e0cdf1bf4408f219be8ee5b8aafd2a"
+    },
+    {
+      "source": "test/fetch-resources.py",
+      "path": "old/3.0/test/fetch-resources.py",
+      "mode": "100644",
+      "blob": "cf71fd815d2b6fa261ef55dd0a1ea7d4697af9a9",
+      "bytes": 4254,
+      "sha256": "281e8fcd7c8f048f7d1e509f18df0c8f1296d617ff5fd3464c40000469c7d822"
+    },
+    {
+      "source": "test/fixtures/netflix-fixture.json",
+      "path": "old/3.0/test/fixtures/netflix-fixture.json",
+      "mode": "100644",
+      "blob": "3adf6125a3617d18f3619331eed6e55547d6a035",
+      "bytes": 253,
+      "sha256": "3fec0f20518a7ede61459923a5dee63fddc0059ac238bf20bb8fddaa151c020d"
+    },
+    {
+      "source": "test/fixtures/openai-voice.json",
+      "path": "old/3.0/test/fixtures/openai-voice.json",
+      "mode": "100644",
+      "blob": "10164f81f37795cee9d29785e21f8960b86239e3",
+      "bytes": 30976,
+      "sha256": "dc02a63459b8ecec042ce70e90a2470424103901cdae97b73cd2ec35e55dddcf"
+    },
+    {
+      "source": "test/harness.cjs",
+      "path": "old/3.0/test/harness.cjs",
+      "mode": "100644",
+      "blob": "efd84f225b521a0ffa14acb89f93601c93920df7",
+      "bytes": 13470,
+      "sha256": "be82aace6a46719bf9db9b6bc747c073790c040b5e6afa6073b2e8067a8a3bc5"
+    },
+    {
+      "source": "test/http-update.cjs",
+      "path": "old/3.0/test/http-update.cjs",
+      "mode": "100644",
+      "blob": "e838ce670ce53b97c7485b2b23649650fd6b8f0a",
+      "bytes": 10775,
+      "sha256": "259b2c45612dff40a2ed7931ad80df6663019ea06aa43820248b7f940c41f9e3"
+    },
+    {
+      "source": "test/ip-resolution.cjs",
+      "path": "old/3.0/test/ip-resolution.cjs",
+      "mode": "100644",
+      "blob": "f85a221bf87e81d0c04f494576841b93f7ad8162",
+      "bytes": 11911,
+      "sha256": "fd9056893fdff31163404ee547be868b440cd3c3065a2170d61f03719753939a"
+    },
+    {
+      "source": "test/media-cases.cjs",
+      "path": "old/3.0/test/media-cases.cjs",
+      "mode": "100644",
+      "blob": "51984d5f8aa7bd09d49607beba31d6d033767011",
+      "bytes": 3110,
+      "sha256": "4ea52c654162c82dd3a765e226594f1a8b79876f469810aa7c195d62d81722ca"
+    },
+    {
+      "source": "test/mmwx-render.go",
+      "path": "old/3.0/test/mmwx-render.go",
+      "mode": "100644",
+      "blob": "a92a2e1f2ea8da6487869539c265cd653381d6d5",
+      "bytes": 624,
+      "sha256": "ec2a7df17bda53f106e9cf708e7849c71468aaf5ed1b3685bb009b4cd18a504f"
+    },
+    {
+      "source": "test/mmwx.cjs",
+      "path": "old/3.0/test/mmwx.cjs",
+      "mode": "100644",
+      "blob": "a77e138c7ca69f8f3aa05417a7d953cec6ae1acb",
+      "bytes": 1480,
+      "sha256": "6caa494f54de1f26b222c5f0d073ddfe7b06d8a38233dffb99609f632c6f5fe3"
+    },
+    {
+      "source": "test/panel-merge.go",
+      "path": "old/3.0/test/panel-merge.go",
+      "mode": "100644",
+      "blob": "9638d7d90c5efb284a24293d59cb248927185a4c",
+      "bytes": 12387,
+      "sha256": "af258d596501c855bf3419e581f2ffcf421c94a78d142645e5635f1f79416d20"
+    },
+    {
+      "source": "test/regression.cjs",
+      "path": "old/3.0/test/regression.cjs",
+      "mode": "100644",
+      "blob": "704f6b7eb6822e30cdad9357cd0ba80001f0a77a",
+      "bytes": 27930,
+      "sha256": "bc867ee157acbc3d03a488c7caf9c5bbb86eb824182176bc2ef35713e1826e6e"
+    },
+    {
+      "source": "test/resources-lock.json",
+      "path": "old/3.0/test/resources-lock.json",
+      "mode": "100644",
+      "blob": "ce15634ca9120904a12beae6727f86c4f6826b80",
+      "bytes": 4343,
+      "sha256": "caf5e9c01421ed18e817856da8110d669d5e053068e47b8d353ae6c27a958d23"
+    },
+    {
+      "source": "test/sync-validation.py",
+      "path": "old/3.0/test/sync-validation.py",
+      "mode": "100644",
+      "blob": "258e02058aae113a96b94ea0672dab33816eb948",
+      "bytes": 7029,
+      "sha256": "ea678b4c5a1c398105793ff1e5a7c9d291cd70721a26dcbe5ac989efbac23fd3"
+    },
+    {
+      "source": "test/verify.py",
+      "path": "old/3.0/test/verify.py",
+      "mode": "100644",
+      "blob": "f3f485324c516ef2cca26470a72cdde473215b21",
+      "bytes": 3271,
+      "sha256": "e6eb26207d79251fd88764fbb723d49b798dd9dfb8c2afe298e21080e57fbb67"
+    },
+    {
+      "source": "tools/AUDIT-2.1.md",
+      "path": "old/3.0/tools/AUDIT-2.1.md",
+      "mode": "100644",
+      "blob": "d690f3774a706c2dd0d6e6334bbb48677c6e7b08",
+      "bytes": 4870,
+      "sha256": "07d6b7239214207a7ce175c7c43d8d42567a3b3e2912d4752ea8a02196a06e54"
+    },
+    {
+      "source": "tools/AUDIT-2.3.md",
+      "path": "old/3.0/tools/AUDIT-2.3.md",
+      "mode": "100644",
+      "blob": "7d254360c5cfef549def3ca0900623978ddb47c7",
+      "bytes": 4479,
+      "sha256": "1c9727a4efffbaf409a96e7a4354a9be10ef0f9dc80c7f98a2bb36c09a407eb2"
+    },
+    {
+      "source": "tools/MAINTAINING.md",
+      "path": "old/3.0/tools/MAINTAINING.md",
+      "mode": "100644",
+      "blob": "8d7844dd8398fd83e5fffef2a72d25b3d89ed4b3",
+      "bytes": 4160,
+      "sha256": "5c59effbc257831503f39dab7fda1621238a4058e62a174a24b9ece8af1adfa7"
+    },
+    {
+      "source": "tools/REVIEW-2026-11-18.json",
+      "path": "old/3.0/tools/REVIEW-2026-11-18.json",
+      "mode": "100644",
+      "blob": "f185f7d734aef976c7e1cef7e016351d62d0edd2",
+      "bytes": 18448,
+      "sha256": "826688663daf8e4cd9f8d45f964dbbc4b0ccbfcd0765fdfbe4c5869cf326e4fd"
+    },
+    {
+      "source": "tools/REVIEW-2026-11-18.md",
+      "path": "old/3.0/tools/REVIEW-2026-11-18.md",
+      "mode": "100644",
+      "blob": "d2dae8a3c9a1109f199864038407394290a5cebb",
+      "bytes": 4688,
+      "sha256": "37aca77688d099e56c24181973ac70ce9e3d422a8ee26f2d17ffe9ee86df4726"
+    },
+    {
+      "source": "tools/archive-old.py",
+      "path": "old/3.0/tools/archive-old.py",
+      "mode": "100644",
+      "blob": "4d0c9777edc9bb4ca6adac61dcfa4e1e7b474e7c",
+      "bytes": 2731,
+      "sha256": "625c3b4f7e922f0937e193db964ba03028ee0f4ee488952b7e361f27afe2e85d"
+    },
+    {
+      "source": "tools/audit-2.1.json",
+      "path": "old/3.0/tools/audit-2.1.json",
+      "mode": "100644",
+      "blob": "3115de675da4025f965439a7354bb5e173cf7c76",
+      "bytes": 3771,
+      "sha256": "5477a818327ce4ce3e289daad39efb7878a0803582e0f75e783f9ded8e069b72"
+    },
+    {
+      "source": "tools/audit-2.2.json",
+      "path": "old/3.0/tools/audit-2.2.json",
+      "mode": "100644",
+      "blob": "f267dc4dd308295a2c27d66474099cedd5d31183",
+      "bytes": 8939,
+      "sha256": "0a7763fe4a259a36239a9db0a52e39bbd653cac872989dd8b057f2e2b756df74"
+    },
+    {
+      "source": "tools/build-v2.cjs",
+      "path": "old/3.0/tools/build-v2.cjs",
+      "mode": "100644",
+      "blob": "82f02fd8398c2f1115a10c0d0ed9fb2fb2ebdb7b",
+      "bytes": 13113,
+      "sha256": "a62332d3b91c6242ba3c9b66ffc40facde8ba85cccbbd25730066ec81cd9c0bd"
+    },
+    {
+      "source": "tools/check-v2.cjs",
+      "path": "old/3.0/tools/check-v2.cjs",
+      "mode": "100644",
+      "blob": "29105abde2cc52cec4644df853562898e6848868",
+      "bytes": 23790,
+      "sha256": "c4f5a2a52f0b639bfb33cf57d89d5dbcb3f1b2c92443bd3b9b704a603bb2faeb"
+    },
+    {
+      "source": "tools/health.py",
+      "path": "old/3.0/tools/health.py",
+      "mode": "100644",
+      "blob": "6123db004433ee42bb6234769f4ee269265a0592",
+      "bytes": 4237,
+      "sha256": "ea02584cf120ecec4b4015a10cc939398026cca92cd2a5e83589c736a51c4dbb"
+    },
+    {
+      "source": "tools/meta_sync.py",
+      "path": "old/3.0/tools/meta_sync.py",
+      "mode": "100644",
+      "blob": "b95c4b39217e53af8b4aea2ae5a8f143c8dea9fa",
+      "bytes": 12724,
+      "sha256": "546240400ab901325b27f8eae90def48a10a37f73fb092906b17759af3e7b404"
+    },
+    {
+      "source": "tools/package-release.py",
+      "path": "old/3.0/tools/package-release.py",
+      "mode": "100644",
+      "blob": "7631369181e351e749946a5cbc5f1f4cdd6b9de7",
+      "bytes": 1682,
+      "sha256": "4bb4cb6e656424580d1a809517e07adccaffed86df4f56e6eda9f80b9d53b839"
+    },
+    {
+      "source": "tools/provider-data.cjs",
+      "path": "old/3.0/tools/provider-data.cjs",
+      "mode": "100644",
+      "blob": "3ddc884641ca1b717130d49950333e6733915984",
+      "bytes": 987,
+      "sha256": "fd4e737a824aae113eddf5eb803bb55d0c838b9e8c22e2304272f05621e1f62a"
+    },
+    {
+      "source": "tools/release-2.6.md",
+      "path": "old/3.0/tools/release-2.6.md",
+      "mode": "100644",
+      "blob": "43922c20e566d0891738b96581c7307e9eccf2af",
+      "bytes": 673,
+      "sha256": "f9530664eab39de954e7ef3510fc4742fd12121592c96219c73f6bdb9abeaab6"
+    },
+    {
+      "source": "tools/release-2.7.md",
+      "path": "old/3.0/tools/release-2.7.md",
+      "mode": "100644",
+      "blob": "fcfa7351e0c021e39c8a9b4aa908759dadb44b4c",
+      "bytes": 1313,
+      "sha256": "aa29c4d4b18ebc7dafabada6fd936342aac2a09c830bb9760f9b6355901e1a0d"
+    },
+    {
+      "source": "tools/release-3.0.md",
+      "path": "old/3.0/tools/release-3.0.md",
+      "mode": "100644",
+      "blob": "68a43390d711a4dec6c3809063aae24f054b3c7a",
+      "bytes": 1213,
+      "sha256": "5435081640324796b89b2bb9b0d6ee5db3fc49139f941b7000b1b64c5e3731a2"
+    },
+    {
+      "source": "tools/requirements-sync.txt",
+      "path": "old/3.0/tools/requirements-sync.txt",
+      "mode": "100644",
+      "blob": "6aff5e01472c0ed99cd2306fd44f3780c8e3d0ed",
+      "bytes": 178,
+      "sha256": "474f9f0a587369022c72f8c84d7a2953f6b1779b9a52a327d93af6275640b530"
+    },
+    {
+      "source": "tools/sync-rules.py",
+      "path": "old/3.0/tools/sync-rules.py",
+      "mode": "100644",
+      "blob": "d85714fc4ad87e177876198a5e38f7029373de6b",
+      "bytes": 28437,
+      "sha256": "59ec45232b078da1199382fada8ea2dfdb862581cbe96bee5a560e01d2c84072"
+    },
+    {
+      "source": "tools/update-patch.py",
+      "path": "old/3.0/tools/update-patch.py",
+      "mode": "100644",
+      "blob": "be063149fa201d21a5b7890446d73b0119ee6e8e",
+      "bytes": 3402,
+      "sha256": "94c3a39475a4cb75df3a1fbd21f7bd6ef5c5a10652ba29c6a5d27d1b0bac2db9"
+    },
+    {
+      "source": "tools/v2-policy.cjs",
+      "path": "old/3.0/tools/v2-policy.cjs",
+      "mode": "100644",
+      "blob": "86eab48fb46f969bb8b0f9e0bcf16e1b42879452",
+      "bytes": 7494,
+      "sha256": "98ea2f4e8dfd7ff31fc522e8649a81313ff8585058d8aa1be7661e4a9e0ac4c1"
+    },
+    {
+      "source": "tools/v2-runtime.js",
+      "path": "old/3.0/tools/v2-runtime.js",
+      "mode": "100644",
+      "blob": "c187da62bf6a73f0fefaafbbe5adfe05489c1152",
+      "bytes": 18134,
+      "sha256": "ccf0c7af693965bd0015e3b38b9dc55a14e04db60ff040eaf2a969297432a6cc"
+    },
+    {
+      "source": "v2/MEDIA.md",
+      "path": "old/3.0/v2/MEDIA.md",
+      "mode": "100644",
+      "blob": "c9b16ddbfb570587765e1be4a084e230361e6ec6",
+      "bytes": 1770,
+      "sha256": "d3545c1fc427a68c49c1db3b3fac88da1cdc75ec564d4f7fc8af2113f113661d"
+    },
+    {
+      "source": "v2/data/VPSDance-LICENSE",
+      "path": "old/3.0/v2/data/VPSDance-LICENSE",
+      "mode": "100644",
+      "blob": "8e78fd2d711fba51c5e77ea540827c283efbf824",
+      "bytes": 1065,
+      "sha256": "ab29e472d9d810530b24ba4c8733a46b24b97165eb4d5e49d7f5f073b8b7cd0c"
+    },
+    {
+      "source": "v2/data/ai-native.json",
+      "path": "old/3.0/v2/data/ai-native.json",
+      "mode": "100644",
+      "blob": "c0c98ef8fcf85ac84786fc51060d56c6ef5b09b9",
+      "bytes": 4964,
+      "sha256": "a77c66ba0e346d1e6efa083acbd31e242e80adec90b71e5b1d3e90a422066ee5"
+    },
+    {
+      "source": "v2/data/cn-conflicts.json",
+      "path": "old/3.0/v2/data/cn-conflicts.json",
+      "mode": "100644",
+      "blob": "62cfe1a7a11f2455ef427c2a8e4f30320776fa36",
+      "bytes": 25,
+      "sha256": "5aed9415ba2dd52f19223cad11c35f8a9501f3fbbf581d1606b60785e7365b7e"
+    },
+    {
+      "source": "v2/data/media-platforms.json",
+      "path": "old/3.0/v2/data/media-platforms.json",
+      "mode": "100644",
+      "blob": "236d98d8156b48357bb8235627756de472e127cb",
+      "bytes": 4032,
+      "sha256": "1ac691c6df11552e89fdc9c471977e7c600ba2e9cac86cbcee5d675727e5eb33"
+    },
+    {
+      "source": "v2/data/source-cache.json",
+      "path": "old/3.0/v2/data/source-cache.json",
+      "mode": "100644",
+      "blob": "fe3f02d8c268e569602238358dfc5bbdfd658843",
+      "bytes": 88445,
+      "sha256": "28784e739b9e4b1e57f19ef6606a8d40ac074fb5ae2212c310ddf9aded230ee3"
+    },
+    {
+      "source": "v2/next-rules.js",
+      "path": "old/3.0/v2/next-rules.js",
+      "mode": "100644",
+      "blob": "62307f61250115e0df86deacd5c43c23c0c58095",
+      "bytes": 59876,
+      "sha256": "8896cdd6f80b9f8253dbea6c1a44fbc692b357a8cd143b49f9c0964842325d41"
+    },
+    {
+      "source": "v2/next-rules.yaml",
+      "path": "old/3.0/v2/next-rules.yaml",
+      "mode": "100644",
+      "blob": "7e1a4086c096e2be2fa6a7e354f18d0829b4d267",
+      "bytes": 53429,
+      "sha256": "b7b29875237164df5459d404f245cc7d0c4eaebe07ef85a7484282c52069bd39"
+    }
+  ]
+}

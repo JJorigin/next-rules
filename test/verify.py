@@ -50,28 +50,32 @@ def real(variants):
             run("node","test/ip-resolution.cjs",v,*args)
         if v!="flclash":
             run("node","test/http-update.cjs",v)
-    for mode in ("panel","mmwx","empty","cold","offline","download"):
+    for mode in ("panel","mmwx","empty","cold","offline","download","prefill","missing-primary","missing-pair","missing-pair-2","missing-six","missing-ten","missing-asn","recover-asn","empty-regex"):
         run("node","test/concord.cjs",mode)
 
 
-for cmd in ["python tools/sync-rules.py","python test/sync-validation.py","python test/automation.py",
-            "node tools/build-v2.cjs --check","node --check next-rules.js","node tools/check-v2.cjs","python test/check-yaml.py"]:
+for cmd in ["python tools/sync-rules.py","python tools/check-layout.py","python test/layout.py","python test/sync-validation.py","python test/automation.py","python test/independent.py","python test/lifecycle.py","python tools/distribution.py",
+            "node tools/build.cjs --check","node --check next-rules.js","node tools/check.cjs","python test/check-yaml.py"]:
     run(*cmd.split())
 run("python","test/check-panel-source.py")
 run("python","test/build-mmwx.py")
 run("go","build","-o",".cache/panel-merge.exe","./test/panel-merge.go")
 run("python","test/fetch-resources.py")
 run("node","test/boa.cjs")
+for variant in ("verge260","1.19.36"):
+    run("node","test/dns-upgrade.cjs",variant)
 real(["verge260","1.19.36","1.19.35","1.19.34","1.19.33","flclash"])
 for mode in ("panel","mmwx","empty","cold","offline","download"):
     run("node","test/concord.cjs",mode,"--legacy")
 def db():
     return {k:v["sha256"] for k,v in json.loads((cache/"resources/manifest.json").read_bytes())["files"].items()}
 baseline=db()
-run("python","test/fetch-resources.py","--live")
+if "--live" in sys.argv:
+    run("python","test/check-panel-source.py","--live")
+    run("python","test/fetch-resources.py","--live")
 if db()!=baseline:
     print("Checking latest release databases separately",flush=True)
     real(["verge260","1.19.36"])
-summary=dict(executions=runs,counted_assertions=checks,live_databases=db(),elapsed=round(time.monotonic()-start))
+summary=dict(live="--live" in sys.argv,executions=runs,counted_assertions=checks,live_databases=db(),elapsed=round(time.monotonic()-start))
 (cache/"validation.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf8")
 print(json.dumps(summary))

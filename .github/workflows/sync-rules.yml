@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+    inputs:
+      recovery:
+        description: Single recovery attempt
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -10,9 +15,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   candidate:
-    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main'
+    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main' && vars.NEXT_RULES_WRITER == '3.1'
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -20,22 +25,31 @@ jobs:
       changed: ${{ steps.diff.outputs.changed }}
       digest: ${{ steps.diff.outputs.digest }}
       degraded: ${{ steps.diff.outputs.degraded }}
+      base: ${{ steps.diff.outputs.base }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      archive: ${{ steps.upload.outputs.artifact-digest }}
+      attempt: ${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: refs/heads/main
           persist-credentials: false
       - uses: ./.github/actions/runtime
+      - name: Verify last accepted snapshot
+        run: |
+          python tools/check-layout.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/sync-rules.py
       - name: Check upstream revisions independently
         env:
           NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
         run: python tools/sync-rules.py --fetch
-      - run: node tools/build-v2.cjs
+      - run: node tools/build.cjs --check
       - id: diff
+        name: Bind candidate to reviewed paths and commit
         run: python tools/update-patch.py prepare
       - name: Verify the generated candidate
         if: steps.diff.outputs.changed == 'true'
-        env:
-          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
         run: python test/verify.py
       - name: Confirm tested files match candidate
         if: steps.diff.outputs.changed == 'true'
@@ -47,8 +61,11 @@ jobs:
           git diff --binary --full-index --no-color --no-ext-diff --no-renames > .cache/post-test.patch
           echo "$PATCH_DIGEST  .cache/post-test.patch" | sha256sum -c -
           echo "$PATCH_DIGEST  .cache/data.patch" | sha256sum -c -
+          git diff --cached --exit-code --quiet
+          test -z "$(git ls-files --others --exclude-standard)"
           cat .cache/validation.json >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.diff.outputs.changed == 'true'
         with:
           name: data-${{ github.run_id }}-${{ github.run_attempt }}
@@ -58,35 +75,105 @@ jobs:
           retention-days: 2
   publish:
     needs: candidate
-    if: needs.candidate.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    if: needs.candidate.outputs.changed == 'true' && github.ref == 'refs/heads/main' && vars.NEXT_RULES_WRITER == '3.1'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
+      actions: read
+    outputs:
+      pushed: ${{ steps.write.outputs.pushed }}
+      rebuild: ${{ steps.guard.outputs.rebuild || steps.write.outputs.rebuild }}
+    env:
+      PATCH_BASE: ${{ needs.candidate.outputs.base }}
+      PATCH_DIGEST: ${{ needs.candidate.outputs.digest }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ needs.candidate.outputs.base }}
+      - id: guard
+        name: Verify artifact identity and live compatibility
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+          ART_ID: ${{ needs.candidate.outputs.artifact }}
+          ART_DIGEST: ${{ needs.candidate.outputs.archive }}
+          ART_ATTEMPT: ${{ needs.candidate.outputs.attempt }}
+        run: python3 tools/health.py --publish-gate
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          name: data-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.candidate.outputs.artifact }}
+          digest-mismatch: error
+          merge-multiple: true
           path: .cache
-      - name: Apply verified data only
-        env:
-          PATCH_DIGEST: ${{ needs.candidate.outputs.digest }}
+      - id: write
+        name: Apply verified data only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$PATCH_BASE"
           python3 tools/update-patch.py apply
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync verified upstream rules and validation record'
-          git push origin HEAD:refs/heads/main
-  report:
+          remote() { git ls-remote --exit-code origin refs/heads/main | cut -f1; }
+          head=$(git rev-parse HEAD)
+          ref=$(remote)
+          if [ "$ref" != "$PATCH_BASE" ]; then
+            echo 'rebuild=true' >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          git push origin HEAD:refs/heads/main || echo '::warning::Checking remote push outcome'
+          ref=$(remote)
+          if [ "$ref" != "$head" ]; then
+            echo '::error::Push could not be confirmed. Check permissions and branch history.'
+            exit 1
+          fi
+          echo "pushed=$head" >> "$GITHUB_OUTPUT"
+  readback:
     needs: [candidate, publish]
-    if: always() && needs.candidate.outputs.degraded == 'true'
+    if: always() && needs.publish.result == 'success' && needs.publish.outputs.pushed != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.publish.outputs.pushed }}
+          persist-credentials: false
+      - name: Verify pushed commit and actual distribution
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.publish.outputs.pushed }}
+        run: python3 tools/health.py --files-only
+  recover:
+    needs: publish
+    if: failure() && needs.publish.outputs.rebuild == 'true' && !inputs.recovery && github.run_attempt == '1' && vars.NEXT_RULES_WRITER == '3.1'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Rebuild once from current main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-rules.yml --repo "$GITHUB_REPOSITORY" --ref main -f recovery=true
+  report:
+    needs: [candidate, publish, readback]
+    if: always()
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - run: |
-          echo "::error::One or more sources were held. See the source checks summary."
-          exit 1
+      - name: Record verified sync outcome
+        env:
+          BUILT: ${{ needs.candidate.result }}
+          DIRTY: ${{ needs.candidate.outputs.changed }}
+          DEGRADED: ${{ needs.candidate.outputs.degraded }}
+          BASE: ${{ needs.candidate.outputs.base }}
+          PUSHED: ${{ needs.publish.outputs.pushed }}
+          PUBLISH: ${{ needs.publish.result }}
+          CHECK: ${{ needs.readback.result }}
+        run: |
+          set -euo pipefail
+          echo "Base $BASE, changed $DIRTY, published $PUSHED, readback $CHECK, partial hold $DEGRADED" >> "$GITHUB_STEP_SUMMARY"
+          test "$BUILT" = success && test -n "$BASE" || exit 1
+          case "$DIRTY" in
+            true) test "$PUBLISH" = success && test "$CHECK" = success && test -n "$PUSHED" || exit 1 ;;
+            false) test "$PUBLISH" = skipped && test "$CHECK" = skipped || exit 1 ;;
+            *) exit 1 ;;
+          esac
+          test "$DEGRADED" = false

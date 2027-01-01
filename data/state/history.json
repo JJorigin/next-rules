@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "events": [
+    {
+      "at": "2026-12-31T15:04:16+00:00",
+      "inputs": "9c898a4f0a84b6de97850f945ce91ffea0dd6b30521e3ccca62a230c7d666807",
+      "delta": {
+        "google": {
+          "added": 1,
+          "removed": 0,
+          "expansion": 0
+        },
+        "cn-ip": {
+          "added": 22,
+          "removed": 19,
+          "expansion": 0
+        },
+        "google-ip": {
+          "added": 89,
+          "removed": 54,
+          "expansion": 0
+        }
+      },
+      "opened": 17,
+      "resolved": 0
+    },
+    {
+      "at": "2027-01-01T07:38:25+00:00",
+      "inputs": "2ad74eaa57bb4888a0bd97a0445ebb5558f48724445959aa8110eef887da593d",
+      "delta": {
+        "cn": {
+          "added": 46,
+          "removed": 0,
+          "expansion": 0
+        }
+      },
+      "opened": 1,
+      "resolved": 0
+    }
+  ]
+}

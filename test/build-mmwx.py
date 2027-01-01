@@ -11,12 +11,13 @@ from urllib.request import urlopen
 root = Path(__file__).resolve().parent.parent
 cache = root / ".cache"
 cache.mkdir(exist_ok=True)
-commit = "bce3bfa34fff0bed7e7dee63b9302ee73dd5e9ac"
+commit = "2b1f9bd6e1944cb0c64b10b14046172a75ca45a5"
 url = "https://codeload.github.com/mmwx-group/mmwX-plugins/tar.gz/" + commit
-archive = cache / "mmw.tar.gz"
+archive = cache / ("mmw-"+commit+".tar.gz")
 data = archive.read_bytes() if archive.exists() else urlopen(url, timeout=60).read()
-if hashlib.sha256(data).hexdigest() != "07725f1553deeaf514add7c14bec0e14ce03506a23bcd1bcf4d8616a2093f4ad":
+if hashlib.sha256(data).hexdigest() != "13fe19913f478e1fc23c49805f08816b3570de29e13cd6097452ff3ab650e365":
     raise ValueError("Check the pinned V3 archive before building it")
+if not archive.exists():archive.write_bytes(data)
 with tempfile.TemporaryDirectory(dir=cache) as directory:
     work = Path(directory)
     with tarfile.open(fileobj=io.BytesIO(data)) as bundle:

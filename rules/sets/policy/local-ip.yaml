@@ -1,0 +1,4 @@
+# 仅匹配已知的本地网络地址
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "GEOIP,private,no-resolve"

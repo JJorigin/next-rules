@@ -1,9 +1,6 @@
 * text=auto eol=lf
-*.mrs binary
-rules/ai/upstream-global.yaml -text
-rules/crypto.yaml -text
-rules/media/upstream/** -text
+data/** -text
+rules/sets/** -text
+docs/licenses/** -text
 test/fixtures/** -text
-rules/licenses/** -text
-# Historical snapshots retain their original bytes and whitespace.
 old/** -text -whitespace

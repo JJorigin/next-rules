@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
-const {group} = require('../tools/v2-policy.cjs');
+const {group} = require('../tools/policy.cjs');
 const source = require('../.cache/fragment.json');
 
 module.exports = function render(nodes) {

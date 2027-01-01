@@ -1,0 +1,4 @@
+# 优先识别与国内分类重叠的币圈服务
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "DOMAIN-SUFFIX,aicoinstorge.com"

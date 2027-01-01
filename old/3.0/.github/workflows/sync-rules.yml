@@ -1,0 +1,92 @@
+name: Sync maintained rule sources
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-sync
+  cancel-in-progress: false
+jobs:
+  candidate:
+    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      digest: ${{ steps.diff.outputs.digest }}
+      degraded: ${{ steps.diff.outputs.degraded }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/runtime
+      - name: Check upstream revisions independently
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/sync-rules.py --fetch
+      - run: node tools/build-v2.cjs
+      - id: diff
+        run: python tools/update-patch.py prepare
+      - name: Verify the generated candidate
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python test/verify.py
+      - name: Confirm tested files match candidate
+        if: steps.diff.outputs.changed == 'true'
+        shell: bash
+        env:
+          PATCH_DIGEST: ${{ steps.diff.outputs.digest }}
+        run: |
+          set -euo pipefail
+          git diff --binary --full-index --no-color --no-ext-diff --no-renames > .cache/post-test.patch
+          echo "$PATCH_DIGEST  .cache/post-test.patch" | sha256sum -c -
+          echo "$PATCH_DIGEST  .cache/data.patch" | sha256sum -c -
+          cat .cache/validation.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          name: data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/data.patch
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 2
+  publish:
+    needs: candidate
+    if: needs.candidate.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache
+      - name: Apply verified data only
+        env:
+          PATCH_DIGEST: ${{ needs.candidate.outputs.digest }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 tools/update-patch.py apply
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync verified upstream rules and validation record'
+          git push origin HEAD:refs/heads/main
+  report:
+    needs: [candidate, publish]
+    if: always() && needs.candidate.outputs.degraded == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: |
+          echo "::error::One or more sources were held. See the source checks summary."
+          exit 1

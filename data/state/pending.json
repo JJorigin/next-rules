@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "items": {
+    "08f05b9515c7c1a15fe163e7df4bd880d3f157ef3e3221878ece682ba5a227dd": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,replit.app",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "34f566d4d45d10d7f584aabcc05369a6ab28ef7ace93547a378017213f840d5d": {
+      "source": "ai",
+      "row": "DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "3630e329f133c8619b279d45d703527d9ff6b11f3b3ec55f4c96953825784a1c": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,hf.space",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "455f49be2ff1b3e5fc87f911d562ebcfb32a73f82f5fead219a59f3a524bcb9f": {
+      "source": "ai",
+      "row": "DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "4e23af02e2e4db17229648d15187d6dd2f69e3babcd8e29f38ea2349e0f4fb3a": {
+      "source": "meta-ads",
+      "row": "+.adsbygoogle.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "574b9074db800f6a54a98732a799eae175cf63f8e404b9984d7b02ab2cca66a7": {
+      "source": "ai",
+      "row": "DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "5a67d5ef09ec63ba924afe327813514730edc9415dd1618b48f2b2dd2731c89a": {
+      "source": "ai",
+      "row": "DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "606e9f8e42f2bf273163cb7d190ac882d1d196a6b7ec03a43027c834cb53986e": {
+      "source": "meta-ai",
+      "row": "+.workbuddy.ai",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "6d2a5ec5f9d3360171a9c6f1dda904d9ed7472f84a1c46628b983605ad22c46e": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,atmeta.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "7c87f9b97fea25828dd876c381f8788b5393464a63d01d211023c1a4f399b710": {
+      "source": "ai",
+      "row": "DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "7eb0034c46a3521c5302b61e355af30c324218211d94b31339475ff2b3ad80ac": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,windsurf.build",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "954aaece374f31bfac31d1e6ea454a2e0d518093820485a360e3906420d1e78f": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,repl.co",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "9a5ab1fb127f4e1c1afe5be1d4ffbd6907ef5775b8964918a253643814b4fda1": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,claude.app",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "b13a21d367ab58466f78f04e2d64bea7af9c45b29a5b447d542a988c270b0588": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,claudeusercontent.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "c4c432912823cdbb481626a4f8fec3605838a5c3c907885087ff03e340ec4851": {
+      "source": "meta-google",
+      "row": "+.adsbygoogle.com",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "d8e38447612db9a8261ff9035c85ef534a201f4278fa7478f59497cf9f4dfb50": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,ai.studio",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "f0dc69acd24e6713fe89c046fb72289ddd7bfa3ef43dcbebb00194b0864cde50": {
+      "source": "ai",
+      "row": "DOMAIN-SUFFIX,chatgpt.site",
+      "first_seen": "2026-12-31T15:04:16+00:00",
+      "reason": "needs-evidence"
+    },
+    "fdfba2739a2a66233a64eebea73f2ee06444cc1abbd9ffb23a22b93d4a65bfdb": {
+      "source": "meta-cn",
+      "row": "+.microad.jp",
+      "first_seen": "2027-01-01T07:38:25+00:00",
+      "reason": "needs-evidence"
+    }
+  },
+  "retry_after": {}
+}

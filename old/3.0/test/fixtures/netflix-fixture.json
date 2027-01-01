@@ -1,0 +1,5 @@
+{
+  "ipv6": "2607:fb10::",
+  "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/7f884e9a477d37cc3b913c72d71ad0e29da674d7/geo/geoip/netflix.list",
+  "source_sha256": "21b6ddeeac461f72bd0097e203d82916b38da6b53dce0cc768d7e4386a8baad0"
+}

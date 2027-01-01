@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "ai_hosts": [
+    "ark-acg-ap-southeast-1.tos-ap-southeast-1.volces.com",
+    "ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com",
+    "ark-content-generation-v2-ap-southeast-1.tos-ap-southeast-1.volces.com",
+    "rh-hk-canvas-files.xiaoyaoyou.com",
+    "rh-hk-images.xiaoyaoyou.com"
+  ],
+  "ai_prior": [
+    "DOMAIN-SUFFIX,anthropic.com.cn",
+    "DOMAIN-SUFFIX,trae-api-sg.mchost.guru",
+    "DOMAIN-SUFFIX,lovart.ai",
+    "DOMAIN-SUFFIX,qoder.com"
+  ],
+  "cn_service_tags": [
+    "58tongcheng", "alibaba", "baidu", "bilibili", "bytedance",
+    "category-automobile-cn", "category-bank-cn", "category-blog-cn", "category-collaborate-cn", "category-dev-cn",
+    "category-documents-cn", "category-education-cn", "category-electronic-cn", "category-enterprise-query-platform-cn", "category-entertainment-cn",
+    "category-food-cn", "category-games-cn", "category-logistics-cn", "category-media-cn", "category-mooc-cn",
+    "category-netdisk-cn", "category-scholar-cn", "category-securities-cn", "category-social-media-cn", "category-wiki-cn",
+    "cctv", "chinamobile", "ctrip", "didi", "dingtalk",
+    "douban", "douyin", "eleme", "gitee", "huawei",
+    "jd", "kingsoft", "kuaishou", "meituan", "netease",
+    "oppo", "pinduoduo", "sina", "sogou", "sohu",
+    "suning", "tencent", "unionpay", "vivo", "wps",
+    "xiaohongshu", "xiaomi", "ximalaya", "xunlei", "youku",
+    "zhihu"
+  ],
+  "cn_media": ["ku6.com", "ku6.net", "ku6cdn.com", "ku6img.com"],
+  "cn_hosts": [
+    "rh-canvas-files.xiaoyaoyou.com",
+    "rh-canvas-static.xiaoyaoyou.com",
+    "rh-images.xiaoyaoyou.com"
+  ],
+  "cn_pair": "geo/geosite/category-ai-cn.list",
+  "approved_ai_families": [
+    [
+      "openai.com",
+      "chatgpt.com"
+    ],
+    [
+      "anthropic.com",
+      "claude.ai"
+    ],
+    [
+      "gemini.google.com"
+    ],
+    [
+      "cursor.com"
+    ],
+    [
+      "copilot.microsoft.com"
+    ],
+    [
+      "grokusercontent.com",
+      "spacexsi.com",
+      "x.ai"
+    ]
+  ],
+  "control": {
+    "domain_review_ratio": 0.2,
+    "history_limit": 32,
+    "max_part_bytes": 4194304,
+    "max_total_bytes": 134217728,
+    "retry_seconds": 180,
+    "provider_interval": 86400,
+    "schedule_hours": 6
+  },
+  "unchanged_disputes": {
+    "domestic": [
+      "kimi.ai",
+      "minimax.io",
+      "moonshot.ai",
+      "qwen.ai",
+      "qwenlm.ai"
+    ],
+    "international": [
+      "qwen.com",
+      "kling.ai",
+      "tabbit.ai"
+    ]
+  },
+  "vps_cn_url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/cn.yaml",
+  "cn_evidence_path": "data/sources/ai/upstream-cn.yaml",
+  "telegram_evidence_path": "data/sources/telegram/cidr.txt"
+}

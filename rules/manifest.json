@@ -1,0 +1,473 @@
+{
+  "schema": 2,
+  "files": {
+    "ai-domain": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-exact.yaml",
+      "path": "rules/sets/ai/domains-exact.yaml",
+      "sha256": "3c4acfd0fa8457bd88cd9d8e29d425a234738b8f4c1535ddb554a449ea4ef9a3",
+      "bytes": 17321,
+      "count": 471,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "ai-regex": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-regex.yaml",
+      "path": "rules/sets/ai/domains-regex.yaml",
+      "sha256": "cb290ecec472e824c96adefbeb505dd2f97f56f9ddf09a92a71d818fd712aec5",
+      "bytes": 18076,
+      "count": 490,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "ai-context": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/context.yaml",
+      "path": "rules/sets/ai/context.yaml",
+      "sha256": "1280ad52bc77888f1cc90a354f6f7d13caa77507136d7a1cd078ce54489abd31",
+      "bytes": 1068,
+      "count": 31,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "ai-voice": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/voice-ip.yaml",
+      "path": "rules/sets/ai/voice-ip.yaml",
+      "sha256": "1e4c110bc1fe025425e5b14d095e7e7b05b8c9ea4ceb1fdef65f6d23a0c282aa",
+      "bytes": 19821,
+      "count": 859,
+      "behavior": "ipcidr",
+      "format": "yaml"
+    },
+    "claude-inbound": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/claude-inbound.yaml",
+      "path": "rules/sets/ai/claude-inbound.yaml",
+      "sha256": "f20bcc078040df2e8221ef5dc48a31a1c623d3fd6b31a84e19f6793e5dac52a7",
+      "bytes": 199,
+      "count": 3,
+      "behavior": "ipcidr",
+      "format": "yaml"
+    },
+    "crypto": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/crypto/exchanges.yaml",
+      "path": "rules/sets/crypto/exchanges.yaml",
+      "sha256": "186f0ff8c19f170faff0e060453bf38c67da6052ccceab5d3b76b8c5b3931539",
+      "bytes": 8662,
+      "count": 254,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-channel4": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/channel4.yaml",
+      "path": "rules/sets/media/channel4.yaml",
+      "sha256": "7160d5263a0223e6a65e0e0645d69b2854c63f531089745c358d7996e3aef1ad",
+      "bytes": 224,
+      "count": 2,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-itv": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/itv.yaml",
+      "path": "rules/sets/media/itv.yaml",
+      "sha256": "1914c946a81781fc09f034c1d293b7c61f76cc26c9c6af443249b152e8d15c96",
+      "bytes": 270,
+      "count": 3,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-fubo": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/fubo.yaml",
+      "path": "rules/sets/media/fubo.yaml",
+      "sha256": "749ef214c594dd74cdbf7f9ddcdcccf5cee126c02b90a6d38e0bc733ba3feea3",
+      "bytes": 219,
+      "count": 2,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-crunchyroll": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/crunchyroll.yaml",
+      "path": "rules/sets/media/crunchyroll.yaml",
+      "sha256": "cfbca43b91bfaf4437b683f4fc318b1cebb64895c094837a4cabf5c480f801fe",
+      "bytes": 233,
+      "count": 3,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-linetv": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv.yaml",
+      "path": "rules/sets/media/linetv.yaml",
+      "sha256": "1c67bbfa4e3762d91d60caf960b974e59cfdd7157c5ff32855f1f19f3dea3cdc",
+      "bytes": 533,
+      "count": 7,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-linetv-domain": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv-domain.yaml",
+      "path": "rules/sets/media/linetv-domain.yaml",
+      "sha256": "7d57087b45ab7d9e5ce73657b45fb719f47d01323f520ad38824cd5d0ba8e96e",
+      "bytes": 411,
+      "count": 6,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-friday": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/friday.yaml",
+      "path": "rules/sets/media/friday.yaml",
+      "sha256": "19bbd04020fcb37fcd847ee2e2407368cb57e322add9f278232a2c2e40f5dc81",
+      "bytes": 203,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "media-hulujp": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/hulujp.yaml",
+      "path": "rules/sets/media/hulujp.yaml",
+      "sha256": "121fa0f111cbe802c3f828d2e5b1477439947d780ac13bd3cfd9858cef1a0fe9",
+      "bytes": 309,
+      "count": 5,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "software": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/software.yaml",
+      "path": "rules/sets/policy/software.yaml",
+      "sha256": "4637c7ec55d8d6a2402441078e811d28cecf2464569d06e35a7ae1f214c1ec00",
+      "bytes": 275,
+      "count": 4,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "crypto-priority": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-priority.yaml",
+      "path": "rules/sets/policy/crypto-priority.yaml",
+      "sha256": "a8be8b0f51b7306bbe4af473d5de63ebe58148b8cee6e3ecd97d264f0450fcd3",
+      "bytes": 141,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "crypto-late": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-late.yaml",
+      "path": "rules/sets/policy/crypto-late.yaml",
+      "sha256": "a0acc142d37aa439e4e1d3c6683e9231611a5838775e172082f4b6ae958895b1",
+      "bytes": 219,
+      "count": 2,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "local-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-ip.yaml",
+      "path": "rules/sets/policy/local-ip.yaml",
+      "sha256": "e0a9cd270bf4d46e45ebe4c9b8edbfafca8094a249fd074b86b574e0c5756848",
+      "bytes": 123,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "local-host": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-host.yaml",
+      "path": "rules/sets/policy/local-host.yaml",
+      "sha256": "371317dd54f977c7edf858d5d188a3ccea2f5583b01aaf94ec77acc4db2df625",
+      "bytes": 90,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "stun-pattern": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/stun-pattern.yaml",
+      "path": "rules/sets/policy/stun-pattern.yaml",
+      "sha256": "7f460af5f7d0402669bf09b1d59990b47a5d271fe402aa6ae51609e675b5d5fd",
+      "bytes": 159,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "voice-port": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/voice-port.yaml",
+      "path": "rules/sets/policy/voice-port.yaml",
+      "sha256": "621fad560a328c25315be779501f1270a88c78958562032b7fed6225f8bcaf48",
+      "bytes": 135,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-cn": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-cn.yaml",
+      "path": "rules/sets/policy/extra-cn.yaml",
+      "sha256": "9ba89405e4f085ec48b62311a6d3a3377d86ccc135573dcbf7613e3dda30ef7d",
+      "bytes": 182344,
+      "count": 5312,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-ads": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ads.yaml",
+      "path": "rules/sets/policy/extra-ads.yaml",
+      "sha256": "f7efd42bf5fcdab272c3c52cd543a83c4fa53e8630d3529bbd20d063896d47fa",
+      "bytes": 192,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-google": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-google.yaml",
+      "path": "rules/sets/policy/extra-google.yaml",
+      "sha256": "85579702588bd2c8f224c84bde49c2af9b9e2d781f9152a326d9599df85b2b6c",
+      "bytes": 265,
+      "count": 2,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-microsoft": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-microsoft.yaml",
+      "path": "rules/sets/policy/extra-microsoft.yaml",
+      "sha256": "61513eda8692ba985e88313e6d6b084fb5dea456d4e799895dc2321eebfe5e52",
+      "bytes": 174,
+      "count": 1,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-media-global": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-global.yaml",
+      "path": "rules/sets/policy/extra-media-global.yaml",
+      "sha256": "7cc4a5d020f8a4cc3380be1d266f458a29e15eb29dc40f5406d6d51a65361f7b",
+      "bytes": 495,
+      "count": 6,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-media-apac": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-apac.yaml",
+      "path": "rules/sets/policy/extra-media-apac.yaml",
+      "sha256": "50046b190c7711cf98778212131a5fa490b58d84dc36bdf4af62d4f563e98f22",
+      "bytes": 324,
+      "count": 5,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "extra-ai-native": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ai-native.yaml",
+      "path": "rules/sets/policy/extra-ai-native.yaml",
+      "sha256": "831556c0c7ba1bbd42778603537266d4e3b802a536d346139293bbf645be2dc5",
+      "bytes": 12481,
+      "count": 348,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "ai-stop": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-stop.yaml",
+      "path": "rules/sets/policy/ai-stop.yaml",
+      "sha256": "fe83d77ec63c619472d0f7deb3ee6147f316699496ea3899294467ea896d6b35",
+      "bytes": 17983,
+      "count": 489,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "ai-check": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-check.yaml",
+      "path": "rules/sets/policy/ai-check.yaml",
+      "sha256": "49215eeaa216d10d077d6c43a35f720b7cb6c9117ceccbc1d7ab8a960ab1d11f",
+      "bytes": 17318,
+      "count": 471,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "priority-guard": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/priority-guard.yaml",
+      "path": "rules/sets/policy/priority-guard.yaml",
+      "sha256": "99b56bf5e65f057e2e2aad8bf1adf634775100ba988add929f5584d672ab7545",
+      "bytes": 18082,
+      "count": 493,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "default-traffic": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/default-traffic.yaml",
+      "path": "rules/sets/policy/default-traffic.yaml",
+      "sha256": "6a29d0df3278dcfefe06ef9b4c683fbee317b7c851b98d31703ce528b16b41ee",
+      "bytes": 146,
+      "count": 2,
+      "behavior": "classical",
+      "format": "yaml"
+    },
+    "meta-cn": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn.txt",
+      "path": "rules/sets/meta/cn.txt",
+      "sha256": "582945f2995440154890eb9e8385f5fce63ce7326b9b87af472a6f560fad38ac",
+      "bytes": 1594982,
+      "count": 109031,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-ads": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ads.txt",
+      "path": "rules/sets/meta/ads.txt",
+      "sha256": "862f82cf49680c6514f98d5c30a6b7d4057da4e6800a52c77f8881016887749c",
+      "bytes": 17518,
+      "count": 904,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-youtube": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/youtube.txt",
+      "path": "rules/sets/meta/youtube.txt",
+      "sha256": "4b0981a3d237918563538434a9f73d978a2dca5c6d72768c92af054ccc3a7ef8",
+      "bytes": 3004,
+      "count": 194,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-google": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google.txt",
+      "path": "rules/sets/meta/google.txt",
+      "sha256": "5db95f3983caae5018d27386f922cdc810793b4fdfab7d477a6e0f658083595c",
+      "bytes": 16103,
+      "count": 985,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-microsoft": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/microsoft.txt",
+      "path": "rules/sets/meta/microsoft.txt",
+      "sha256": "51b21466e4f4a7ece6e29a2f840d10e3748cbe4b3ab5aa59ced36476160ff14f",
+      "bytes": 14149,
+      "count": 714,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-apple": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apple.txt",
+      "path": "rules/sets/meta/apple.txt",
+      "sha256": "4f64d1a496ce45f847f67d824611c5e75fdc8a644d403a54a3e707b2c4bb2e5b",
+      "bytes": 34597,
+      "count": 1669,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-telegram": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram.txt",
+      "path": "rules/sets/meta/telegram.txt",
+      "sha256": "55ea80be8348a049102558c950cb2187962d4a7570c67a226ec6d38a6a801ec3",
+      "bytes": 305,
+      "count": 22,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-media-global": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-global.txt",
+      "path": "rules/sets/meta/media-global.txt",
+      "sha256": "3144c7de6d5ea6e14d4f4ec9b30571d4b9f3f1563accf764a8bf601eb4ccf9a1",
+      "bytes": 10773,
+      "count": 567,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-media-apac": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-apac.txt",
+      "path": "rules/sets/meta/media-apac.txt",
+      "sha256": "04a1c11998137a9971cda482da92ae82698187da8f59df16d55840b80c14ba5b",
+      "bytes": 2211,
+      "count": 114,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-software": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/software.txt",
+      "path": "rules/sets/meta/software.txt",
+      "sha256": "0829443bd27dcd8cdd7db5b45ee61e1472b1b5be7bb403b578a5f0262e0c6b81",
+      "bytes": 701,
+      "count": 43,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-ai": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai.txt",
+      "path": "rules/sets/meta/ai.txt",
+      "sha256": "7349ecc71b47dadbfe96b91dd7f67073547874cc375d470ed387df5eb0e79f46",
+      "bytes": 4681,
+      "count": 243,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-ai-native": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai-native.txt",
+      "path": "rules/sets/meta/ai-native.txt",
+      "sha256": "3c4e35b2403a48cdb825a2ab9eabb2ed9a426e9ae0fd8148c889a5b329b507e0",
+      "bytes": 3097,
+      "count": 133,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-cn-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-ip.txt",
+      "path": "rules/sets/meta/cn-ip.txt",
+      "sha256": "d486003f99234eb1d2c6e1ac3d3f5c12d411de8b6eb289dc7773787ffe4f92ff",
+      "bytes": 86933,
+      "count": 5407,
+      "behavior": "ipcidr",
+      "format": "text"
+    },
+    "meta-google-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google-ip.txt",
+      "path": "rules/sets/meta/google-ip.txt",
+      "sha256": "9896acd360e102dbf0beaf4b0f7ab6491cb9c531a2bb269ee6b319ea091e7de8",
+      "bytes": 137181,
+      "count": 6733,
+      "behavior": "ipcidr",
+      "format": "text"
+    },
+    "meta-netflix-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/netflix-ip.txt",
+      "path": "rules/sets/meta/netflix-ip.txt",
+      "sha256": "d7c71269113609b715d66f6986bec29774527d2d131cbc0dea9c7280dcc5c779",
+      "bytes": 2245,
+      "count": 122,
+      "behavior": "ipcidr",
+      "format": "text"
+    },
+    "telegram-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-ip.txt",
+      "path": "rules/sets/meta/telegram-ip.txt",
+      "sha256": "57c01478a9012450194b43f4c6687b43e61c49e8fe6864db893f625dc1736b32",
+      "bytes": 178,
+      "count": 11,
+      "behavior": "ipcidr",
+      "format": "text"
+    },
+    "meta-apac-priority": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apac-priority.txt",
+      "path": "rules/sets/meta/apac-priority.txt",
+      "sha256": "8c9790ef9ce9ff687eb852d1679a69d8f25469a0b3980179ee447836bb7c0f19",
+      "bytes": 213,
+      "count": 15,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-cn-priority": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-priority.txt",
+      "path": "rules/sets/meta/cn-priority.txt",
+      "sha256": "7e40aa19cb01dbb63a72b20ca27fd78942a651c36001149971c911380360fdfb",
+      "bytes": 8698,
+      "count": 371,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-stun": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/stun.txt",
+      "path": "rules/sets/meta/stun.txt",
+      "sha256": "c9f0bbc11a74d6e86aef3b22db092a493b49c9f178f6924954ee86b90df09a2c",
+      "bytes": 6313,
+      "count": 359,
+      "behavior": "domain",
+      "format": "text"
+    },
+    "meta-telegram-service-ip": {
+      "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-service-ip.txt",
+      "path": "rules/sets/meta/telegram-service-ip.txt",
+      "sha256": "53437464eec1ac4396b00e8b6ad427ed0cf54bfac6339575a2cef48d8753e961",
+      "bytes": 193,
+      "count": 12,
+      "behavior": "ipcidr",
+      "format": "text"
+    }
+  }
+}

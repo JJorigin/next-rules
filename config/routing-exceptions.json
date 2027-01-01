@@ -1,0 +1,20 @@
+{
+  "software": [
+    "Discord",
+    "Steam",
+    "EpicGames",
+    "WhatsApp"
+  ],
+  "crypto-priority": [
+    "DOMAIN-SUFFIX,aicoinstorge.com"
+  ],
+  "crypto": [
+    "aicoin.com",
+    "solscan.io",
+    "dydx.trade",
+    "bitmart.com"
+  ],
+  "crypto-late": [
+    "DOMAIN,api.gateio.ws"
+  ]
+}

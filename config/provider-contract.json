@@ -1,0 +1,262 @@
+{
+  "ai-context": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/context.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "ai-domain": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-exact.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "ai-regex": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/domains-regex.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "claude-inbound": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/claude-inbound.yaml",
+    "behavior": "ipcidr",
+    "format": "yaml"
+  },
+  "ai-voice": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/ai/voice-ip.yaml",
+    "behavior": "ipcidr",
+    "format": "yaml"
+  },
+  "crypto": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/crypto/exchanges.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-channel4": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/channel4.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-itv": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/itv.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-fubo": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/fubo.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-crunchyroll": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/crunchyroll.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-linetv": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-linetv-domain": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/linetv-domain.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-friday": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/friday.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "media-hulujp": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/media/hulujp.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "software": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/software.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "crypto-priority": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-priority.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "crypto-late": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/crypto-late.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "local-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-ip.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "local-host": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/local-host.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "stun-pattern": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/stun-pattern.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "voice-port": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/voice-port.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-cn": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-cn.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-ads": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ads.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-google": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-google.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-microsoft": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-microsoft.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-media-global": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-global.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-media-apac": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-media-apac.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "extra-ai-native": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/extra-ai-native.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "ai-stop": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-stop.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "ai-check": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/ai-check.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "default-traffic": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/default-traffic.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  },
+  "meta-cn": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-ads": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ads.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-youtube": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/youtube.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-google": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-microsoft": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/microsoft.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-apple": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apple.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-telegram": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-media-global": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-global.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-media-apac": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/media-apac.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-software": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/software.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-ai": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-ai-native": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/ai-native.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-cn-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-ip.txt",
+    "behavior": "ipcidr",
+    "format": "text"
+  },
+  "meta-google-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/google-ip.txt",
+    "behavior": "ipcidr",
+    "format": "text"
+  },
+  "meta-netflix-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/netflix-ip.txt",
+    "behavior": "ipcidr",
+    "format": "text"
+  },
+  "telegram-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-ip.txt",
+    "behavior": "ipcidr",
+    "format": "text"
+  },
+  "meta-apac-priority": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/apac-priority.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-cn-priority": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/cn-priority.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-stun": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/stun.txt",
+    "behavior": "domain",
+    "format": "text"
+  },
+  "meta-telegram-service-ip": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/meta/telegram-service-ip.txt",
+    "behavior": "ipcidr",
+    "format": "text"
+  },
+  "priority-guard": {
+    "url": "https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/rules/sets/policy/priority-guard.yaml",
+    "behavior": "classical",
+    "format": "yaml"
+  }
+}

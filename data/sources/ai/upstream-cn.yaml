@@ -1,0 +1,521 @@
+# AI Proxy Rules - China AI Providers
+# Aggregated China AI provider rules.
+# https://github.com/VPSDance/ai-proxy-rules
+
+payload:
+  # AI Indeed / Core
+  - DOMAIN-SUFFIX,ai-indeed.com
+  - DOMAIN-SUFFIX,soiawork.cn
+
+  # AISpeech DUI / Core
+  - DOMAIN-SUFFIX,dui.ai
+  - DOMAIN-SUFFIX,duiopen.com
+
+  # Alibaba AI / Core
+  - DOMAIN,bailian.console.aliyun.com
+  - DOMAIN,qodercn-jb.oss-cn-hangzhou.aliyuncs.com
+  - DOMAIN,token-plan.maas.qianwenaiapi.com
+  - DOMAIN,token-plan.maas.qwencloudapi.com
+  - DOMAIN-SUFFIX,qianwen.aliyun.com
+  - DOMAIN-SUFFIX,qianwen.com
+  - DOMAIN-SUFFIX,qianwenai.com
+  - DOMAIN-SUFFIX,qoder.cn
+  - DOMAIN-SUFFIX,qoder.com.cn
+  - DOMAIN-SUFFIX,qwen.ai
+  - DOMAIN-SUFFIX,qwen.com
+  - DOMAIN-SUFFIX,qwenlm.ai
+  - DOMAIN-SUFFIX,tongyi.aliyun.com
+  - DOMAIN-SUFFIX,tongyi.com
+
+  # Alibaba AI / DashScope
+  - DOMAIN,cn-hongkong.dashscope.aliyuncs.com
+  - DOMAIN,dashscope-a717.oss-accelerate.aliyuncs.com
+  - DOMAIN,dashscope-intl.aliyuncs.com
+  - DOMAIN,dashscope-result-bj.oss-accelerate.aliyuncs.com
+  - DOMAIN,dashscope-result-bj.oss-cn-beijing.aliyuncs.com
+  - DOMAIN,dashscope-result-cd.oss-cn-chengdu.aliyuncs.com
+  - DOMAIN,dashscope-result-gz.oss-cn-guangzhou.aliyuncs.com
+  - DOMAIN,dashscope-result-hy.oss-cn-heyuan.aliyuncs.com
+  - DOMAIN,dashscope-result-hz.oss-cn-hangzhou.aliyuncs.com
+  - DOMAIN,dashscope-result-sh.oss-accelerate.aliyuncs.com
+  - DOMAIN,dashscope-result-sh.oss-cn-shanghai.aliyuncs.com
+  - DOMAIN,dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com
+  - DOMAIN,dashscope-result-wlcb-acdr-1.oss-cn-wulanchabu-acdr-1.aliyuncs.com
+  - DOMAIN,dashscope-result-wlcb.oss-cn-wulanchabu.aliyuncs.com
+  - DOMAIN,dashscope-result-zjk.oss-cn-zhangjiakou.aliyuncs.com
+  - DOMAIN,dashscope-us.aliyuncs.com
+  - DOMAIN,dashscope.aliyuncs.com
+  - DOMAIN-SUFFIX,ap-northeast-1.maas.aliyuncs.com
+  - DOMAIN-SUFFIX,ap-southeast-1.maas.aliyuncs.com
+  - DOMAIN-SUFFIX,cn-beijing.maas.aliyuncs.com
+  - DOMAIN-SUFFIX,cn-hongkong.maas.aliyuncs.com
+  - DOMAIN-SUFFIX,eu-central-1.maas.aliyuncs.com
+  - DOMAIN-SUFFIX,us-east-1.maas.aliyuncs.com
+
+  # Alibaba Cloud Intelligent Speech Interaction / Speech Synthesis
+  - DOMAIN,nls-gateway-cn-beijing.aliyuncs.com
+  - DOMAIN,nls-gateway-cn-shanghai.aliyuncs.com
+  - DOMAIN,nls-gateway-cn-shenzhen.aliyuncs.com
+
+  # Alibaba Cloud Intelligent Speech Interaction / Authentication
+  - DOMAIN,nls-meta.cn-shanghai.aliyuncs.com
+
+  # Ant Afu / Core
+  - DOMAIN-SUFFIX,antafu.com
+  - DOMAIN-SUFFIX,antaq.com
+
+  # Ask Diandian / Core
+  - DOMAIN-SUFFIX,askdiandian.com
+  - DOMAIN-SUFFIX,diandianlife.top
+
+  # Azure Speech (China) / Studio
+  - DOMAIN,speech.azure.cn
+
+  # Azure Speech (China) / Speech Synthesis
+  - DOMAIN-SUFFIX,tts.speech.azure.cn
+
+  # Baichuan AI / Core
+  - DOMAIN-SUFFIX,baichuan-ai.com
+
+  # Baidu AI / Core
+  - DOMAIN,ernie.baidu.com
+  - DOMAIN,qianfan.baidubce.com
+  - DOMAIN,wenxin.baidu.com
+  - DOMAIN,yiyan.baidu.com
+
+  # Baidu Speech / Speech Synthesis
+  - DOMAIN,aip.baidubce.com
+  - DOMAIN,tsn.baidu.com
+
+  # ByteDance AI (China) / Core
+  - DOMAIN-SUFFIX,coze.cn
+  - DOMAIN-SUFFIX,cozeapp.net
+  - DOMAIN-SUFFIX,cozebaas.cn
+  - DOMAIN-SUFFIX,cozebuild.com
+  - DOMAIN-SUFFIX,cozecdn.com
+  - DOMAIN-SUFFIX,cozedeploy.com
+  - DOMAIN-SUFFIX,cozefn.cn
+  - DOMAIN-SUFFIX,cozeide.cn
+  - DOMAIN-SUFFIX,cozesdk.com
+  - DOMAIN-SUFFIX,doudou.com
+  - DOMAIN-SUFFIX,marscode.cn
+  - DOMAIN-SUFFIX,marscode.com.cn
+  - DOMAIN-SUFFIX,mcbaas.work
+  - DOMAIN-SUFFIX,mcdemo.show
+  - DOMAIN-SUFFIX,mchost.guru
+  - DOMAIN-SUFFIX,mcprev.cn
+  - DOMAIN-SUFFIX,tcwqqdy.guru
+  - DOMAIN-SUFFIX,trae.cn
+  - DOMAIN-SUFFIX,trae.com.cn
+  - DOMAIN-SUFFIX,trae.guru
+  - DOMAIN-SUFFIX,yoma.cn
+
+  # ByteDance AI (China) / Discovered
+  - DOMAIN-SUFFIX,coze-dns-01.com
+  - DOMAIN-SUFFIX,coze.email
+  - DOMAIN-SUFFIX,coze.site
+  - DOMAIN-SUFFIX,cozetest.cn
+  - DOMAIN-SUFFIX,cozetest2.cn
+  - DOMAIN-SUFFIX,cozetest3.cn
+
+  # Chatterfly / Core
+  - DOMAIN,chatterfly.gtimg.com
+  - DOMAIN,chatterfly.tencent.com
+  - DOMAIN-SUFFIX,chatterfly.cn
+  - DOMAIN-SUFFIX,chatterflycdn.com
+
+  # ClawHub (China) / Core
+  - DOMAIN,mirror-cn.clawhub.com
+  - DOMAIN-SUFFIX,clawhub-mirror.com
+
+  # CodeBuddy / WorkBuddy / Core
+  - DOMAIN-SUFFIX,codebuddy.ai
+  - DOMAIN-SUFFIX,codebuddy.cn
+  - DOMAIN-SUFFIX,workbuddy.ai
+  - DOMAIN-SUFFIX,workbuddy.cn
+
+  # CodeBuddy / WorkBuddy / Discovered
+  - DOMAIN-SUFFIX,workbuddy.host
+
+  # DeepSeek / Core
+  - DOMAIN-SUFFIX,deepseek.com
+  - DOMAIN-SUFFIX,deepseeksvc.com
+
+  # Baidu DuMate / Core
+  - DOMAIN-SUFFIX,dumate.cn
+
+  # Favonis / Core
+  - DOMAIN-SUFFIX,favonis.cloud
+  - DOMAIN-SUFFIX,favonis.com
+  - DOMAIN-SUFFIX,favonis.space
+
+  # Haimian Music / Core
+  - DOMAIN-SUFFIX,haimian.com
+  - DOMAIN-SUFFIX,haimianyinyue.com
+
+  # HappyHorse (China) / Core
+  - DOMAIN-SUFFIX,aorizon.cn
+  - DOMAIN-SUFFIX,happyhorse.cn
+  - DOMAIN-SUFFIX,happyshrimp.cn
+  - DOMAIN-SUFFIX,happywan.cn
+  - DOMAIN-SUFFIX,sleeplesshorizon.cn
+
+  # Huawei Cloud MaaS / Core
+  - DOMAIN,api.modelarts-maas.com
+
+  # iFLYTEK AI / Core
+  - DOMAIN,agent.xfyun.cn
+  - DOMAIN,maas-api.cn-huabei-1.xf-yun.com
+  - DOMAIN,maas-coding-api.cn-huabei-1.xf-yun.com
+  - DOMAIN,maas-token-api-lac.xf-yun.com
+  - DOMAIN,maas-token-api.cn-huabei-1.xf-yun.com
+  - DOMAIN,maas.xfyun.cn
+  - DOMAIN,spark-api-open.xf-yun.com
+  - DOMAIN,spark-api.xf-yun.com
+  - DOMAIN,spark-openapi-n.cn-huabei-1.xf-yun.com
+  - DOMAIN,xingchen-api.xf-yun.com
+  - DOMAIN,xinghuo.xfyun.cn
+
+  # iFLYTEK AI / Authentication
+  - DOMAIN,console.xfyun.cn
+  - DOMAIN,sso.xfyun.cn
+
+  # iFLYTEK Voice / Studio
+  - DOMAIN,avatarcdn.xfyousheng.com
+  - DOMAIN,openstorage.xfyousheng.com
+  - DOMAIN,peiyin.xunfei.cn
+  - DOMAIN,static-openstorage.xfyousheng.com
+
+  # iFLYTEK Voice / Speech Synthesis
+  - DOMAIN,api-dx.xf-yun.com
+  - DOMAIN,cbm01.cn-huabei-1.xf-yun.com
+  - DOMAIN,tts-api.xfyun.cn
+
+  # iFLYTEK Voice / Voice Cloning
+  - DOMAIN,avatar-hci.xfyousheng.com
+  - DOMAIN,cn-huabei-1.xf-yun.com
+  - DOMAIN,opentrain.xfyousheng.com
+
+  # Jimeng AI / Core
+  - DOMAIN-SUFFIX,jimeng.jianying.com
+
+  # Jimeng AI / Resources
+  - DOMAIN,frontier.jianying.com
+  - DOMAIN,lf3-lv-buz.vlabstatic.com
+  - DOMAIN,p11-artist-safe-sign.byteimg.com
+  - DOMAIN,p11-dreamina-safe-sign.byteimg.com
+  - DOMAIN,p11-seeyou-cn.byteimg.com
+  - DOMAIN,p26-artist-safe-sign.byteimg.com
+  - DOMAIN,p26-dreamina-safe-sign.byteimg.com
+  - DOMAIN,p26-dreamina-sign.byteimg.com
+  - DOMAIN,p3-artist-safe-sign.byteimg.com
+  - DOMAIN,p3-dreamina-safe-sign.byteimg.com
+  - DOMAIN,p3-dreamina-sign.byteimg.com
+  - DOMAIN,p9-dreamina-sign.byteimg.com
+  - DOMAIN,v3-artist.vlabvod.com
+  - DOMAIN,v6-artist.vlabvod.com
+
+  # Kling AI / Core
+  - DOMAIN-SUFFIX,kechuangai.com
+  - DOMAIN-SUFFIX,kling-ai.com
+  - DOMAIN-SUFFIX,kling.ai
+  - DOMAIN-SUFFIX,klingai.com
+
+  # LiblibAI / LibTV / Core
+  - DOMAIN-SUFFIX,liblib.art
+  - DOMAIN-SUFFIX,liblib.tv
+  - DOMAIN-SUFFIX,libtv.com
+
+  # LiblibAI / LibTV / Resources
+  - DOMAIN,liblibai-online.liblib.cloud
+  - DOMAIN,liblibai-web-static.liblib.cloud
+
+  # LongCat / Core
+  - DOMAIN-SUFFIX,longcat.ai
+  - DOMAIN-SUFFIX,longcat.chat
+  - DOMAIN-SUFFIX,longcat.com
+
+  # MCP World / Core
+  - DOMAIN,mcpworld.bdstatic.com
+  - DOMAIN-SUFFIX,mcpworld.com
+
+  # Metaso / Core
+  - DOMAIN-SUFFIX,metaso.cn
+
+  # Baidu Miaoda / Core
+  - DOMAIN-SUFFIX,miaoda.cn
+
+  # Baidu Miaoda / Discovered
+  - DOMAIN-SUFFIX,appmiaoda.com
+
+  # MiniMax / Core
+  - DOMAIN,cdn.hailuo.ai
+  - DOMAIN,filecdn.minimax.chat
+  - DOMAIN-SUFFIX,hailuoai.com
+  - DOMAIN-SUFFIX,minimax.cn
+  - DOMAIN-SUFFIX,minimax.io
+  - DOMAIN-SUFFIX,minimaxi.com
+  - DOMAIN-SUFFIX,xingyeai.com
+
+  # ModelScope / Core
+  - DOMAIN,api-inference.modelscope.ai
+  - DOMAIN-SUFFIX,modelscope.cn
+  - DOMAIN-SUFFIX,modelscope.com
+
+  # Moonshot AI / Core
+  - DOMAIN-SUFFIX,kimi.ai
+  - DOMAIN-SUFFIX,kimi.com
+  - DOMAIN-SUFFIX,moonshot.ai
+  - DOMAIN-SUFFIX,moonshot.cn
+
+  # Moyin / Core
+  - DOMAIN-SUFFIX,moyin.com
+
+  # Moyin / Resources
+  - DOMAIN,tc-nj-backend-ms-pub-cdn.mobvoi.com
+
+  # Mureka (China) / Core
+  - DOMAIN-SUFFIX,mureka.cn
+
+  # MusicBuddy / Core
+  - DOMAIN-SUFFIX,musicbuddy.cn
+
+  # MusicBuddy / Resources
+  - DOMAIN-SUFFIX,tencentmusic.com
+
+  # Nami AI / Core
+  - DOMAIN,ai.zhaomi.cn
+  - DOMAIN,qcdn.zhaomi.cn
+  - DOMAIN,qncdn-file.zhaomi.cn
+  - DOMAIN-SUFFIX,n.cn
+  - DOMAIN-SUFFIX,namiso.com
+
+  # NetEase Tianyin / Core
+  - DOMAIN-SUFFIX,music.163.com
+  - DOMAIN-SUFFIX,tianyin.163.com
+
+  # NetEase Tianyin / Resources
+  - DOMAIN,nie.res.netease.com
+  - DOMAIN,nos.netease.com
+  - DOMAIN,tianyin.nos-jd.163yun.com
+  - DOMAIN,vodkgeyttp9c.vod.126.net
+  - DOMAIN-SUFFIX,music.126.net
+
+  # Peiyine / Core
+  - DOMAIN-SUFFIX,peiyine.com
+
+  # Peiyine / Studio
+  - DOMAIN,biz.peiyinapp.com
+  - DOMAIN,iflytts.oss-cn-qingdao.aliyuncs.com
+  - DOMAIN,txcdn.peiyinapp.com
+  - DOMAIN,web-9gikcbug35bad3a8-1304825656.tcloudbaseapp.com
+
+  # Peiyin Shenqi / Core
+  - DOMAIN-SUFFIX,peiyinshenqi.club
+  - DOMAIN-SUFFIX,peiyinshenqi.com
+
+  # Peiyin Shenqi / Resources
+  - DOMAIN,peiyinshenqi-1254161078.file.myqcloud.com
+
+  # PPIO / Core
+  - DOMAIN-SUFFIX,ppio.cn
+  - DOMAIN-SUFFIX,ppio.com
+
+  # RunningHub (China) / Core
+  - DOMAIN,rh-canvas-files.xiaoyaoyou.com
+  - DOMAIN,rh-canvas-static.xiaoyaoyou.com
+  - DOMAIN,rh-images.xiaoyaoyou.com
+  - DOMAIN-SUFFIX,runninghub.cn
+
+  # RWKV / Core
+  - DOMAIN-SUFFIX,rwkv.cn
+  - DOMAIN-SUFFIX,rwkv.com
+
+  # Seko / Core
+  - DOMAIN,seko-resource.sensetime.com
+  - DOMAIN-SUFFIX,seko.sensetime.com
+
+  # SenseAvatar / Core
+  - DOMAIN,dwg-aigc-paas.oss-cn-hangzhou.aliyuncs.com
+  - DOMAIN,senseavatar.sensetime.com
+  - DOMAIN-SUFFIX,senseavatar.ai
+  - DOMAIN-SUFFIX,senseavatar.com
+
+  # SenseNova / Core
+  - DOMAIN-SUFFIX,sensenova.cn
+
+  # Shunjing AI / Core
+  - DOMAIN,shunjingai.oss-cn-chengdu.aliyuncs.com
+  - DOMAIN-SUFFIX,shunjing.xin
+
+  # SiliconFlow / Core
+  - DOMAIN-SUFFIX,siliconflow.cn
+  - DOMAIN-SUFFIX,siliconflow.com
+
+  # Tencent SkillHub / Core
+  - DOMAIN,skillhub-1388575217.cos.accelerate.myqcloud.com
+  - DOMAIN,skillhub-1388575217.cos.ap-guangzhou.myqcloud.com
+  - DOMAIN,skillhub.tencent.com
+  - DOMAIN-SUFFIX,skillhub.cn
+
+  # StepFun / Core
+  - DOMAIN-SUFFIX,stepfun.ai
+  - DOMAIN-SUFFIX,stepfun.com
+
+  # Tabbit / Core
+  - DOMAIN-SUFFIX,tabbit.ai
+  - DOMAIN-SUFFIX,tabbit.com
+
+  # TapNow (China) / Core
+  - DOMAIN-SUFFIX,tapnow.top
+
+  # Tencent AI / Core
+  - DOMAIN,api.hunyuan.cloud.tencent.com
+  - DOMAIN,hunyuan.tencentcloudapi.com
+  - DOMAIN,tokenhub-intl.tencentmaas.com
+  - DOMAIN,tokenhub.tencentmaas.com
+  - DOMAIN-SUFFIX,hunyuan.tencent.com
+  - DOMAIN-SUFFIX,yuanbao.tencent.com
+  - DOMAIN-SUFFIX,yuanqi.tencent.com
+
+  # Tencent Cloud Speech / Speech Synthesis
+  - DOMAIN,tts.ap-bangkok.tencentcloudapi.com
+  - DOMAIN,tts.ap-beijing.tencentcloudapi.com
+  - DOMAIN,tts.ap-chengdu.tencentcloudapi.com
+  - DOMAIN,tts.ap-chongqing.tencentcloudapi.com
+  - DOMAIN,tts.ap-guangzhou.tencentcloudapi.com
+  - DOMAIN,tts.ap-hongkong.tencentcloudapi.com
+  - DOMAIN,tts.ap-jakarta.tencentcloudapi.com
+  - DOMAIN,tts.ap-nanjing.tencentcloudapi.com
+  - DOMAIN,tts.ap-seoul.tencentcloudapi.com
+  - DOMAIN,tts.ap-shanghai-fsi.tencentcloudapi.com
+  - DOMAIN,tts.ap-shanghai.tencentcloudapi.com
+  - DOMAIN,tts.ap-shenzhen-fsi.tencentcloudapi.com
+  - DOMAIN,tts.ap-singapore.tencentcloudapi.com
+  - DOMAIN,tts.ap-tokyo.tencentcloudapi.com
+  - DOMAIN,tts.cloud.tencent.com
+  - DOMAIN,tts.eu-frankfurt.tencentcloudapi.com
+  - DOMAIN,tts.intl.tencentcloudapi.com
+  - DOMAIN,tts.na-ashburn.tencentcloudapi.com
+  - DOMAIN,tts.na-siliconvalley.tencentcloudapi.com
+  - DOMAIN,tts.sa-saopaulo.tencentcloudapi.com
+  - DOMAIN,tts.tencentcloudapi.com
+
+  # Tencent Cloud Speech / Voice Cloning
+  - DOMAIN,vrs.ap-bangkok.tencentcloudapi.com
+  - DOMAIN,vrs.ap-beijing.tencentcloudapi.com
+  - DOMAIN,vrs.ap-chengdu.tencentcloudapi.com
+  - DOMAIN,vrs.ap-chongqing.tencentcloudapi.com
+  - DOMAIN,vrs.ap-guangzhou.tencentcloudapi.com
+  - DOMAIN,vrs.ap-hongkong.tencentcloudapi.com
+  - DOMAIN,vrs.ap-jakarta.tencentcloudapi.com
+  - DOMAIN,vrs.ap-nanjing.tencentcloudapi.com
+  - DOMAIN,vrs.ap-seoul.tencentcloudapi.com
+  - DOMAIN,vrs.ap-shanghai-fsi.tencentcloudapi.com
+  - DOMAIN,vrs.ap-shanghai.tencentcloudapi.com
+  - DOMAIN,vrs.ap-shenzhen-fsi.tencentcloudapi.com
+  - DOMAIN,vrs.ap-singapore.tencentcloudapi.com
+  - DOMAIN,vrs.ap-tokyo.tencentcloudapi.com
+  - DOMAIN,vrs.eu-frankfurt.tencentcloudapi.com
+  - DOMAIN,vrs.na-ashburn.tencentcloudapi.com
+  - DOMAIN,vrs.na-siliconvalley.tencentcloudapi.com
+  - DOMAIN,vrs.sa-saopaulo.tencentcloudapi.com
+  - DOMAIN,vrs.tencentcloudapi.com
+
+  # Tiangong AI / Core
+  - DOMAIN-SUFFIX,tiangong.cn
+
+  # Unisound / Core
+  - DOMAIN-SUFFIX,hivoice.cn
+  - DOMAIN-SUFFIX,unisound.com
+  - DOMAIN-SUFFIX,yunzhisheng.cn
+
+  # Updream / Core
+  - DOMAIN,updream.bilibili.com
+  - DOMAIN-SUFFIX,updream.cn
+
+  # Vidu (China) / Core
+  - DOMAIN-SUFFIX,vidu.cn
+  - DOMAIN-SUFFIX,vidu.zone
+
+  # Volcengine AI / Core
+  - DOMAIN,ark.cn-beijing.volces.com
+  - DOMAIN-SUFFIX,doubao.com
+
+  # Volcengine AI / Doubao Voice
+  - DOMAIN,openspeech.bytedance.com
+  - DOMAIN,voice.cn-beijing.volces.com
+
+  # Volcengine AI / Generated Media
+  - DOMAIN,ark-acg-cn-beijing.tos-cn-beijing.volces.com
+  - DOMAIN,ark-content-generation-cn-beijing.tos-cn-beijing.volces.com
+  - DOMAIN,ark-content-generation-v2-cn-beijing.tos-cn-beijing.volces.com
+
+  # Volcengine AI / Discovered
+  - DOMAIN-SUFFIX,doubao-dev.com
+  - DOMAIN-SUFFIX,doubao.link
+  - DOMAIN-SUFFIX,doubaoapps.com
+  - DOMAIN-SUFFIX,doubaocdn.com
+
+  # Wan (China) / Core
+  - DOMAIN,cdn.wanx.aliyuncs.com
+  - DOMAIN,wanx.biz.aliyun.com
+  - DOMAIN,wanxiang.aliyun.com
+
+  # Xiaomi AI / Core
+  - DOMAIN-SUFFIX,miaibox.com
+  - DOMAIN-SUFFIX,mimo.mi.com
+  - DOMAIN-SUFFIX,mimo.xiaomi.com
+  - DOMAIN-SUFFIX,xiaoaiassist.com
+  - DOMAIN-SUFFIX,xiaomimimo.com
+
+  # Xinghui / Core
+  - DOMAIN-SUFFIX,butterflyai.cn
+
+  # Youdao AI / Core
+  - DOMAIN,ai.youdao.com
+  - DOMAIN,openapi.youdao.com
+  - DOMAIN,qanything.ai
+  - DOMAIN,qanything.youdao.com
+  - DOMAIN,tokenplan.youdao.com
+
+  # Youdao AI / Resources
+  - DOMAIN,aicloud-fe.ydstatic.com
+
+  # Zhipu AI / Core
+  - DOMAIN-SUFFIX,bigmodel.cn
+  - DOMAIN-SUFFIX,chatglm.cn
+  - DOMAIN-SUFFIX,z.ai
+  - DOMAIN-SUFFIX,zhipuai.cn
+  - DOMAIN-SUFFIX,zhipucn.com
+
+  # Discovered (cn) / AI services
+  - DOMAIN,cueme-api.quark.cn
+  - DOMAIN-SUFFIX,api-building.fun
+  - DOMAIN-SUFFIX,building.fun
+  - DOMAIN-SUFFIX,butterfly-static.cn
+  - DOMAIN-SUFFIX,cueme.cn
+  - DOMAIN-SUFFIX,dbbuilding.fun
+  - DOMAIN-SUFFIX,faxingbao.com
+  - DOMAIN-SUFFIX,hi-butterfly.cn
+  - DOMAIN-SUFFIX,instreet.com
+  - DOMAIN-SUFFIX,kakaxing.com
+  - DOMAIN-SUFFIX,linka2a.net
+  - DOMAIN-SUFFIX,maoxiangai.com
+  - DOMAIN-SUFFIX,meta.law
+  - DOMAIN-SUFFIX,miaoyanai.com
+  - DOMAIN-SUFFIX,myparallelstory.com
+  - DOMAIN-SUFFIX,nia-teams.com
+  - DOMAIN-SUFFIX,obriccloud.com
+  - DOMAIN-SUFFIX,obricclouddw.com
+  - DOMAIN-SUFFIX,oceancloudapi.com
+  - DOMAIN-SUFFIX,picpic-ai.cn
+  - DOMAIN-SUFFIX,pixeldance.com
+  - DOMAIN-SUFFIX,safeskill.cn
+  - DOMAIN-SUFFIX,senseaudio.cn
+  - DOMAIN-SUFFIX,sensecore.cn
+  - DOMAIN-SUFFIX,sensefoundry.cn
+  - DOMAIN-SUFFIX,xiaohuanxiong.com
+  - DOMAIN-SUFFIX,xiezuocat.com
+  - DOMAIN-SUFFIX,yzsgo.com
+  - DOMAIN-SUFFIX,zhiexa.com

@@ -15,7 +15,26 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Check published files, successful schedules, and client versions
+      - name: Read back 3.1 distribution
         env:
           NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/health.py
+  catch-up:
+    if: github.repository == 'JJorigin/next-rules' && github.ref == 'refs/heads/main' && github.event_name == 'schedule' && vars.NEXT_RULES_WRITER == '3.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/health.py --recovery
+      - if: steps.check.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-rules.yml --repo "$GITHUB_REPOSITORY" --ref main -f recovery=true

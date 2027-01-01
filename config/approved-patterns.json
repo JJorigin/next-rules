@@ -1,0 +1,38 @@
+{
+  "cn": [
+    "DOMAIN-REGEX,.+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$",
+    "DOMAIN-REGEX,.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
+    "DOMAIN-REGEX,^.+-mihayo\\.akamaized\\.net$"
+  ],
+  "category-ads-all": [
+    "DOMAIN-REGEX,^speed\\.(coe|open)\\.ad\\.[a-z]{2,6}\\.prod\\.hosts\\.ooklaserver\\.net$"
+  ],
+  "google": [
+    "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
+    "DOMAIN-REGEX,^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
+  ],
+  "microsoft": [
+    "DOMAIN-REGEX,^productionresultssa\\d+\\.blob\\.core\\.windows\\.net$"
+  ],
+  "netflix": [
+    "DOMAIN-REGEX,(^|\\.)apiproxy-device-prod-nlb-.+\\.amazonaws\\.com$",
+    "DOMAIN-REGEX,(^|\\.)apiproxy-website-nlb-prod-.+\\.amazonaws\\.com$",
+    "DOMAIN-REGEX,(^|\\.)dualstack\\.apiproxy-.+\\.amazonaws\\.com$",
+    "DOMAIN-REGEX,(^|\\.)dualstack\\.ichnaea-web-.+\\.amazonaws\\.com$"
+  ],
+  "disney": [
+    "DOMAIN-REGEX,^hses[1-7]?\\.akamaized\\.net$"
+  ],
+  "vimeo": [
+    "DOMAIN-REGEX,^[0-9]+vod-adaptive\\.akamaized\\.net$"
+  ],
+  "viu": [
+    "DOMAIN-REGEX,^ewcdn[0-9]+\\.nowe\\.com$"
+  ],
+  "hotstar": [
+    "DOMAIN-REGEX,^hses[1-7]?\\.akamaized\\.net$"
+  ],
+  "openai": [
+    "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
+  ]
+}

@@ -32,9 +32,10 @@ class SourceValidation(unittest.TestCase):
                 sync.parse_rows(data, "yaml", sync.AI_TYPES)
 
     def test_sync_rejects_missing_or_abnormal_sources(self):
-        previous = {key: {"payload": ["test"] * 20} for key in ("ai-domain", "ai-voice", "crypto", "media-test")}
+        previous = {key: {"payload": ["test"] * 20} for key in ("ai-domain", "ai-voice", "claude-inbound", "crypto", "media-test")}
         sync.validate_update(previous, previous)
-        for count in (0, 13, 41):
+        sync.validate_update(previous, {**previous,"media-test":{"payload":["DOMAIN,b%d.example.com"%i for i in range(500)]}})
+        for count in (0, 13):
             with self.assertRaises(ValueError):
                 sync.validate_update(previous, {**previous, "media-test": {"payload": ["test"] * count}})
         with self.assertRaises(ValueError):
@@ -43,6 +44,35 @@ class SourceValidation(unittest.TestCase):
     def test_bad_address_is_rejected(self):
         with self.assertRaises(ValueError):
             sync.parse_rows(b"IP-CIDR,not-an-address/32", "text", sync.NETWORK_TYPES)
+
+    def test_claude_inbound_only(self):
+        raw, info = sync.from_checkout()
+        rows = sync.valid_inbound(raw["claude"])
+        v4 = [r for r in rows if ":" not in r]
+        v6 = [r for r in rows if ":" in r]
+        fence = chr(96)*3
+        body = "## Inbound IP addresses\n" + "".join(
+            f"### IPv{family}\n\n{fence}text wrap\n" + "\n".join(group) + f"\n{fence}\n"
+            for family, group in [(4,v4),(6,v6)])
+        split = list(map(str,sync.meta.NET(v4[0]).subnets()))
+        repartitioned = split+v4[1:]+v6
+        self.assertEqual(sync.validate_inbound_prefixes(repartitioned),repartitioned)
+        sync.meta.validate_delta("claude-ip",rows,repartitioned)
+        with self.assertRaisesRegex(ValueError,"Ambiguous"):
+            sync.validate_inbound_prefixes(rows+split[:1])
+        outside = "## Outbound IP addresses\n" + fence + "\nnot-an-inbound-range\n" + fence + "\n"
+        self.assertEqual(sync.claude_prefixes((outside+body+outside).encode()), rows)
+        for bad in [outside, body+body, body[:-3], body.replace(v4[0],v6[0]),
+                    body.replace(v4[0],v4[0]+"\n"+v4[0]),
+                    body.replace(v6[0],"::/0"),body.replace(v4[0],"untrusted")]:
+            with self.assertRaises(ValueError):
+                sync.claude_prefixes(bad.encode())
+        for bad in [raw["claude"]+b"payload: []\n",b"payload: []",b"payload: [bad]"]:
+            with self.assertRaises(ValueError):
+                sync.valid_inbound(bad)
+        views,_=sync.meta.read_state()
+        with self.assertRaisesRegex(ValueError,"Conflicting official Claude"):
+            sync.build(raw,info,{**views,"cn-ip":views["cn-ip"]+rows})
 
     def test_voice_keeps_official_prefixes_without_expansion(self):
         official = b'{"prefixes":[{"ipv4Prefix":"9.9.9.9/32"},{"ipv6Prefix":"2606:4700:4700::1111/128"}]}'
@@ -61,13 +91,28 @@ class SourceValidation(unittest.TestCase):
     def test_ai_views_preserve_source_and_exclude_shared_services(self):
         raw, metadata = sync.from_checkout()
         generated = sync.build(raw, metadata)
-        cache = json.loads(generated['v2/data/source-cache.json'])
+        cache = json.loads(generated['data/sources/source-cache.json'])
         complete = sync.parse_rows(raw['ai'], 'yaml', sync.AI_TYPES)
-        rows = [row for name in ['ai-domain','ai-regex','ai-context'] for row in cache['providers'][name]['payload']]
+        rows = [row for name in ['ai-domain','ai-regex','ai-context'] for row in cache['providers'][name]['payload']
+                if name!='ai-regex' or row.startswith("DOMAIN-REGEX,")]
+        self.assertEqual([row for row in cache["providers"]["ai-regex"]["payload"] if not row.startswith("DOMAIN-REGEX,")],
+                         cache["providers"]["ai-stop"]["payload"])
+        if sync.EMPTY_REGEX not in complete:
+            rows = [r for r in rows if r != sync.EMPTY_REGEX]
         excluded = cache['upstream_ai']['excluded']
-        self.assertEqual(Counter(rows + excluded), Counter(complete))
+        narrowed=metadata["ai"].get("narrowed",[])
+        derived=[]
+        for r in narrowed:
+            kind,h=r.split(",")
+            self.assertEqual(kind,"DOMAIN-SUFFIX")
+            self.assertIn(h,sync.boundary.private)
+            self.assertIn(r,excluded)
+            self.assertNotIn(r,rows)
+            if "DOMAIN,"+h not in complete:
+                derived.append("DOMAIN,"+h)
+        self.assertEqual(Counter(rows + excluded), Counter(complete + derived))
         self.assertFalse(set(rows) & set(excluded))
-        self.assertEqual(generated['rules/ai/upstream-global.yaml'], raw['ai'])
+        self.assertEqual(generated['data/sources/ai/upstream-global.yaml'], raw['ai'])
         self.assertTrue(all(not row.startswith(('DOMAIN,','DOMAIN-SUFFIX,','DOMAIN-REGEX,')) for row in cache['providers']['ai-context']['payload']))
         self.assertNotIn('ai', cache['providers'])
         self.assertEqual(cache['providers']['ai-voice']['payload'], sync.voice_prefixes(raw['voice']))
@@ -75,19 +120,38 @@ class SourceValidation(unittest.TestCase):
     def test_clients_use_the_reviewed_media_and_crypto_sources(self):
         raw, metadata = sync.from_checkout()
         generated = sync.build(raw, metadata)
-        providers = json.loads(generated["v2/data/source-cache.json"])["providers"]
+        providers = json.loads(generated["data/sources/source-cache.json"])["providers"]
         for key in ("crypto", *(key for key in raw if key.startswith("media-"))):
             with self.subTest(key=key):
                 provider = providers[key]
-                self.assertTrue(provider["url"].startswith(sync.OWN_RAW + "rules/"))
-                self.assertEqual(provider["legacyUrl"], metadata[key]["url"])
-                served = generated[provider["url"].removeprefix(sync.OWN_RAW).split("?",1)[0]]
+                self.assertTrue(provider["url"].startswith(sync.CDN))
+                self.assertNotIn("legacyUrl",provider)
+                self.assertEqual(sync.sha(raw[key]),metadata[key]["sha256"])
+                served = generated[provider["url"].removeprefix(sync.CDN_ROOT).split("?",1)[0]]
                 if key == "media-crunchyroll":
                     self.assertEqual(provider["format"], "yaml")
                     self.assertEqual(sync.parse_rows(served, "yaml", sync.DOMAIN_TYPES), provider["payload"])
-                    self.assertEqual(generated["rules/media/upstream/crunchyroll.txt"], raw[key])
+                    self.assertEqual(generated["data/sources/media/crunchyroll.txt"], raw[key])
+                elif key in {"media-friday", "media-linetv"}:
+                    # The upstream archive stays exact. The served view forbids broad shared zones.
+                    raw_path = "data/sources/media/" + key.removeprefix("media-") + ".yaml"
+                    self.assertEqual(generated[raw_path], raw[key])
+                    sent = sync.yaml.safe_load(served)["payload"]
+                    self.assertEqual(sent, provider["payload"])
+                    denied = {"line-cdn.net", "line-scdn.net"} if key == "media-linetv" else {"fetnet.net"}
+                    original = sync.media_rows(raw[key],"yaml",metadata[key])
+                    self.assertEqual([r for r in sent if r.startswith("DOMAIN")],
+                        [r for r in original if r.startswith("DOMAIN") and r.split(",")[1] not in denied])
+                    if key=="media-linetv":
+                        process="AND,((PROCESS-NAME,com.linecorp.linetv),(NOT,((DOMAIN-SUFFIX,line-cdn.net))),(NOT,((DOMAIN-SUFFIX,line-scdn.net))))"
+                        self.assertEqual(sent.count(process),1)
+                        self.assertEqual(providers["media-linetv-domain"]["payload"],[r for r in sent if r!=process])
                 else:
-                    self.assertEqual(served, raw[key])
+                    if metadata[key].get("pending"):
+                        self.assertEqual(sync.parse_rows(served,"yaml",sync.AI_TYPES),
+                                         sync.media_rows(raw[key],"yaml",metadata[key]))
+                    else:self.assertEqual(served,raw[key])
+                self.assertFalse(set(provider["payload"]) & set(metadata[key].get("pending",[])))
 
     def test_shared_domains_and_networks_stay_out_of_ai_routes(self):
         for row in [

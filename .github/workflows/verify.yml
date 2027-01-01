@@ -1,0 +1,47 @@
+name: Verify rules
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 3 * * *'
+permissions:
+  contents: read
+jobs:
+  watch-health:
+    if: github.event_name == 'schedule' && github.repository == 'JJorigin/next-rules'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the independent health schedule
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/health.py --watch-health
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 65
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/runtime
+      - name: Validate fixed and live data
+        env:
+          NEXT_RULES_GITHUB_TOKEN: ${{ github.token }}
+        run: python test/verify.py --live
+      - name: Confirm no uncommitted output
+        shell: bash
+        run: |
+          git diff --exit-code --quiet
+          test -z "$(git ls-files --others --exclude-standard)"
+          cat .cache/validation.json >> "$GITHUB_STEP_SUMMARY"

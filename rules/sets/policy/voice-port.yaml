@@ -1,0 +1,4 @@
+# 语音服务端口，仅与官方地址和 UDP 同时使用
+# 来源：Next-Rules · 项目审核名单
+payload:
+  - "DST-PORT,3478"
