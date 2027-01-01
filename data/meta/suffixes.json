@@ -1,7 +1,7 @@
 {
   "source": "https://publicsuffix.org/list/public_suffix_list.dat",
   "license": "Public Suffix List, Mozilla Public License 2.0 https://mozilla.org/MPL/2.0/",
-  "sampled": "2026-12-31T15:03:49+00:00",
+  "sampled": "2027-01-01T20:11:38+00:00",
   "sha256": "1e517643606d13f3eff2f0b10e76e2617a257784f0737cd1e75e11134b6b52c7",
   "rules": [
     "*.001.test.code-builder-stg.platform.salesforce.com",

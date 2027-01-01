@@ -9,7 +9,7 @@
     "data/meta/crypto.txt": "9803dddd5a6e6ad808832703f837a12a0562d092d5594021afb3a790bcadd1a6",
     "data/meta/manifest.json": "cc69410699ec4cbaa009960527af2d4bf93fdc50d7d07c3306c7582edf4b9f9d",
     "data/meta/members.json": "b5fad27e6678fabe0fc2488a5d5efff95a80c6a13b2cb92c644d614ef2646e77",
-    "data/meta/suffixes.json": "556f6b467b5eabd972d8fedf5e55249800490c0525e096f836d38dcd2590015f",
+    "data/meta/suffixes.json": "be93a36ba9dc81be9231eba56730629eaed83d5b582b26926673bbbb9a37e406",
     "data/sources/ai/claude-inbound.yaml": "f20bcc078040df2e8221ef5dc48a31a1c623d3fd6b31a84e19f6793e5dac52a7",
     "data/sources/ai/openai-voice.json": "dc02a63459b8ecec042ce70e90a2470424103901cdae97b73cd2ec35e55dddcf",
     "data/sources/ai/upstream-cn.yaml": "af7d372d7790579e1bc8cc2ab7e962c065bd5e253104a0a04babd0c236c8af5f",
@@ -85,161 +85,161 @@
     "rules/sets/policy/voice-port.yaml": "621fad560a328c25315be779501f1270a88c78958562032b7fed6225f8bcaf48"
   },
   "schema": 2,
-  "sampled_at": "2027-01-01T07:41:27+00:00",
+  "sampled_at": "2027-01-01T20:11:56+00:00",
   "checked_at": null,
   "sources": {
     "ai": {
       "state": "quarantined:14",
-      "last_success": "2027-01-01T07:41:27+00:00",
+      "last_success": "2027-01-01T20:11:56+00:00",
       "since": "2026-12-31T15:15:53+00:00"
     },
     "ai-cn": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "claude": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-channel4": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-crunchyroll": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-friday": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-fubo": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-hulujp": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-itv": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "media-linetv": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-ads": {
       "state": "quarantined:1",
-      "last_success": "2027-01-01T07:41:27+00:00",
+      "last_success": "2027-01-01T20:11:56+00:00",
       "since": "2026-12-31T15:15:53+00:00"
     },
     "meta-ai": {
       "state": "quarantined:1",
-      "last_success": "2027-01-01T07:41:27+00:00",
+      "last_success": "2027-01-01T20:11:56+00:00",
       "since": "2026-12-31T15:15:53+00:00"
     },
     "meta-ai-cn": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-ai-native": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-apac-priority": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-apple": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-cn": {
       "state": "quarantined:1",
-      "last_success": "2027-01-01T07:41:27+00:00",
+      "last_success": "2027-01-01T20:11:56+00:00",
       "since": "2027-01-01T07:41:27+00:00"
     },
     "meta-cn-ip": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-cn-overlap": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-cn-priority": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-crypto": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-google": {
       "state": "quarantined:1",
-      "last_success": "2027-01-01T07:41:27+00:00",
+      "last_success": "2027-01-01T20:11:56+00:00",
       "since": "2026-12-31T15:15:53+00:00"
     },
     "meta-google-ip": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-media-apac": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-media-global": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-microsoft": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-netflix-ip": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-software": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-stun": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-telegram": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-telegram-ip": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-telegram-service-ip": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "meta-youtube": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "patterns": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "suffixes": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "telegram-official": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     },
     "voice": {
       "state": "checked",
-      "last_success": "2027-01-01T07:41:27+00:00"
+      "last_success": "2027-01-01T20:11:56+00:00"
     }
   },
   "artifacts": {
