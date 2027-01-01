@@ -77,7 +77,9 @@ class Lifecycle(unittest.TestCase):
 
     def test_bootstrap_and_corruption(self):
         with tempfile.TemporaryDirectory() as temp:
-            base=Path(temp)/"staged"
+            # The Windows runner can expose TEMP as an 8.3 alias. Normalize
+            # only this new test directory, never an incoming bundle path.
+            base=Path(temp).resolve(strict=True)/"staged"
             d.stage(self.files,base)
             folder=base/"providers/next-rules"
             with self.assertRaises(FileExistsError):
@@ -152,7 +154,8 @@ class Lifecycle(unittest.TestCase):
             value=value.replace("(RULE-SET,","(RuleSet,").replace("(NETWORK,UDP)","(Network,udp)").replace("),(",") && (")
             live["/rules"]["rules"].append(dict(index=idx,type=kind,payload=value,proxy=target))
         with tempfile.TemporaryDirectory() as tmp:
-            stage,store=Path(tmp)/"work",Path(tmp)/"store"
+            sandbox=Path(tmp).resolve(strict=True)
+            stage,store=sandbox/"work",sandbox/"store"
             store.mkdir()
             d.stage(self.files,stage)
             d.activate(self.files,stage,store,live.__getitem__)

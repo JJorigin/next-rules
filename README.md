@@ -22,6 +22,7 @@ https://cdn.jsdelivr.net/gh/JJorigin/next-rules@main/next-rules.yaml
 
 1. 打开 **订阅设置 → Clash / Mihomo**，开启 **启用路由**。
 2. 在 **全局路由规则** 中填入上面链接并保存。
+3. 等面板下载完模板，再刷新客户端订阅。如果只看到原来的 `PROXY` 组，请稍后再刷新，确认能看到 **默认代理** 和 **AI服务** 等分组。
 
 #### 妙妙屋 X 远程下发
 
