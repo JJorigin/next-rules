@@ -3,12 +3,12 @@
   "groups": {
     "cn": {
       "path": "rules/meta/cn.txt",
-      "commit": "27b4681be210b4c2fcda963c48c5e8e1dfdead32",
-      "count": 108985,
-      "sha256": "f1e3b1409ea0db163e8eae9dd7a23b1161d041fea4920b04fa3b3c1d29e3f3c4",
+      "commit": "f7d4039bdf0e2f62242dbf6822330e3c05f77df5",
+      "count": 109032,
+      "sha256": "211d3408807c96fa12e892fd2e208f765da44918585c95f9a1d22421692773a6",
       "inputs": {
         "geo/geosite/apple-cn.list": "007806f3dae22353ae4c45cf1b5d3291499ad21a520df8157e5226f6e99caa2f",
-        "geo/geosite/cn.list": "5a2c20a89f707801122e17b77ac23136d2437d88914f6dd5f669b6a7009703a8",
+        "geo/geosite/cn.list": "409a3c3fe197ad6ef2907c97685bc4afe20b1dbfae418a8317744af927a5134a",
         "geo/geosite/microsoft@cn.list": "fca296058b1417a4db7c25684ece5ec6871b452876361f0b47d50771252672b0",
         "geo/geosite/steam@cn.list": "b3722306896e5b0d22071a65d726577dee91ac37e9c930c43e51eccc688e812f"
       }
